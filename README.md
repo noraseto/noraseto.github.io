@@ -3,67 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>關西・北陸・名古屋紅葉之旅（2026/11/07 - 11/18）</title>
+  <title>東京仙台賞櫻 (24 Mar - 7 Apr 2027)｜日系旅遊手帳</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            washi: '#FAF7F2',
-            washiCard: '#FFFDF9',
-            maple: '#C84B31',
-            deepMaple: '#9E2A2B',
-            indigoNav: '#1D3557',
-            inkText: '#262322',
-            mutedText: '#635B56',
-            lineSoft: '#E2D9CC',
-            spotBg: '#EBF4FA',
-            spotBorder: '#9EC5DF',
-            foodBg: '#FDF4DC',
-            foodBorder: '#E6C875',
-            shopBg: '#FBECEF',
-            shopBorder: '#E5AEB8',
-            hubBg: '#EFECE6',
-            hubBorder: '#C7BFB2'
-          },
-          fontFamily: {
-            hand: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
-            sans: ['"Noto Sans TC"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --plum-pink: #E58FA6;
+      --deep-berry: #8E354A;
+      --soft-blush: #FDF2F5;
+      --washi-white: #FFFDFD;
+      --pure-white: #FFFFFF;
+      --ink-dark: #2C2225;
+      --ink-muted: #635358;
+      --border-soft: #EBCAD3;
+    }
+
     html {
       scroll-behavior: smooth;
+      font-size: 16px;
     }
+
     body {
-      background-color: #FAF7F2;
-      color: #262322;
-      font-family: "Noto Sans TC", sans-serif;
+      font-family: Calibri, "Noto Sans TC", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background-color: var(--soft-blush);
+      color: var(--ink-dark);
+      margin: 0;
+      padding: 0;
     }
 
-    /* 手帳細格紋與和紙質感（純色微紋理，無漸層） */
-    .hand-grid {
-      background-color: #FAF7F2;
-      background-image: radial-gradient(#DFD5C5 1px, transparent 1px);
-      background-size: 20px 20px;
+    /* 手帳純色方格底紋（無漸層） */
+    .techo-grid {
+      background-color: #FDF2F5;
+      background-image:
+        linear-gradient(to right, #F5DCE3 1px, transparent 1px),
+        linear-gradient(to bottom, #F5DCE3 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
-    /* 柔和彈性進場動畫 */
-    @keyframes cardSpringIn {
+    /* 柔和彈性交錯進場動畫 */
+    @keyframes sakuraPopIn {
       0% {
         opacity: 0;
-        transform: translateY(12px) scale(0.985);
+        transform: translateY(10px) scale(0.985);
       }
       70% {
         opacity: 1;
-        transform: translateY(-2px) scale(1.003);
+        transform: translateY(-2px) scale(1.002);
       }
       100% {
         opacity: 1;
@@ -71,336 +60,449 @@
       }
     }
 
-    .card-animate {
-      animation: cardSpringIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .stagger-card {
+      animation: sakuraPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* 尊重裝置減少動態效果設定 */
+    /* 配合裝置減少動態效果設定 */
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
-      .card-animate,
-      .card-animate * {
+      .stagger-card,
+      .stagger-card * {
         animation: none !important;
         transition: none !important;
       }
     }
 
-    /* 登機證撕線裝飾 */
-    .ticket-cut {
-      border-top: 2px dashed #C7BFB2;
+    /* 登機證純色虛線分隔 */
+    .boarding-divider {
+      border-top: 2px dashed #E58FA6;
+    }
+
+    /* 條列點樣式 */
+    .point-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .point-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+    .point-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.25rem;
+      color: #8E354A;
+      font-weight: 900;
     }
   </style>
 </head>
-<body class="hand-grid min-h-screen text-[#262322] selection:bg-[#C84B31] selection:text-white">
+<body class="techo-grid min-h-screen">
 
-  <!-- Toast 提示區（取代 alert） -->
-  <div id="toast-box" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-3 sm:px-0"></div>
+  <!-- 輕量提示訊息區（取代 alert） -->
+  <div id="toast-area" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-3 sm:px-0"></div>
 
-  <!-- 頂部主選單錨點 -->
-  <div id="top-menu"></div>
+  <!-- 頂部返回錨點 -->
+  <div id="main-menu-anchor"></div>
 
-  <!-- 頁首標題區 -->
-  <header class="max-w-3xl mx-auto pt-5 pb-3 px-4">
-    <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="inline-flex items-center gap-1.5 bg-[#C84B31] text-white text-xs font-bold px-3 py-1 rounded-full">
-          <span>🍁</span> 2026 秋季紅葉手帳
+  <!-- ==================== 頁首標題、原創 SVG 插畫與四大導覽按鈕 ==================== -->
+  <header class="max-w-3xl mx-auto pt-4 pb-3 px-4">
+    <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-6">
+      <!-- 頂部標籤列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 bg-[#E58FA6] text-white text-sm font-bold px-3.5 py-1 rounded-full">
+          <span>🌸</span> 春櫻手繪手帳・15日巡禮
         </span>
-        <span class="text-xs font-bold text-[#635B56] bg-[#EFECE6] px-3 py-1 rounded-full">
-          2026/11/07 – 11/18（12日）
+        <span class="text-sm font-bold text-[#8E354A] bg-[#FDF2F5] border border-[#EBCAD3] px-3.5 py-1 rounded-full">
+          2027/03/24 – 04/07
         </span>
       </div>
 
-      <h1 class="font-hand text-2xl sm:text-3xl font-black text-[#262322] leading-tight">
-        關西・北陸・名古屋紅葉之旅
+      <h1 class="text-2xl sm:text-3xl font-black text-[#2C2225] tracking-tight mb-3">
+        東京仙台賞櫻 (24 Mar - 7 Apr 2027)
       </h1>
-      <p class="text-xs sm:text-sm text-[#635B56] mt-1">
-        大阪・京都・嵐山・貴船・金澤・高岡・五箇山白川鄉・黑部峽谷・飛驒高山・下呂・吉卜力・香嵐溪・長島 Outlet
-      </p>
 
-      <!-- 隨頁面正常捲動之四大分類按鈕（高度至少 64px，選取中深藍色底 #1D3557） -->
-      <nav aria-label="主要區塊導覽" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-        <button type="button" id="nav-overview" onclick="switchSection('overview')"
-          class="nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#1D3557] text-white border-[#1D3557]">
-          <span class="text-lg leading-none" aria-hidden="true">🧭</span>
+      <!-- 原創純色向量 SVG 插畫：東京富士山、東京鐵塔、三鷹吉卜力與Sanrio彩虹、仙台伊達政宗騎馬像與瑞鳳殿、梅櫻花瓣 -->
+      <div class="bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-2xl p-2 sm:p-3 mb-4 overflow-hidden">
+        <svg viewBox="0 0 800 220" class="w-full h-auto block" role="img" aria-label="東京富士山、東京鐵塔、三鷹吉卜力、Sanrio彩虹與仙台伊達政宗騎馬像、瑞鳳殿賞櫻插畫">
+          <!-- 純色和紙背景框 -->
+          <rect x="0" y="0" width="800" height="220" rx="14" fill="#FFFDFD" />
+          <!-- 遠景純色山丘與地面線 -->
+          <path d="M0 185 Q180 165 380 185 T800 180 L800 220 L0 220 Z" fill="#FDF2F5" />
+          <line x1="16" y1="188" x2="784" y2="188" stroke="#E58FA6" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- 左側：富士山（純色） -->
+          <g transform="translate(26, 48)">
+            <polygon points="85,20 15,140 155,140" fill="#A9CCE3" stroke="#2C2225" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="85,20 60,62 72,56 85,66 98,55 110,62" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" stroke-linejoin="round" />
+          </g>
+
+          <!-- 東京鐵塔（純色） -->
+          <g transform="translate(182, 24)">
+            <line x1="32" y1="4" x2="32" y2="24" stroke="#E58FA6" stroke-width="3" stroke-linecap="round" />
+            <polygon points="32,24 22,74 42,74" fill="#E58FA6" stroke="#2C2225" stroke-width="2" />
+            <rect x="19" y="74" width="26" height="10" rx="2" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" />
+            <polygon points="21,84 12,130 52,130 43,84" fill="#E58FA6" stroke="#2C2225" stroke-width="2" />
+            <rect x="10" y="130" width="44" height="9" rx="2" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" />
+            <path d="M12 139 L4 164 L18 164 L26 149 L38 149 L46 164 L60 164 L52 139 Z" fill="#E58FA6" stroke="#2C2225" stroke-width="2" stroke-linejoin="round" />
+          </g>
+
+          <!-- 中央偏左：Sanrio 彩虹與吉卜力三鷹小樹屋元素 -->
+          <g transform="translate(278, 38)">
+            <!-- 純色三層小彩虹 -->
+            <path d="M12 110 A58 58 0 0 1 128 110" fill="none" stroke="#E58FA6" stroke-width="7" stroke-linecap="round" />
+            <path d="M22 110 A48 48 0 0 1 118 110" fill="none" stroke="#F9E79F" stroke-width="7" stroke-linecap="round" />
+            <path d="M32 110 A38 38 0 0 1 108 110" fill="none" stroke="#AED6F1" stroke-width="7" stroke-linecap="round" />
+            <!-- 可愛雲朵 -->
+            <circle cx="16" cy="114" r="10" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" />
+            <circle cx="28" cy="112" r="12" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" />
+            <circle cx="122" cy="114" r="10" fill="#FFFFFF" stroke="#2C2225" stroke-width="2" />
+            <!-- 吉卜力森系圓頂小屋 -->
+            <rect x="52" y="102" width="36" height="46" rx="16" fill="#D5F5E3" stroke="#2C2225" stroke-width="2" />
+            <circle cx="70" cy="118" r="6" fill="#FFFFFF" stroke="#2C2225" stroke-width="1.8" />
+            <path d="M46 108 Q70 86 94 108" fill="#82E0AA" stroke="#2C2225" stroke-width="2" />
+          </g>
+
+          <!-- 中央標題印章（日系手帳貼紙風） -->
+          <g transform="translate(425, 42)">
+            <rect x="0" y="0" width="124" height="72" rx="14" fill="#FFFFFF" stroke="#8E354A" stroke-width="2.5" />
+            <rect x="6" y="6" width="112" height="60" rx="10" fill="none" stroke="#E58FA6" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="62" y="32" text-anchor="middle" font-size="14" font-weight="900" fill="#8E354A">東京 × 仙台</text>
+            <text x="62" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#2C2225">春櫻漫遊 2027</text>
+          </g>
+
+          <!-- 右側偏中：仙台瑞鳳殿（桃山建築屋頂意象） -->
+          <g transform="translate(566, 62)">
+            <!-- 底座石垣 -->
+            <rect x="14" y="102" width="76" height="24" rx="3" fill="#D5D8DC" stroke="#2C2225" stroke-width="2" />
+            <!-- 殿身 -->
+            <rect x="24" y="72" width="56" height="30" fill="#2C2225" stroke="#2C2225" stroke-width="2" />
+            <rect x="34" y="78" width="10" height="18" fill="#F9E79F" />
+            <rect x="60" y="78" width="10" height="18" fill="#F9E79F" />
+            <!-- 華麗屋頂與金色千鳥破風 -->
+            <path d="M8 72 Q52 44 96 72 L86 76 L18 76 Z" fill="#8E354A" stroke="#2C2225" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="52,50 40,68 64,68" fill="#F7DC6F" stroke="#2C2225" stroke-width="1.8" />
+          </g>
+
+          <!-- 最右側：仙台伊達政宗騎馬像剪影（弦月頭盔） -->
+          <g transform="translate(684, 48)">
+            <!-- 台座 -->
+            <rect x="16" y="114" width="66" height="26" rx="4" fill="#AEB6BF" stroke="#2C2225" stroke-width="2" />
+            <!-- 戰馬簡約幾何 -->
+            <ellipse cx="48" cy="92" rx="22" ry="11" fill="#2C2225" />
+            <line x1="32" y1="100" x2="28" y2="114" stroke="#2C2225" stroke-width="4" stroke-linecap="round" />
+            <line x1="42" y1="101" x2="42" y2="114" stroke="#2C2225" stroke-width="4" stroke-linecap="round" />
+            <line x1="58" y1="101" x2="62" y2="114" stroke="#2C2225" stroke-width="4" stroke-linecap="round" />
+            <path d="M64 88 L76 70 L84 76 L72 92 Z" fill="#2C2225" />
+            <!-- 伊達政宗與弦月前立 -->
+            <rect x="42" y="64" width="12" height="20" rx="4" fill="#2C2225" />
+            <circle cx="48" cy="56" r="7" fill="#2C2225" />
+            <path d="M39 48 Q48 58 59 46 Q50 52 39 48 Z" fill="#F7DC6F" stroke="#2C2225" stroke-width="1.2" />
+          </g>
+
+          <!-- 飄落五瓣梅花／櫻花花瓣點綴 -->
+          <g fill="#E58FA6" stroke="#8E354A" stroke-width="1">
+            <circle cx="155" cy="36" r="5" />
+            <circle cx="262" cy="28" r="4.5" />
+            <circle cx="408" cy="24" r="5.5" />
+            <circle cx="556" cy="28" r="4.5" />
+            <circle cx="670" cy="24" r="5" />
+            <path d="M245 152 Q253 146 257 155 Q248 159 245 152 Z" />
+            <path d="M482 146 Q490 140 494 149 Q485 153 482 146 Z" />
+            <path d="M642 156 Q650 150 654 159 Q645 163 642 156 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 四大分類導覽按鈕（隨頁面正常捲動，高度至少 64px，選取中為梅花粉紅底 #E58FA6） -->
+      <nav aria-label="主導覽選單" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button type="button" id="tab-btn-overview" onclick="switchTab('overview')"
+          class="min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#E58FA6] text-white border-[#8E354A]">
+          <span class="text-xl leading-none" aria-hidden="true">🧭</span>
           <span>總覽</span>
         </button>
 
-        <button type="button" id="nav-itinerary" onclick="switchSection('itinerary')"
-          class="nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#FFFDF9] text-[#262322] border-[#E2D9CC] hover:border-[#C84B31]">
-          <span class="text-lg leading-none" aria-hidden="true">🗓️</span>
+        <button type="button" id="tab-btn-itinerary" onclick="switchTab('itinerary')"
+          class="min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#FFFFFF] text-[#2C2225] border-[#E58FA6] hover:bg-[#FDF2F5]">
+          <span class="text-xl leading-none" aria-hidden="true">🗓️</span>
           <span>每日行程</span>
         </button>
 
-        <button type="button" id="nav-checklist" onclick="switchSection('checklist')"
-          class="nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#FFFDF9] text-[#262322] border-[#E2D9CC] hover:border-[#C84B31]">
-          <span class="text-lg leading-none" aria-hidden="true">🧳</span>
+        <button type="button" id="tab-btn-checklist" onclick="switchTab('checklist')"
+          class="min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#FFFFFF] text-[#2C2225] border-[#E58FA6] hover:bg-[#FDF2F5]">
+          <span class="text-xl leading-none" aria-hidden="true">🧳</span>
           <span>行前清單</span>
         </button>
 
-        <button type="button" id="nav-lodging" onclick="switchSection('lodging')"
-          class="nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#FFFDF9] text-[#262322] border-[#E2D9CC] hover:border-[#C84B31]">
-          <span class="text-lg leading-none" aria-hidden="true">🏨</span>
-          <span>住宿速查</span>
+        <button type="button" id="tab-btn-more" onclick="switchTab('more')"
+          class="min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#FFFFFF] text-[#2C2225] border-[#E58FA6] hover:bg-[#FDF2F5]">
+          <span class="text-xl leading-none" aria-hidden="true">📌</span>
+          <span>其餘資訊</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- 主內容容器 -->
-  <main class="max-w-3xl mx-auto px-4 pb-10 space-y-6">
+  <!-- ==================== 主內容區域 ==================== -->
+  <main class="max-w-3xl mx-auto px-4 pb-12 space-y-5">
 
-    <!-- ==================== 一、總覽區塊 ==================== -->
-    <section id="section-overview" class="space-y-4">
-      <!-- 出發倒數 / 旅程進行中智慧看板 -->
-      <div id="trip-status-banner" class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5">
-        <!-- 由 JS 動態渲染倒數或旅程中提醒 -->
+    <!-- ==================== 分頁 1：總覽 ==================== -->
+    <section id="panel-overview" class="space-y-5">
+      <!-- 出發倒數 / 旅程進行中提醒卡片 -->
+      <div id="countdown-card" class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5">
+        <!-- 由 JS 動態生成倒數或進行中提醒 -->
       </div>
 
-      <!-- 匯率設定小卡（同步影響每日記帳與12天總支出港幣換算） -->
-      <div class="bg-[#EFECE6] border-2 border-[#C7BFB2] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm font-bold text-[#262322]">
-          💱 日圓兌港幣匯率設定（1 JPY = <span id="current-rate-display" class="text-[#C84B31] font-black">0.052</span> HKD）
+      <!-- 模擬旅程日期切換器（方便隨時預覽旅程期間顯示效果） -->
+      <div class="bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-2xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-base font-bold text-[#8E354A]">🕒 狀態預覽切換</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="sim-real-btn" onclick="setSimMode('real')"
+              class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#E58FA6] text-white cursor-pointer">
+              即時倒數模式
+            </button>
+            <button type="button" id="sim-trip-btn" onclick="setSimMode('during')"
+              class="px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer">
+              模擬旅程中（Day 1）
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <label for="global-jpy-rate" class="text-xs text-[#635B56] font-bold">自訂匯率：</label>
-          <input id="global-jpy-rate" type="number" step="0.0001" min="0.001" max="1"
-            onchange="updateGlobalRate(this.value)"
-            class="w-24 bg-white border-2 border-[#C7BFB2] rounded-xl px-2.5 py-1 text-xs sm:text-sm font-bold text-[#262322] focus:outline-none focus:border-[#C84B31]" />
-        </div>
+        <ul class="point-list text-sm text-[#635358] mt-2">
+          <li>旅程開始後（2027/03/24 – 04/07），上方看板會自動切換為「目前旅行天數」與「下一個行程提醒」。</li>
+        </ul>
       </div>
 
-      <!-- 去程與回程登機證卡片 -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="font-hand text-lg sm:text-xl font-black text-[#262322]">✈️ 航班登機證資訊</h2>
-          <span class="text-xs font-bold text-[#635B56]">台港與日本時差 +1 小時</span>
-        </div>
-        <div id="boarding-passes-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- 由 JS 動態渲染去程與回程登機證 -->
-        </div>
-      </div>
-
-      <!-- 12 天路線總覽摘要卡 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5">
-        <h3 class="font-hand text-base sm:text-lg font-black text-[#262322] mb-2">🗺️ 12 天賞楓路線重點</h3>
-        <div id="overview-route-summary" class="space-y-2 text-xs sm:text-sm text-[#262322]">
+      <!-- 去程與回程航班登機證卡片 -->
+      <div class="space-y-3">
+        <h2 class="text-xl font-black text-[#2C2225] flex items-center gap-2">
+          <span>✈️</span> <span>航班資訊（登機證）</span>
+        </h2>
+        <div id="boarding-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 區塊底部快捷按鈕 -->
-      <div class="pt-2 flex flex-wrap gap-2.5 justify-between">
-        <button type="button" onclick="scrollToTopMenu()"
-          class="flex-1 min-h-[52px] bg-[#1D3557] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          ↑ 返回主選單與頂部
-        </button>
-        <button type="button" onclick="switchSection('itinerary')"
-          class="flex-1 min-h-[52px] bg-[#C84B31] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          前往每日行程 →
+      <!-- 15 天行程總覽速查表（Point Form） -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-xl font-black text-[#2C2225] flex items-center gap-2">
+          <span>🌸</span> <span>15 天東京・仙台賞櫻路線總覽</span>
+        </h2>
+        <div id="overview-days-list" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </div>
+
+      <!-- 底部返回主選單按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="backToMainMenu()"
+          class="w-full min-h-[56px] bg-[#E58FA6] text-white font-bold text-base rounded-2xl border-2 border-[#8E354A] px-4 py-3 cursor-pointer hover:opacity-95">
+          ⬆️ 返回主選單
         </button>
       </div>
     </section>
 
-    <!-- ==================== 二、每日行程區塊 ==================== -->
-    <section id="section-itinerary" class="hidden space-y-4">
-      <!-- 6 顆雙日獨立按鈕（每兩天一個按鈕） -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-3.5 sm:p-4">
-        <div class="flex items-center justify-between mb-2.5">
-          <h2 class="font-hand text-base sm:text-lg font-black text-[#262322]">📅 選擇雙日行程區間（共 6 組）</h2>
-          <span class="text-xs text-[#635B56] font-bold">點選後可切換同組第 1 / 第 2 天</span>
+    <!-- ==================== 分頁 2：每日行程（15天獨立按鈕） ==================== -->
+    <section id="panel-itinerary" class="hidden space-y-4">
+      <!-- 15 天獨立日期選擇按鈕 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-black text-[#2C2225]">📅 選擇旅行日期（共 15 天）</h2>
+          <span class="text-sm font-bold text-[#8E354A]">點選查看當日安排</span>
         </div>
-        <div id="pair-buttons-container" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <!-- 由 JS 動態生成 6 顆雙日按鈕 -->
+        <div id="day-buttons-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <!-- 由 JS 動態生成 Day 1 至 Day 15 獨立按鈕 -->
         </div>
       </div>
 
-      <!-- 隨捲動保持可見的每日資訊摘要區（sticky） -->
-      <div id="sticky-day-summary"
-        class="sticky top-2 z-30 bg-[#FFFDF9] border-2 border-[#C84B31] rounded-2xl p-3.5 sm:p-4">
-        <!-- 由 JS 動態渲染當日天氣、穿搭、住宿與同組日期切換 -->
+      <!-- 隨捲動保持可見的每日資訊摘要區（Sticky Header） -->
+      <div id="sticky-day-info" class="sticky top-2 z-30 bg-[#FFFFFF] border-2 border-[#8E354A] rounded-3xl p-4">
+        <!-- 由 JS 動態渲染天氣、穿搭與指定住宿資訊 -->
       </div>
 
-      <!-- 晴天 / 雨天備案切換列 -->
-      <div class="bg-[#EFECE6] border-2 border-[#C7BFB2] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-sm font-bold text-[#262322]">行程方案模式：</span>
-          <button type="button" id="mode-sunny-btn" onclick="setWeatherMode('sunny')"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#C84B31] text-white border-[#C84B31]">
-            ☀️ 晴天主行程
+      <!-- 晴天 / 雨天替代方案切換列 -->
+      <div class="bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-base font-bold text-[#2C2225]">行程模式：</span>
+          <button type="button" id="btn-weather-sunny" onclick="switchWeatherPlan('sunny')"
+            class="px-4 py-2 rounded-xl text-base font-bold border-2 border-[#8E354A] bg-[#E58FA6] text-white cursor-pointer">
+            ☀️ 晴天行程
           </button>
-          <button type="button" id="mode-rainy-btn" onclick="setWeatherMode('rainy')"
-            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#FFFDF9] text-[#262322] border-[#C7BFB2]">
-            🌧️ 雨天替代方案
+          <button type="button" id="btn-weather-rainy" onclick="switchWeatherPlan('rainy')"
+            class="px-4 py-2 rounded-xl text-base font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer">
+            ☔ 雨天替代方案
           </button>
         </div>
-        <span id="day-completion-badge" class="text-xs font-bold text-[#9E2A2B] bg-[#FBECEF] px-2.5 py-1 rounded-full border border-[#E5AEB8]">
-          完成 0 / 0 項
+        <span id="day-done-counter" class="text-sm font-bold text-[#8E354A] bg-[#FDF2F5] px-3 py-1 rounded-full border border-[#EBCAD3]">
+          已完成 0 / 0 項
         </span>
       </div>
 
-      <!-- 行程時間軸與相鄰交通指引卡 -->
-      <div id="timeline-cards-container" class="space-y-3">
+      <!-- 行程時間軸與景點之間交通指引 -->
+      <div id="itinerary-timeline-area" class="space-y-3">
         <!-- 由 JS 動態渲染 -->
       </div>
 
-      <!-- 每日日圓花費記帳卡（即時換算港幣） -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5 space-y-3">
+      <!-- 每日花費紀錄（日圓 JPY 換算港幣 HKD） -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-hand text-base sm:text-lg font-black text-[#262322]">💴 當日花費記帳（日圓 → 港幣）</h3>
-          <div class="text-xs sm:text-sm font-bold text-[#9E2A2B]">
-            當日小計：¥<span id="day-expense-jpy">0</span>（約 HK$<span id="day-expense-hkd">0.0</span>）
+          <h3 class="text-lg font-black text-[#2C2225]">💴 當日花費紀錄（JPY → HKD）</h3>
+          <div class="text-sm font-bold text-[#8E354A]">
+            匯率：1 JPY = <span id="itinerary-rate-label">0.0486</span> HKD
           </div>
         </div>
 
-        <form onsubmit="addDayExpense(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <input id="day-exp-label" type="text" required placeholder="項目說明（如：午餐海鮮丼、門票）"
-            class="sm:col-span-6 bg-[#FAF7F2] border-2 border-[#E2D9CC] rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C84B31]" />
-          <input id="day-exp-jpy" type="number" required min="1" step="1" placeholder="日圓金額 (JPY)"
-            class="sm:col-span-3 bg-[#FAF7F2] border-2 border-[#E2D9CC] rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C84B31]" />
+        <ul class="point-list text-base text-[#2C2225]">
+          <li>當日花費累計：<strong>¥<span id="day-spend-jpy">0</span></strong>（約 <strong>HK$<span id="day-spend-hkd">0.00</span></strong>）</li>
+        </ul>
+
+        <form onsubmit="handleAddDailyExpense(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <input id="input-exp-name" type="text" required placeholder="項目（如：仙台牛舌定食、瑞鳳殿門票）"
+            class="sm:col-span-6 bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-xl px-3.5 py-2.5 text-base focus:outline-none focus:border-[#E58FA6]" />
+          <input id="input-exp-jpy" type="number" required min="1" step="1" placeholder="日圓金額 (JPY)"
+            class="sm:col-span-3 bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-xl px-3.5 py-2.5 text-base focus:outline-none focus:border-[#E58FA6]" />
           <button type="submit"
-            class="sm:col-span-3 bg-[#1D3557] text-white font-hand font-bold text-sm rounded-xl px-3 py-2 cursor-pointer hover:opacity-95">
+            class="sm:col-span-3 bg-[#E58FA6] text-white font-bold text-base rounded-xl border-2 border-[#8E354A] px-3 py-2.5 cursor-pointer">
             ＋ 新增花費
           </button>
         </form>
 
-        <div id="day-expense-list" class="space-y-2">
-          <!-- 由 JS 動態渲染當日花費明細 -->
+        <div id="day-expense-items" class="space-y-2">
+          <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 區塊底部快捷按鈕 -->
-      <div class="pt-2 flex flex-wrap gap-2.5 justify-between">
-        <button type="button" onclick="scrollToTopMenu()"
-          class="flex-1 min-h-[52px] bg-[#1D3557] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          ↑ 返回主選單與頂部
-        </button>
-        <button type="button" onclick="switchSection('checklist')"
-          class="flex-1 min-h-[52px] bg-[#C84B31] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          前往行前清單 →
+      <!-- 底部返回主選單按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="backToMainMenu()"
+          class="w-full min-h-[56px] bg-[#E58FA6] text-white font-bold text-base rounded-2xl border-2 border-[#8E354A] px-4 py-3 cursor-pointer hover:opacity-95">
+          ⬆️ 返回主選單
         </button>
       </div>
     </section>
 
-    <!-- ==================== 三、行前清單區塊 ==================== -->
-    <section id="section-checklist" class="hidden space-y-4">
-      <!-- 整體準備進度卡 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <h2 class="font-hand text-lg sm:text-xl font-black text-[#262322]">🧳 出發前準備進度</h2>
-          <span id="checklist-summary-text" class="text-xs sm:text-sm font-bold text-[#C84B31]">
+    <!-- ==================== 分頁 3：行前清單 ==================== -->
+    <section id="panel-checklist" class="hidden space-y-5">
+      <!-- 準備進度總覽卡片 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-black text-[#2C2225]">🧳 出發前準備進度</h2>
+          <span id="prep-progress-text" class="text-base font-black text-[#8E354A]">
             已完成 0 / 0 項（0%）
           </span>
         </div>
-        <div class="w-full h-3.5 bg-[#EFECE6] rounded-full overflow-hidden border border-[#C7BFB2]">
-          <div id="checklist-progress-bar" class="h-full bg-[#C84B31] transition-all duration-300" style="width: 0%;"></div>
+        <div class="w-full h-4 bg-[#FDF2F5] rounded-full border-2 border-[#EBCAD3] overflow-hidden">
+          <div id="prep-progress-bar" class="h-full bg-[#E58FA6] transition-all duration-300" style="width: 0%;"></div>
         </div>
+        <ul class="point-list text-sm text-[#635358]">
+          <li>所有勾選與新增項目均自動保存在本機瀏覽器中。</li>
+        </ul>
       </div>
 
-      <!-- 行前待辦卡片 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5 space-y-3">
+      <!-- 行前待辦區塊 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-hand text-base sm:text-lg font-black text-[#1D3557]">📌 行前待辦</h3>
-          <span id="todo-count-badge" class="text-xs font-bold bg-[#EBF4FA] text-[#1D3557] px-2.5 py-1 rounded-full border border-[#9EC5DF]">0 / 0</span>
+          <h3 class="text-lg font-black text-[#8E354A]">📋 行前待辦</h3>
+          <span id="todo-badge" class="text-sm font-bold bg-[#FDF2F5] text-[#8E354A] px-3 py-1 rounded-full border border-[#EBCAD3]">0 / 0</span>
         </div>
 
-        <form onsubmit="addChecklistItem(event, 'todo')" class="flex gap-2">
-          <input id="new-todo-input" type="text" required placeholder="新增行前待辦（例如：確認護照效期、預約指定席）"
-            class="flex-1 bg-[#FAF7F2] border-2 border-[#E2D9CC] rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#1D3557]" />
+        <form onsubmit="handleAddPrepItem(event, 'todo')" class="flex gap-2">
+          <input id="input-todo-text" type="text" required placeholder="新增行前待辦（如：預約六義園或餐廳）"
+            class="flex-1 bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-xl px-3.5 py-2.5 text-base focus:outline-none focus:border-[#E58FA6]" />
           <button type="submit"
-            class="bg-[#1D3557] text-white font-hand font-bold text-sm rounded-xl px-4 py-2 cursor-pointer shrink-0">
+            class="bg-[#E58FA6] text-white font-bold text-base rounded-xl border-2 border-[#8E354A] px-4 py-2.5 cursor-pointer shrink-0">
             ＋ 新增
           </button>
         </form>
 
-        <div id="todo-list-container" class="space-y-2">
+        <div id="list-todo" class="space-y-2">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 行李準備卡片 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5 space-y-3">
+      <!-- 行李準備區塊 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-hand text-base sm:text-lg font-black text-[#9E2A2B]">🎒 行李準備</h3>
-          <span id="packing-count-badge" class="text-xs font-bold bg-[#FBECEF] text-[#9E2A2B] px-2.5 py-1 rounded-full border border-[#E5AEB8]">0 / 0</span>
+          <h3 class="text-lg font-black text-[#8E354A]">🎒 行李準備</h3>
+          <span id="packing-badge" class="text-sm font-bold bg-[#FDF2F5] text-[#8E354A] px-3 py-1 rounded-full border border-[#EBCAD3]">0 / 0</span>
         </div>
 
-        <form onsubmit="addChecklistItem(event, 'packing')" class="flex gap-2">
-          <input id="new-packing-input" type="text" required placeholder="新增行李項目（例如：防風外套、暖暖包、行動電源）"
-            class="flex-1 bg-[#FAF7F2] border-2 border-[#E2D9CC] rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#C84B31]" />
+        <form onsubmit="handleAddPrepItem(event, 'packing')" class="flex gap-2">
+          <input id="input-packing-text" type="text" required placeholder="新增行李項目（如：輕羽絨外套、摺疊傘）"
+            class="flex-1 bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-xl px-3.5 py-2.5 text-base focus:outline-none focus:border-[#E58FA6]" />
           <button type="submit"
-            class="bg-[#C84B31] text-white font-hand font-bold text-sm rounded-xl px-4 py-2 cursor-pointer shrink-0">
+            class="bg-[#E58FA6] text-white font-bold text-base rounded-xl border-2 border-[#8E354A] px-4 py-2.5 cursor-pointer shrink-0">
             ＋ 新增
           </button>
         </form>
 
-        <div id="packing-list-container" class="space-y-2">
+        <div id="list-packing" class="space-y-2">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 區塊底部快捷按鈕 -->
-      <div class="pt-2 flex flex-wrap gap-2.5 justify-between">
-        <button type="button" onclick="scrollToTopMenu()"
-          class="flex-1 min-h-[52px] bg-[#1D3557] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          ↑ 返回主選單與頂部
-        </button>
-        <button type="button" onclick="switchSection('lodging')"
-          class="flex-1 min-h-[52px] bg-[#C84B31] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          前往住宿速查 →
+      <!-- 底部返回主選單按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="backToMainMenu()"
+          class="w-full min-h-[56px] bg-[#E58FA6] text-white font-bold text-base rounded-2xl border-2 border-[#8E354A] px-4 py-3 cursor-pointer hover:opacity-95">
+          ⬆️ 返回主選單
         </button>
       </div>
     </section>
 
-    <!-- ==================== 四、住宿速查區塊（含四大卡片） ==================== -->
-    <section id="section-lodging" class="hidden space-y-4">
+    <!-- ==================== 分頁 4：其餘資訊（住宿、伴手禮退稅、緊急速查、總支出） ==================== -->
+    <section id="panel-more" class="hidden space-y-5">
 
-      <!-- 卡片 1：住宿清單 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-hand text-lg sm:text-xl font-black text-[#262322]">🏨 1. 住宿清單</h2>
-          <span class="text-xs font-bold text-[#635B56]">含地址、交通與訂房編號</span>
-        </div>
-        <div id="lodging-cards-container" class="space-y-3">
+      <!-- 1. 住宿速查清單 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-xl font-black text-[#2C2225]">🏨 住宿清單（全程連住不搬行李）</h2>
+        <div id="hotels-list-area" class="space-y-3">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 卡片 2：購物退稅與伴手禮 -->
-      <div class="bg-[#FBECEF] border-2 border-[#E5AEB8] rounded-2xl p-4 sm:p-5 space-y-3">
-        <h2 class="font-hand text-lg sm:text-xl font-black text-[#9E2A2B]">🛍️ 2. 購物退稅與伴手禮</h2>
-        <div id="souvenir-guide-container" class="space-y-2.5 text-xs sm:text-sm">
+      <!-- 2. 購物區域伴手禮推薦與退稅提醒 -->
+      <div class="bg-[#FDEDEC] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-xl font-black text-[#8E354A]">🛍️ 購物區域伴手禮與退稅提醒</h2>
+        <div id="shopping-zones-area" class="space-y-3">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 卡片 3：旅遊與緊急資訊速查 -->
-      <div class="bg-[#FFFDF9] border-2 border-[#E2D9CC] rounded-2xl p-4 sm:p-5 space-y-3">
-        <h2 class="font-hand text-lg sm:text-xl font-black text-[#1D3557]">🆘 3. 旅遊與緊急資訊速查</h2>
-        <div id="emergency-info-container" class="space-y-3 text-xs sm:text-sm">
+      <!-- 3. 旅遊與緊急資訊速查區 -->
+      <div class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-xl font-black text-[#2C2225]">🆘 旅遊資訊與緊急聯絡速查</h2>
+        <div id="emergency-area" class="space-y-3">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 卡片 4：12 天總支出彙整 -->
-      <div class="bg-[#FDF4DC] border-2 border-[#E6C875] rounded-2xl p-4 sm:p-5 space-y-3">
-        <h2 class="font-hand text-lg sm:text-xl font-black text-[#262322]">💰 4. 12 天總支出彙整</h2>
-        <div id="total-budget-container" class="space-y-3 text-xs sm:text-sm">
+      <!-- 4. 全行程總支出彙整與即時匯率設定 -->
+      <div class="bg-[#FEF9E7] border-2 border-[#E6C875] rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-black text-[#2C2225]">💰 全行程總支出彙整</h2>
+          <div class="flex items-center gap-2 bg-[#FFFFFF] border border-[#E6C875] rounded-xl px-3 py-1.5">
+            <label for="rate-adjust-input" class="text-sm font-bold text-[#2C2225]">1 JPY =</label>
+            <input id="rate-adjust-input" type="number" step="0.0001" min="0.001" max="1"
+              onchange="updateExchangeRate(this.value)"
+              class="w-24 border border-[#E58FA6] rounded-lg px-2 py-0.5 text-base font-bold text-[#8E354A]" />
+            <span class="text-sm font-bold text-[#2C2225]">HKD</span>
+          </div>
+        </div>
+        <div id="total-budget-area" class="space-y-3">
           <!-- 由 JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 區塊底部快捷按鈕 -->
-      <div class="pt-2 flex flex-wrap gap-2.5 justify-between">
-        <button type="button" onclick="scrollToTopMenu()"
-          class="flex-1 min-h-[52px] bg-[#1D3557] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          ↑ 返回主選單與頂部
-        </button>
-        <button type="button" onclick="switchSection('overview')"
-          class="flex-1 min-h-[52px] bg-[#C84B31] text-white font-hand font-bold text-sm rounded-2xl px-4 py-3 cursor-pointer hover:opacity-95">
-          回到總覽頁 →
+      <!-- 底部返回主選單按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="backToMainMenu()"
+          class="w-full min-h-[56px] bg-[#E58FA6] text-white font-bold text-base rounded-2xl border-2 border-[#8E354A] px-4 py-3 cursor-pointer hover:opacity-95">
+          ⬆️ 返回主選單
         </button>
       </div>
     </section>
@@ -410,1716 +512,1782 @@
   <script>
     /**
      * =========================================================================
-     * 集中設定區塊：TRIP_DATA
-     * 整合自試算表《行程 sample》（7大阪_8京都、9嵐山_10琉璃光院、
-     * 11金澤_12白川鄉、13富山黑部_14高山、15下呂_16吉卜力、17outlet_18NGO、最後計算）
-     * 凡試算表未填寫或補齊之資訊，皆以 isDemo: true 標記並顯示 [示範資料]。
+     * 集中設定物件：TRIP_DATA（繁體中文註解，方便日後一鍵替換）
+     * 整合自試算表《東京仙台賞櫻 (24 Mar - 7 Apr 2027)》：
+     * - 包含 3/24 至 4/7 共 15 天完整行程、交通路線與費用、門票區間、
+     *   新宿御苑禁酒安檢、哈利波特影城嚴格預約、吉卜力美術館、
+     *   千鳥之淵夜櫻、目黑川、仙台榴岡公園、瑞鳳殿、仙台城跡、
+     *   三神峯公園、新寺地區、西公園夜櫻、三井 OUTLET PARK 木更津等。
+     * - 凡試算表未填寫之欄位皆以 isDemo: true 標註並顯示 [示範資料]。
      * =========================================================================
      */
     const TRIP_DATA = {
-      title: "關西・北陸・名古屋紅葉之旅",
-      startDate: "2026-11-07",
-      endDate: "2026-11-18",
-      totalDays: 12,
-      defaultJpyToHkdRate: 0.052, // 1 JPY 約 0.052 HKD（可於頁面即時修改）
+      tripName: "東京仙台賞櫻 (24 Mar - 7 Apr 2027)",
+      destination: "日本東京・仙台",
+      startDate: "2027-03-24",
+      endDate: "2027-04-07",
+      defaultRateJpyToHkd: 0.0486,
 
+      // 航班資訊（當地時間 HKT / JST(JPT)，計入 +1 小時時差）
       flights: {
         outbound: {
-          label: "去程航班",
-          isDemo: false,
-          airline: "國泰航空 Cathay Pacific（試算表航班時段）",
-          flightNo: "CX566",
-          departAirport: "香港國際機場 (HKG)",
-          departTerminal: "第1航廈 T1",
-          arriveAirport: "關西國際機場 (KIX)",
-          arriveTerminal: "第1航廈 T1",
-          departDateTime: "2026/11/07 13:20（HKT 香港時間）",
-          arriveDateTime: "2026/11/07 17:40（JST 日本時間，含 +1 小時時差）",
-          flightDuration: "約 3 小時 20 分鐘",
-          note: "試算表紀錄：HKG to KIX (13:20 - 17:40)，隨後搭乘利木津巴士前往大阪梅田（1,800 日圓）。"
-        },
-        inbound: {
-          label: "回程航班",
+          direction: "去程航班",
           isDemo: true,
           airline: "國泰航空 Cathay Pacific",
-          flightNo: "CX539",
-          departAirport: "中部國際機場 (NGO)",
-          departTerminal: "第1航廈 T1",
+          flightNo: "CX504",
+          departAirport: "香港國際機場 (HKG)",
+          departTerminal: "第 1 航廈 (T1)",
+          arriveAirport: "東京成田國際機場 (NRT)",
+          arriveTerminal: "第 2 航廈 (T2)",
+          departTimeLocal: "2027/03/24（三）09:10 HKT",
+          arriveTimeLocal: "2027/03/24（三）14:25 JST (JPT)",
+          timezoneNote: "東京比香港快 1 小時（+1 小時時差）",
+          flightDuration: "約 4 小時 15 分鐘"
+        },
+        inbound: {
+          direction: "回程航班",
+          isDemo: true,
+          airline: "國泰航空 Cathay Pacific",
+          flightNo: "CX505",
+          departAirport: "東京成田國際機場 (NRT)",
+          departTerminal: "第 2 航廈 (T2)",
           arriveAirport: "香港國際機場 (HKG)",
-          arriveTerminal: "第1航廈 T1",
-          departDateTime: "2026/11/18 15:30（JST 日本時間）",
-          arriveDateTime: "2026/11/18 18:55（HKT 香港時間，含 -1 小時時差）",
-          flightDuration: "約 4 小時 25 分鐘",
-          note: "試算表 Day 12 為名古屋中部機場返程，航班班次與起降時間為合理示範安排，請依實際機票更新。"
+          arriveTerminal: "第 1 航廈 (T1)",
+          departTimeLocal: "2027/04/07（三）18:00 JST (JPT)",
+          arriveTimeLocal: "2027/04/07（三）21:50 HKT",
+          timezoneNote: "香港比東京慢 1 小時（-1 小時時差）",
+          flightDuration: "約 4 小時 50 分鐘"
         }
       },
 
-      // 6 組雙日按鈕設定（每兩天一個按鈕）
-      dayPairs: [
-        { id: "pair-1-2", label: "11/7(六) – 11/8(日)｜Day 1–2", days: [1, 2] },
-        { id: "pair-3-4", label: "11/9(一) – 11/10(二)｜Day 3–4", days: [3, 4] },
-        { id: "pair-5-6", label: "11/11(三) – 11/12(四)｜Day 5–6", days: [5, 6] },
-        { id: "pair-7-8", label: "11/13(五) – 11/14(六)｜Day 7–8", days: [7, 8] },
-        { id: "pair-9-10", label: "11/15(日) – 11/16(一)｜Day 9–10", days: [9, 10] },
-        { id: "pair-11-12", label: "11/17(二) – 11/18(三)｜Day 11–12", days: [11, 12] }
+      // 全程住宿清單（連住不搬行李）
+      hotels: [
+        {
+          id: "hotel-shinjuku-1",
+          stayRange: "3/24（三）– 3/31（三）｜連住 7 晚（Day 1 – Day 7）",
+          name: "東橫INN 東京新宿歌舞伎町",
+          isDemo: false,
+          address: "東京都新宿區歌舞伎町 2-20-15",
+          nearestStation: "東新宿站（副都心線・大江戶線）／JR新宿站東口",
+          walkTime: "東新宿站步行約 4 分鐘／JR新宿站步行約 12 分鐘",
+          checkIn: "15:00（會員 14:00）",
+          checkOut: "10:00",
+          bookingRef: "TYI-20270324-SJK",
+          bookingRefDemo: true,
+          mapQuery: "東横INN東京新宿歌舞伎町"
+        },
+        {
+          id: "hotel-sendai-1",
+          stayRange: "3/31（三）– 4/4（日）｜連住 4 晚（Day 8 – Day 11）",
+          name: "東橫INN 仙台站西口中央",
+          isDemo: false,
+          address: "宮城縣仙台市青葉區中央 1-1-10",
+          nearestStation: "JR仙台站西口／地下鐵仙台站",
+          walkTime: "JR仙台站西口步行約 4 分鐘",
+          checkIn: "15:00（會員 14:00）",
+          checkOut: "10:00",
+          bookingRef: "TYI-20270331-SDJ",
+          bookingRefDemo: true,
+          mapQuery: "東横INN仙台駅西口中央"
+        },
+        {
+          id: "hotel-tokyo-2",
+          stayRange: "4/4（日）– 4/7（三）｜連住 3 晚（Day 12 – Day 14）",
+          name: "東橫INN 東京新宿歌舞伎町（東京返程連住）",
+          isDemo: true,
+          address: "東京都新宿區歌舞伎町 2-20-15",
+          nearestStation: "東新宿站／JR新宿站",
+          walkTime: "東新宿站步行約 4 分鐘",
+          checkIn: "15:00",
+          checkOut: "10:00",
+          bookingRef: "TYI-20270404-SJK2",
+          bookingRefDemo: true,
+          mapQuery: "東横INN東京新宿歌舞伎町"
+        }
       ],
 
-      // 12 天完整行程資料
+      // 15 天完整每日行程（Day 1 至 Day 15）
       days: [
         {
           day: 1,
-          date: "2026-11-07",
-          displayDate: "11/7 (六)",
-          area: "大阪梅田",
+          dateStr: "3/24",
+          weekday: "週三",
+          fullDate: "2027-03-24",
+          title: "抵達東京・新宿歌舞伎町入住",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "⛅",
+            icon: "🌤️",
+            low: 8,
             high: 16,
-            low: 10,
-            rainProb: "20%",
-            outfit: "薄長袖＋針織衫或風衣，晚間梅田微涼建議加外套。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-osaka",
-            name: "大阪阪急呼吸飯店（ホテル阪急レスパイア大阪）",
-            areaTag: "大阪梅田（試算表：大阪梅田中津1號 / 大阪阪急呼吸飯店）",
-            address: "大阪府大阪市北区大深町1-1",
-            nearestStation: "JR大阪站／阪急梅田站／地下鐵御堂筋線梅田站",
-            walkMinutes: "步行約 3–5 分鐘",
-            checkIn: "15:00",
-            checkOut: "12:00",
-            bookingRef: "DEMO-KIX-20261107",
-            mapQuery: "ホテル阪急レスパイア大阪",
-            isDemo: true
+            rain: "20%",
+            isDemo: true,
+            outfit: [
+              "早春東京早晚微涼（8°C–16°C）",
+              "建議穿長袖薄針織衫加防風風衣",
+              "攜帶輕便摺疊傘備用"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d1-s1",
-              time: "13:20 – 17:40",
+              id: "d1-e1",
               type: "hub",
-              title: "抵達關西國際機場 (KIX)",
-              mustGo: false,
-              stayDuration: "約 80 分鐘（入境與領行李）",
-              note: "航班自香港 HKG 出發，抵達關西機場第1航廈後辦理入境並前往利木津巴士乘車處。",
-              mapQuery: "関西国際空港 第1ターミナル",
-              isDemo: false
+              time: "14:25 – 16:30",
+              title: "東京成田機場抵達 → 搭乘機場交通前往新宿",
+              isDemo: true,
+              bullets: [
+                "辦理入境審查、領取託運行李",
+                "領取或儲值 Suica / PASMO 交通卡",
+                "搭乘成田特快 N'EX 或利木津巴士前往新宿"
+              ],
+              mapQuery: "成田国際空港"
             },
             {
-              id: "d1-s2",
-              time: "19:00 – 20:00",
+              id: "d1-e2",
               type: "hub",
-              title: "搭乘利木津巴士前往大阪梅田飯店",
-              mustGo: false,
-              stayDuration: "車程約 60 分鐘",
-              note: "票價約 1,800 日圓；直達梅田區域，免拖行李多次轉乘。",
-              mapQuery: "大阪梅田 空港リムジンバス",
-              isDemo: false
+              time: "16:30 – 17:30",
+              title: "東橫INN 東京新宿歌舞伎町 辦理入住",
+              isDemo: false,
+              bullets: [
+                "辦理 Check-in 手續（連住 7 晚免搬行李）",
+                "放置大件行李並整理隨身賞櫻背包"
+              ],
+              mapQuery: "東横INN東京新宿歌舞伎町"
             },
             {
-              id: "d1-s3",
-              time: "20:30 – 21:30",
+              id: "d1-e3",
               type: "food",
-              title: "天婦羅 Makino 梅田店（天ぷら まきの）",
-              cuisine: "現炸天婦羅定食",
-              signature: "招牌炸玉子天婦羅、海鮮與蔬菜天婦羅定食",
-              budget: "約 ¥1,300 – ¥2,200 / 人",
-              bookingTip: "晚餐尖峰時段建議錯峰或現場候位，翻桌率中等。",
-              mapQuery: "天ぷら まきの 梅田",
-              isDemo: false
+              time: "18:30 – 20:00",
+              title: "新宿歌舞伎町・思出橫丁晚餐",
+              isDemo: true,
+              cuisine: "日式串燒／拉麵定食",
+              signature: "炭火雞肉串燒拼盤、豚骨醬油拉麵",
+              budget: "約 ¥1,500 – ¥2,800（HK$73 – HK$136）",
+              bookingTip: "首晚建議選擇翻桌快或免預約餐廳輕鬆用餐",
+              mapQuery: "新宿 思い出横丁"
             }
           ],
           rainyEvents: [
             {
               id: "d1-r1",
-              time: "13:20 – 19:30",
               type: "hub",
-              title: "關西機場入境 → 利木津巴士直達梅田",
-              mustGo: false,
-              stayDuration: "視當日班次",
-              note: "雨天優先選擇直達巴士或 JR HARUKA／特急至大阪站，減少戶外淋雨。",
-              mapQuery: "ホテル阪急レスパイア大阪",
-              isDemo: true
+              time: "14:25 – 17:00",
+              title: "成田特快 N'EX 直達新宿站（全室內動線）",
+              isDemo: true,
+              bullets: [
+                "雨天優先搭乘鐵道直達新宿站",
+                "可經由新宿地下道 Subnade 步行前往東新宿方向"
+              ],
+              mapQuery: "新宿駅"
             },
             {
               id: "d1-r2",
-              time: "20:00 – 21:30",
               type: "food",
-              title: "天婦羅 Makino 梅田店（室內動線用餐）",
-              cuisine: "現炸天婦羅定食",
-              signature: "炸玉子天婦羅、海老天婦羅",
-              budget: "約 ¥1,300 – ¥2,200 / 人",
-              bookingTip: "可利用梅田地下街步行前往，減少雨天影響。",
-              mapQuery: "天ぷら まきの 梅田",
-              isDemo: true
+              time: "18:30 – 20:00",
+              title: "新宿百貨美食街晚餐（Lumine Est / 高島屋）",
+              isDemo: true,
+              cuisine: "日式洋食／豬排定食",
+              signature: "炸豬排定食、漢堡排",
+              budget: "約 ¥1,800 – ¥3,000（HK$87 – HK$146）",
+              bookingTip: "百貨室內餐廳不受雨天影響，排隊舒適",
+              mapQuery: "ルミネエスト新宿"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "巴士",
-              direction: "往大阪市區梅田方向",
-              from: "關西國際機場第1航廈",
-              to: "大阪梅田利木津巴士站",
-              duration: "約 60 分鐘",
-              walkInfo: "航廈內步行約 8 分鐘至巴士乘車處",
-              isDemo: false
+              mode: "成田特快 N'EX／機場巴士",
+              direction: "往東京・新宿方向",
+              from: "成田機場第 2 航廈",
+              to: "JR新宿站",
+              duration: "約 85 分鐘",
+              fare: "約 ¥3,250（不計入市區交通預算）",
+              walkNote: "JR新宿站東口步行約 12 分鐘至飯店"
             },
             {
               afterIndex: 1,
-              mode: "步行",
-              direction: "往飯店與餐廳方向",
-              from: "梅田巴士站／飯店",
-              to: "天婦羅 Makino 梅田店",
-              duration: "約 8 分鐘（約 550m）",
-              walkInfo: "全程步行約 8 分鐘",
-              isDemo: true
+              mode: "全程步行",
+              direction: "往新宿站西口・思出橫丁方向",
+              from: "東橫INN 東京新宿歌舞伎町",
+              to: "新宿思出橫丁",
+              duration: "步行約 10 分鐘（距離約 750 公尺）",
+              fare: "¥0",
+              walkNote: "沿靖國通西行即可抵達"
             }
           ]
         },
         {
           day: 2,
-          date: "2026-11-08",
-          displayDate: "11/8 (日)",
-          area: "大阪梅田 → 京都東山・永觀堂",
+          dateStr: "3/25",
+          weekday: "週四",
+          fullDate: "2027-03-25",
+          title: "新宿御苑賞櫻・明治神宮・表參道",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "🍁",
-            high: 16,
+            icon: "🌸",
             low: 9,
-            rainProb: "15%",
-            outfit: "洋蔥式穿搭：長袖上衣＋中層毛衣或防風外套，傍晚賞夜楓務必帶外套。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-kyoto-omiya",
-            name: "京都四條大宮周邊住宿（試算表：京都四條大宮）",
-            areaTag: "京都四條大宮",
-            address: "京都府京都市中京区・下京区四条大宮周辺",
-            nearestStation: "阪急大宮站／嵐電四條大宮站",
-            walkMinutes: "步行約 3–6 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-KYO-20261108",
-            mapQuery: "四条大宮駅 京都",
-            isDemo: true
+            high: 17,
+            rain: "15%",
+            isDemo: false,
+            outfit: [
+              "白天陽光溫暖適合賞櫻散步（9°C–17°C）",
+              "建議穿好走的運動鞋（本日步行較多）",
+              "薄長袖搭配開襟外套方便穿脫"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d2-s1",
-              time: "10:00 – 12:00",
-              type: "shopping",
-              title: "clomus 梅田茶屋町",
-              items: "生活雜貨、文具選物、服飾配件",
-              taxFree: "依店鋪免稅櫃檯規範辦理（部分專櫃支援）",
-              hours: "11:00 – 20:00（以現場公告為準）",
-              note: "上午逛完茶屋町後返回飯店取行李，移動前往京都四條大宮辦理入住。",
-              mapQuery: "clomus 梅田茶屋町",
-              isDemo: false
+              id: "d2-e1",
+              type: "spot",
+              time: "09:30 – 12:00",
+              title: "新宿御苑（櫻花盛開名所）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "開放時間：09:00 – 17:30（18:00 閉園）",
+                "門票：¥500（櫻花季高峰建議提前線上預約）",
+                "重要規定：園內嚴禁攜帶酒精飲品，入口需檢查隨身包包",
+                "日本庭園與英式風景庭園超過 65 種櫻花齊放"
+              ],
+              mapQuery: "新宿御苑"
             },
             {
-              id: "d2-s2",
+              id: "d2-e2",
+              type: "spot",
               time: "13:30 – 15:30",
-              type: "spot",
-              title: "勅使坂 – 毘沙門堂",
+              title: "明治神宮・代代木公園",
               mustGo: true,
-              stayDuration: "約 1.5 – 2 小時",
-              note: "京都紅葉名所，勅使坂參道與境內楓葉層次豐富，適合午後光影拍攝。",
-              mapQuery: "毘沙門堂門跡 京都",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費參觀（文化館寶物殿另計）",
+                "參拜東京最具代表性神社，漫步百年森林參道",
+                "順遊鄰近代代木公園草坪賞早春櫻花"
+              ],
+              mapQuery: "明治神宮"
             },
             {
-              id: "d2-s3",
-              time: "17:30 – 20:30",
-              type: "spot",
-              title: "永觀堂放生池（夜楓點燈）",
-              mustGo: true,
-              stayDuration: "約 1.5 – 2 小時",
-              note: "試算表標註永觀堂放生池 (Hojo Pond) 紅葉；17:00 日落後搭配夜間點燈欣賞池畔楓紅倒影。",
-              mapQuery: "永観堂 放生池 京都",
-              isDemo: false
+              id: "d2-e3",
+              type: "shopping",
+              time: "15:30 – 18:30",
+              title: "表參道・原宿商圈逛街",
+              isDemo: false,
+              items: "日系設計師品牌、香氛美妝、聯名潮牌、竹下通可麗餅",
+              taxFree: "表參道之丘與大型旗艦店消費滿 ¥5,500（含稅）可享免稅",
+              hours: "多數店鋪 11:00 – 20:00",
+              bullets: [
+                "沿櫸木林蔭大道散步逛街",
+                "下午茶推薦體驗表參道人氣鬆餅或精品咖啡"
+              ],
+              mapQuery: "表参道ヒルズ"
             }
           ],
           rainyEvents: [
             {
               id: "d2-r1",
-              time: "10:30 – 13:00",
-              type: "shopping",
-              title: "clomus 梅田茶屋町 → 移動至京都四條大宮",
-              items: "室內逛街與選物",
-              taxFree: "依各店鋪標示為準",
-              hours: "11:00 – 20:00",
-              note: "雨天建議改搭阪急京都線特急由大阪梅田直達京都河原町／烏丸再轉往四條大宮。",
-              mapQuery: "四条大宮駅",
-              isDemo: true
+              type: "spot",
+              time: "10:00 – 12:30",
+              title: "新宿伊勢丹・高島屋百貨賞春裝與美食街",
+              isDemo: true,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "雨天替代方案：免淋雨逛新宿旗艦百貨",
+                "地下美食街選購櫻花限定和菓子"
+              ],
+              mapQuery: "伊勢丹 新宿店"
             },
             {
               id: "d2-r2",
-              time: "14:00 – 16:30",
-              type: "spot",
-              title: "京都文化博物館／錦市場室內 Arcade 散策",
-              mustGo: false,
-              stayDuration: "約 2 小時",
-              note: "雨天替代方案，避開山坡濕滑路段，改以有頂棚商店街與室內展館為主。",
-              mapQuery: "錦市場 京都",
-              isDemo: true
-            },
-            {
-              id: "d2-r3",
-              time: "17:30 – 19:30",
-              type: "food",
-              title: "京都四條周邊晚餐（[示範資料]）",
-              cuisine: "京料理／烏龍麵或定食",
-              signature: "京都湯豆腐定食、親子丼",
-              budget: "約 ¥1,500 – ¥2,800 / 人",
-              bookingTip: "雨天晚餐建議提早 30 分鐘入座。",
-              mapQuery: "京都 四条 夕食",
-              isDemo: true
+              type: "shopping",
+              time: "14:00 – 18:30",
+              title: "表參道之丘 Omotesando Hills ＆ 東急廣場",
+              isDemo: true,
+              items: "室内建築空間、選物店、咖啡廳",
+              taxFree: "館內免稅櫃檯統一辦理退稅",
+              hours: "11:00 – 20:00",
+              bullets: [
+                "安藤忠雄設計螺旋斜坡建築，全程室內逛街不淋雨"
+              ],
+              mapQuery: "表参道ヒルズ"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "電鐵",
-              direction: "大阪梅田 → 京都四條大宮 → 山科方向",
-              from: "大阪梅田站",
-              to: "JR山科站",
-              duration: "約 45 – 55 分鐘（含轉乘）",
-              walkInfo: "山科站出站後步行約 20 分鐘至毘沙門堂",
-              isDemo: false
+              mode: "JR 山手線／東京地下鐵副都心線",
+              direction: "往澀谷・原宿方向",
+              from: "新宿三丁目站／新宿站",
+              to: "明治神宮前站／原宿站",
+              duration: "搭乘約 5 分鐘",
+              fare: "約 ¥210",
+              walkNote: "新宿御苑步行至新宿三丁目站約 5 分鐘；原宿站出站步行 3 分鐘達明治神宮入口"
             },
             {
               afterIndex: 1,
-              mode: "地下鐵＋步行",
-              direction: "山科 → 蹴上站 → 永觀堂",
-              from: "地下鐵山科站",
-              to: "永觀堂（蹴上站步行約 15 分鐘）",
-              duration: "搭乘約 7 分鐘＋步行約 15 分鐘",
-              walkInfo: "蹴上站至永觀堂步行約 15 分鐘（約 1.1km）",
-              isDemo: false
+              mode: "全程步行",
+              direction: "往表參道大道方向",
+              from: "明治神宮南參道口",
+              to: "表參道中心區",
+              duration: "步行約 10 分鐘（距離約 800 公尺）",
+              fare: "¥0",
+              walkNote: "經過神宮橋沿表參道林蔭道直行"
             }
           ]
         },
         {
           day: 3,
-          date: "2026-11-09",
-          displayDate: "11/9 (一)",
-          area: "京都嵐山・嵯峨野・新京極",
+          dateStr: "3/26",
+          weekday: "週五",
+          fullDate: "2027-03-26",
+          title: "三麗鷗彩虹樂園 Sanrio Puroland 夢幻一日",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "🚂",
-            high: 16,
-            low: 9,
-            rainProb: "15%",
-            outfit: "輕便好走的步鞋＋針織衫與防風外套，嵐山河畔午後微涼。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-kyoto-omiya-d3",
-            name: "京都四條大宮周邊住宿（試算表：京都四條大宮）",
-            areaTag: "京都四條大宮（連住）",
-            address: "京都府京都市中京区・下京区四条大宮周辺",
-            nearestStation: "嵐電四條大宮站",
-            walkMinutes: "步行約 3–6 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-KYO-20261108",
-            mapQuery: "嵐電 四条大宮駅",
-            isDemo: true
+            icon: "🎀",
+            low: 8,
+            high: 15,
+            rain: "30%",
+            isDemo: false,
+            outfit: [
+              "園區為全室內空調空間，建議洋蔥式穿法",
+              "外穿防風外套，內搭可愛拍照色系上衣",
+              "適合配戴三麗鷗髮箍拍照"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d3-s1",
-              time: "09:52 – 10:17",
-              type: "hub",
-              title: "嵐電：四條大宮站 → 嵐山站",
-              mustGo: false,
-              stayDuration: "車程 25 分鐘",
-              note: "搭乘京福電氣鐵道嵐山本線，下車後沿桂川河畔步行約 12 分鐘前往祐齋亭。",
-              mapQuery: "嵐電 嵐山駅",
-              isDemo: false
-            },
-            {
-              id: "d3-s2",
-              time: "10:30 – 11:00",
+              id: "d3-e1",
               type: "spot",
-              title: "嵐山 祐齋亭（預約時段 10:30 – 11:00）",
+              time: "09:30 – 17:30",
+              title: "三麗鷗彩虹樂園 Sanrio Puroland",
               mustGo: true,
-              stayDuration: "約 45 – 60 分鐘",
-              note: "門票 2,000 日圓；已預約 QR code，Booking No：YSEDDV。營業時間 10:00 – 17:00（週四公休）。",
-              mapQuery: "祐斎亭 嵐山",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 7 – 8 小時",
+              bullets: [
+                "門票：約 ¥3,900 – ¥5,300（依入園日浮動票價，建議提前網上購票並預約來場時間）",
+                "必看亮點：奇蹟禮物遊行、Hello Kitty 城堡、美樂蒂＆酷洛米乘船遊",
+                "全室內主題樂園，完全不受戶外天氣影響"
+              ],
+              mapQuery: "サンリオピューロランド"
             },
             {
-              id: "d3-s3",
-              time: "12:30 報到 / 13:02 – 13:25",
-              type: "spot",
-              title: "嵯峨野嵐山小火車（5號透明車廂 6C）",
-              mustGo: true,
-              stayDuration: "車程約 23 分鐘（13:02 小火車嵯峨 → 13:25 小火車龜岡）",
-              note: "車票 880 日圓；Booking No：ARS_SAGANO_KANKO-20261009-AMFU。需於 12:30 報到。",
-              mapQuery: "トロッコ嵯峨駅",
-              isDemo: false
-            },
-            {
-              id: "d3-s4",
-              time: "14:09 – 15:44",
-              type: "spot",
-              title: "琵琶湖山谷纜車 山麓車站（備選路線）",
-              mustGo: false,
-              stayDuration: "視當日行程與上行末班車（16:00）安排",
-              note: "試算表列為 14:09 – 15:44 備選路線；亦可選擇嵐山渡月橋與天龍寺周邊散策。",
-              mapQuery: "びわ湖バレイ 山麓駅",
-              isDemo: false
-            },
-            {
-              id: "d3-s5",
-              time: "16:47 – 18:10",
+              id: "d3-e2",
               type: "food",
-              title: "祇園茶屋たばねのし 新京極店",
-              cuisine: "日式可麗餅與茶飲",
-              signature: "抹茶布蕾可麗餅、焙茶甜品",
-              budget: "約 ¥900 – ¥1,500 / 人",
-              bookingTip: "營業時間 12:00 – 20:00，下午至傍晚為點心時段。",
-              mapQuery: "祇園茶屋たばねのし 新京極店",
-              isDemo: false
+              time: "12:30 – 13:30",
+              title: "園區主題角色餐廳（Character Food Court）",
+              isDemo: true,
+              cuisine: "日系造型咖哩與甜點",
+              signature: "大耳狗藍色咖哩飯、美樂蒂粉紅聖代",
+              budget: "約 ¥1,500 – ¥2,400（HK$73 – HK$117）",
+              bookingTip: "建議 11:45 前提早入座避開遊行前後用餐尖峰",
+              mapQuery: "サンリオピューロランド レストラン"
             },
             {
-              id: "d3-s6",
-              time: "18:30 – 19:30",
+              id: "d3-e3",
               type: "shopping",
-              title: "高木批發超市三条店（たかぎ三条店）",
-              items: "零食、飲料、日常食品、伴手禮",
-              taxFree: "平價批發超市，適合採買飲料與零食",
-              hours: "09:30 – 19:30（注意傍晚 19:30 關店）",
-              note: "距四條大宮飯店步行約 15 分鐘；晚上若安排夜楓可搭配永觀堂（17:30–21:00）或高台寺（17:00–22:00）。",
-              mapQuery: "たかぎ 三条店 京都",
-              isDemo: false
+              time: "18:30 – 20:30",
+              title: "新宿西口・南口百貨與藥妝採買",
+              isDemo: true,
+              items: "限定三麗鷗周邊、日本藥妝、零食",
+              taxFree: "藥妝店滿 ¥5,500（含稅）現場免稅",
+              hours: "10:00 – 21:00",
+              bullets: [
+                "返回新宿後順道採買日常補給與伴手禮"
+              ],
+              mapQuery: "新宿駅"
             }
           ],
           rainyEvents: [
             {
               id: "d3-r1",
-              time: "09:52 – 11:30",
               type: "spot",
-              title: "嵐電前往嵐山 → 祐齋亭（Booking: YSEDDV）",
+              time: "09:30 – 17:30",
+              title: "三麗鷗彩虹樂園 Sanrio Puroland（全室內園區）",
               mustGo: true,
-              stayDuration: "約 60 分鐘",
-              note: "雨天撐傘沿桂川步行至祐齋亭，雨滴落在水鏡與楓葉上別有詩意。",
-              mapQuery: "祐斎亭 嵐山",
-              isDemo: false
-            },
-            {
-              id: "d3-r2",
-              time: "12:30 – 13:25",
-              type: "spot",
-              title: "嵯峨野嵐山小火車（5號車廂 6C）",
-              mustGo: true,
-              stayDuration: "約 23 分鐘",
-              note: "12:30 報到、13:02 發車；雨天搭乘請備妥輕便雨衣。",
-              mapQuery: "トロッコ嵯峨駅",
-              isDemo: false
-            },
-            {
-              id: "d3-r3",
-              time: "16:47 – 19:20",
-              type: "food",
-              title: "祇園茶屋たばねのし 新京極店 → 新京極商店街晚餐",
-              cuisine: "抹茶甜品與京都商店街美食",
-              signature: "抹茶可麗餅、拉麵或定食",
-              budget: "約 ¥1,200 – ¥2,500 / 人",
-              bookingTip: "新京極為有頂棚商店街，雨天逛街與用餐方便。",
-              mapQuery: "新京極商店街 京都",
-              isDemo: true
+              isDemo: false,
+              stayDuration: "預計停留 7 – 8 小時",
+              bullets: [
+                "全室內空調主題樂園，雨天最佳行程首選",
+                "從京王多摩中心站步行至園區僅約 5 分鐘"
+              ],
+              mapQuery: "サンリオピューロランド"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "步行",
-              direction: "嵐電嵐山站 → 桂川河畔 → 祐齋亭",
-              from: "嵐電嵐山站",
-              to: "祐齋亭",
-              duration: "約 12 分鐘（約 900m）",
-              walkInfo: "全程步行約 12 分鐘",
-              isDemo: false
-            },
-            {
-              afterIndex: 1,
-              mode: "步行",
-              direction: "祐齋亭 → 小火車嵯峨站",
-              from: "祐齋亭",
-              to: "小火車嵯峨站",
-              duration: "約 15 – 20 分鐘",
-              walkInfo: "建議提前出發，確保 12:30 前完成報到",
-              isDemo: true
-            },
-            {
-              afterIndex: 2,
-              mode: "JR / 嵐電",
-              direction: "龜岡 / 嵐山 → 新京極・河原町",
-              from: "小火車龜岡站／嵐山",
-              to: "新京極商店街",
-              duration: "約 35 – 45 分鐘",
-              walkInfo: "河原町站出站步行約 5 分鐘至新京極",
-              isDemo: true
+              mode: "京王線／京王相模原線（特急・準特急）",
+              direction: "往橋本方向",
+              from: "京王新宿站",
+              to: "京王多摩中心站",
+              duration: "搭乘約 30 – 35 分鐘",
+              fare: "單程約 ¥360（來回約 ¥720）",
+              walkNote: "京王多摩中心站出站步行約 5 分鐘達樂園入口"
             }
           ]
         },
         {
           day: 4,
-          date: "2026-11-10",
-          displayDate: "11/10 (二)",
-          area: "京都洛北・八瀨琉璃光院・貴船",
+          dateStr: "3/27",
+          weekday: "週六",
+          fullDate: "2027-03-27",
+          title: "東京哈利波特影城・六義園夜櫻",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "⛩️",
-            high: 16,
+            icon: "🪄",
             low: 8,
-            rainProb: "20%",
-            outfit: "貴船山區氣溫較市區低 2–3°C，建議穿著保暖外套與防滑好走的鞋。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-kyoto-omiya-d4",
-            name: "京都四條大宮周邊住宿（試算表：京都四條大宮）",
-            areaTag: "京都四條大宮（連住）",
-            address: "京都府京都市中京区・下京区四条大宮周辺",
-            nearestStation: "阪急大宮站",
-            walkMinutes: "步行約 3–6 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-KYO-20261108",
-            mapQuery: "四条大宮 京都",
-            isDemo: true
+            high: 16,
+            rain: "20%",
+            isDemo: false,
+            outfit: [
+              "日間室內影城參觀舒適，夜間六義園賞夜櫻氣溫降至 8°C",
+              "務必攜帶保暖外套與圍巾",
+              "穿著舒適鞋款應付長距離步行"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d4-s1",
-              time: "10:00 – 12:00",
+              id: "d4-e1",
               type: "spot",
-              title: "琉璃光院",
+              time: "10:00 – 14:30",
+              title: "東京華納兄弟哈利波特影城",
               mustGo: true,
-              stayDuration: "約 1.5 – 2 小時",
-              note: "試算表重點行程；秋季紅葉期間欣賞書院窗景與漆面反射楓紅，開放時間 10:00 – 17:00。",
-              mapQuery: "瑠璃光院 京都",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 4 – 4.5 小時",
+              bullets: [
+                "門票：成人 ¥6,500（嚴格採全預約制，現場無售票，需提早2-3個月官網訂票）",
+                "必看場景：霍格華茲大禮堂、9¾月台特快列車、斜角巷、禁忌森林",
+                "建議提前 30 分鐘抵達豐島園站並於中庭飲用奶油啤酒"
+              ],
+              mapQuery: "ワーナー ブラザース スタジオツアー東京"
             },
             {
-              id: "d4-s2",
-              time: "12:30 – 14:00",
+              id: "d4-e2",
               type: "spot",
-              title: "叡山電鐵紅葉隧道 → 貴船神社",
+              time: "17:30 – 20:00",
+              title: "六義園（枝垂櫻與夜櫻點燈）",
               mustGo: true,
-              stayDuration: "約 1.5 小時",
-              note: "搭乘叡山電鐵前往貴船口站，轉乘接駁巴士或步行前往貴船神社參拜（06:00 – 20:00）。",
-              mapQuery: "貴船神社 京都",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 1.5 – 2 小時",
+              bullets: [
+                "門票：¥300（夜間點燈期間部分場次需提前線上購買夜間整理券）",
+                "必看絕景：高達 15 公尺的巨大枝垂櫻如粉色瀑布般垂落",
+                "夜櫻點燈通常至 21:00（20:30 停止入園）"
+              ],
+              mapQuery: "六義園"
             },
             {
-              id: "d4-s3",
-              time: "17:30 – 19:30",
+              id: "d4-e3",
               type: "food",
-              title: "京都四條周邊晚餐（[示範資料]）",
-              cuisine: "日式定食／居酒屋",
-              signature: "季節釜飯、烤魚定食",
-              budget: "約 ¥1,800 – ¥3,000 / 人",
-              bookingTip: "返回京都市區後於四條或河原町用餐。",
-              mapQuery: "京都 河原町 夕食",
-              isDemo: true
+              time: "20:15 – 21:30",
+              title: "駒込站／巢鴨周邊日式晚餐",
+              isDemo: true,
+              cuisine: "日式定食／烏龍麵",
+              signature: "天婦羅蕎麥麵、炭烤魚定食",
+              budget: "約 ¥1,400 – ¥2,400（HK$68 – HK$117）",
+              bookingTip: "賞完夜櫻後就近於駒込站周邊用餐再搭山手線回新宿",
+              mapQuery: "駒込駅"
             }
           ],
           rainyEvents: [
             {
               id: "d4-r1",
-              time: "10:00 – 12:30",
               type: "spot",
-              title: "琉璃光院",
+              time: "10:00 – 15:00",
+              title: "東京華納兄弟哈利波特影城（全室內片場）",
               mustGo: true,
-              stayDuration: "約 1.5 小時",
-              note: "室內書院賞楓受天候影響較小，注意階梯與庭園石板防滑。",
-              mapQuery: "瑠璃光院 京都",
-              isDemo: true
+              isDemo: false,
+              stayDuration: "預計停留 4.5 – 5 小時",
+              bullets: [
+                "全球最大室內哈利波特片場，雨天完全不受影響",
+                "可於片場內餐廳享用英式餐點與奶油啤酒"
+              ],
+              mapQuery: "ワーナー ブラザース スタジオツアー東京"
             },
             {
               id: "d4-r2",
-              time: "14:00 – 17:00",
               type: "shopping",
-              title: "京都車站／地下街購物與休息（[示範資料]）",
-              items: "京都伴手禮、抹茶點心、服飾",
-              taxFree: "京都車站百貨與大型商場多支援退稅",
+              time: "16:00 – 19:30",
+              title: "池袋 Sunshine City 室內商場逛街",
+              isDemo: true,
+              items: "寶可夢中心旗艦店、扭蛋百貨、日系服飾",
+              taxFree: "館內免稅店鋪滿 ¥5,500 可享免稅",
               hours: "10:00 – 20:00",
-              note: "雨天若貴船山區降雨較大，可改至市區大型商場與百貨避雨。",
-              mapQuery: "京都駅 伊勢丹",
-              isDemo: true
+              bullets: [
+                "西武池袋線直達池袋站，雨天改逛大型室內商場"
+              ],
+              mapQuery: "サンシャインシティ 池袋"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "叡山電鐵＋巴士/步行",
-              direction: "八瀨比叡山口 → 寶池 → 貴船口 → 貴船神社",
-              from: "八瀨比叡山口站",
-              to: "貴船神社",
-              duration: "電車約 25 – 35 分鐘＋接駁/步行",
-              walkInfo: "貴船口至貴船神社步行約 25–30 分鐘或搭接駁車",
-              isDemo: true
-            },
-            {
-              afterIndex: 1,
-              mode: "叡山電鐵＋京阪/地下鐵",
-              direction: "貴船口 → 出町柳 → 京都市區",
-              from: "貴船口站",
-              to: "京都四條大宮",
-              duration: "約 50 – 60 分鐘",
-              walkInfo: "視轉乘路線步行約 5–10 分鐘",
-              isDemo: true
+              mode: "西武池袋線／都營大江戶線＋JR 山手線",
+              direction: "豐島園 → 池袋 → 駒込方向",
+              from: "豐島園站",
+              to: "JR駒込站",
+              duration: "搭乘約 25 – 30 分鐘（含轉乘）",
+              fare: "約 ¥420（新宿出發至豐島園約 ¥280）",
+              walkNote: "駒込站南口步行約 7 分鐘達六義園正門"
             }
           ]
         },
         {
           day: 5,
-          date: "2026-11-11",
-          displayDate: "11/11 (三)",
-          area: "京都 → 金澤 → 高岡",
+          dateStr: "3/28",
+          weekday: "週日",
+          fullDate: "2027-03-28",
+          title: "三鷹之森吉卜力美術館・井之頭恩賜公園・吉祥寺",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "🔔",
-            high: 13,
-            low: 5,
-            rainProb: "30%",
-            outfit: "北陸11月氣溫明顯轉涼（5–13°C），建議穿保暖大衣或羽絨背心＋圍巾，並備折疊傘。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-kanazawa-d5",
-            name: "金澤市區住宿（試算表：金澤）",
-            areaTag: "金澤站／市區",
-            address: "石川県金沢市木ノ新保町・武蔵町周辺",
-            nearestStation: "JR金澤站",
-            walkMinutes: "步行約 5–8 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-KAN-20261111",
-            mapQuery: "金沢駅",
-            isDemo: true
+            icon: "🌳",
+            low: 9,
+            high: 17,
+            rain: "15%",
+            isDemo: false,
+            outfit: [
+              "井之頭公園池畔微風涼爽，建議長袖搭配針織外套",
+              "吉祥寺商店街步行逛街為主，穿輕便鞋款"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d5-s1",
-              time: "07:00 – 09:28",
-              type: "hub",
-              title: "JR 移動：京都 → 敦賀 → 金澤（07:00 出發 – 09:28 抵達）",
-              mustGo: false,
-              stayDuration: "約 2 小時 28 分鐘",
-              note: "試算表標註路線：大宮 → 烏丸 → 四條 → 京都 → 敦賀 → 金澤。抵達金澤後可先至「北陸鐵道票務中心（金澤站西口巴士總站4號乘車處附近，07:00-19:30）」兌換濃飛巴士票。",
-              mapQuery: "金沢駅 西口バスターミナル",
-              isDemo: false
-            },
-            {
-              id: "d5-s2",
-              time: "10:00 – 12:00",
-              type: "food",
-              title: "近江町市場（海鮮丼與市場美食）",
-              cuisine: "海鮮丼／市場小吃",
-              signature: "北陸海鮮丼、甜蝦、海膽、烤干貝",
-              budget: "約 ¥2,500 – ¥4,500 / 人",
-              bookingTip: "營業時間約 09:00 – 17:00，建議中午前前往避免排隊過久。",
-              mapQuery: "近江町市場 金沢",
-              isDemo: false
-            },
-            {
-              id: "d5-s3",
-              time: "12:00 – 13:30",
+              id: "d5-e1",
               type: "spot",
-              title: "東茶屋街・主計町茶屋街・西茶屋街・石浦神社",
+              time: "10:00 – 12:30",
+              title: "三鷹之森吉卜力美術館",
               mustGo: true,
-              stayDuration: "約 1.5 小時",
-              note: "試算表重點區域：串聯茶屋街古建築與石浦神社散策。",
-              mapQuery: "ひがし茶屋街 金沢",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "門票：¥1,000（每月 10 日 10:00 開放預售次月門票，需指定場次時間）",
+                "必看亮點：屋頂天空之城機器人兵、龍貓售票亭、土星座原創短片",
+                "館內禁止拍照攝影，請用心感受手稿與動畫魅力"
+              ],
+              mapQuery: "三鷹の森ジブリ美術館"
             },
             {
-              id: "d5-s4",
-              time: "13:41 – 13:54",
-              type: "hub",
-              title: "JR 新幹線：金澤站 → 新高岡站（13:41 – 13:54）",
-              mustGo: false,
-              stayDuration: "車程 13 分鐘",
-              note: "前往高岡地區走訪哆啦A夢相關景點（試算表：哆啦A夢公園、大雄空地水管、哆啦A夢路面電車）。",
-              mapQuery: "新高岡駅",
-              isDemo: false
+              id: "d5-e2",
+              type: "spot",
+              time: "12:30 – 14:30",
+              title: "井之頭恩賜公園賞櫻",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費入園（天鵝船另計）",
+                "日本賞櫻百選名所，七井橋兩側約 400 棵染井吉野櫻垂映湖面"
+              ],
+              mapQuery: "井の頭恩賜公園"
             },
             {
-              id: "d5-s5",
-              time: "14:10 – 19:30",
+              id: "d5-e3",
+              type: "food",
+              time: "14:30 – 16:30",
+              title: "吉祥寺口琴橫丁・人氣和牛美食巡禮",
+              isDemo: false,
+              cuisine: "街頭小吃／和牛燒肉或漢堡排",
+              signature: "SATOU 炸牛肉丸、小笹羊羹、挽肉與米（需抽整理券）",
+              budget: "約 ¥1,200 – ¥3,500（HK$58 – HK$170）",
+              bookingTip: "SATOU 炸牛肉丸現場排隊即可；熱門餐廳建議提早領整理券",
+              mapQuery: "吉祥寺 ハモニカ横丁"
+            },
+            {
+              id: "d5-e4",
               type: "shopping",
-              title: "哆啦A夢景點巡禮 ＆ Aeon 高岡（イオンモール高岡）",
-              items: "哆啦A夢周邊、日用品、服飾、超市零食",
-              taxFree: "Aeon 高岡大型商場支援免稅服務",
-              hours: "Aeon 高岡 10:00 – 21:00",
-              note: "下午安排哆啦A夢公園、大雄空地水管與哆啦A夢路面電車，晚餐與購物可於 Aeon 高岡完成後返回金澤。",
-              mapQuery: "イオンモール高岡",
-              isDemo: false
+              time: "16:30 – 19:30",
+              title: "吉祥寺 Sunroad 商店街・雜貨選物巡禮",
+              isDemo: false,
+              items: "日系生活雜貨、文具、古著服飾、平價藥妝",
+              taxFree: "部分藥妝與連鎖店滿 ¥5,500 可享免稅",
+              hours: "10:00 – 20:30",
+              bullets: [
+                "吉祥寺藥妝價格競爭激烈，適合比價採購"
+              ],
+              mapQuery: "吉祥寺サンロード商店街"
             }
           ],
           rainyEvents: [
             {
               id: "d5-r1",
-              time: "07:00 – 09:28",
-              type: "hub",
-              title: "JR 前往金澤站（07:00 – 09:28）",
-              mustGo: false,
-              stayDuration: "約 2 小時 28 分鐘",
-              note: "抵達金澤站後於西口票務中心兌換濃飛巴士票。",
-              mapQuery: "金沢駅",
-              isDemo: false
+              type: "spot",
+              time: "10:00 – 12:30",
+              title: "三鷹之森吉卜力美術館（室內展館）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "美術館主要展區均在室內，雨天亦可完整參觀",
+                "從三鷹站南口可搭乘吉卜力彩繪接駁巴士直達門口"
+              ],
+              mapQuery: "三鷹の森ジブリ美術館"
             },
             {
               id: "d5-r2",
-              time: "10:00 – 12:30",
-              type: "food",
-              title: "近江町市場（多數攤位有遮雨棚）",
-              cuisine: "海鮮丼／壽司",
-              signature: "北陸海鮮丼",
-              budget: "約 ¥2,500 – ¥4,500 / 人",
-              bookingTip: "適合雨天午餐安排。",
-              mapQuery: "近江町市場",
-              isDemo: true
-            },
-            {
-              id: "d5-r3",
-              time: "13:41 – 19:30",
               type: "shopping",
-              title: "新高岡站 → Aeon 高岡室內購物中心（10:00–21:00）",
-              items: "服飾、雜貨、伴手禮、晚餐美食街",
-              taxFree: "支援免稅",
+              time: "13:00 – 19:00",
+              title: "吉祥寺 Sunroad 有頂棚商店街 ＆ Kirarina 百貨",
+              isDemo: true,
+              items: "全天候有頂棚商店街小吃、雜貨、服飾",
+              taxFree: "百貨與大型藥妝支援免稅",
               hours: "10:00 – 21:00",
-              note: "雨天減少戶外公園停留，改以室內商場逛街與用餐為主。",
-              mapQuery: "イオンモール高岡",
-              isDemo: true
+              bullets: [
+                "吉祥寺主要商店街設有完整遮雨頂棚，雨天逛街超便利"
+              ],
+              mapQuery: "キラリナ京王吉祥寺"
             }
           ],
           transitions: [
             {
-              afterIndex: 1,
-              mode: "步行 / 巴士",
-              direction: "近江町市場 → 東茶屋街・石浦神社",
-              from: "近江町市場",
-              to: "東茶屋街",
-              duration: "約 15 – 20 分鐘",
-              walkInfo: "步行約 1.2km 或搭市區巴士約 8 分鐘",
-              isDemo: true
+              afterIndex: 0,
+              mode: "全程步行",
+              direction: "穿越井之頭公園往吉祥寺站方向",
+              from: "三鷹之森吉卜力美術館",
+              to: "井之頭恩賜公園・七井橋",
+              duration: "步行約 8 分鐘（距離約 600 公尺）",
+              fare: "¥0（新宿至三鷹 JR 中央線約 ¥230）",
+              walkNote: "沿玉川上水步道步行即可進入公園腹地"
             },
             {
-              afterIndex: 2,
-              mode: "JR / 巴士",
-              direction: "金澤市區 → 金澤站 → 新高岡站",
-              from: "JR金澤站",
-              to: "JR新高岡站",
-              duration: "新幹線約 13 分鐘（13:41–13:54）",
-              walkInfo: "金澤市區至金澤站搭巴士約 10–15 分鐘",
-              isDemo: false
+              afterIndex: 1,
+              mode: "全程步行",
+              direction: "往吉祥寺站南口・北口商店街",
+              from: "井之頭恩賜公園",
+              to: "吉祥寺站周邊商店街",
+              duration: "步行約 5 分鐘（距離約 400 公尺）",
+              fare: "¥0",
+              walkNote: "穿過七井橋直行即達吉祥寺商圈"
             }
           ]
         },
         {
           day: 6,
-          date: "2026-11-12",
-          displayDate: "11/12 (四)",
-          area: "五箇山・白川鄉・金澤",
+          dateStr: "3/29",
+          weekday: "週一",
+          fullDate: "2027-03-29",
+          title: "上野恩賜公園・阿美橫丁・皇居千鳥之淵夜櫻",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "🏡",
-            high: 16,
-            low: 4,
-            rainProb: "25%",
-            outfit: "山區清晨與傍晚溫差大（4–16°C），建議採洋蔥式穿搭＋防風保暖外套。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-kanazawa-d6",
-            name: "金澤市區住宿（試算表：金澤）",
-            areaTag: "金澤站／市區（連住）",
-            address: "石川県金沢市木ノ新保町・武蔵町周辺",
-            nearestStation: "JR金澤站",
-            walkMinutes: "步行約 5–8 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-KAN-20261111",
-            mapQuery: "金沢駅",
-            isDemo: true
+            icon: "🌸",
+            low: 10,
+            high: 18,
+            rain: "15%",
+            isDemo: false,
+            outfit: [
+              "白天氣溫回升至 18°C，建議薄長袖配輕便外套",
+              "夜間千鳥之淵護城河畔風大，請加穿防風外套"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d6-s1",
-              time: "08:30 – 10:30",
+              id: "d6-e1",
               type: "spot",
-              title: "五箇山合掌之里",
+              time: "09:30 – 12:00",
+              title: "上野恩賜公園（櫻花大道）",
               mustGo: true,
-              stayDuration: "約 1.5 – 2 小時",
-              note: "世界文化遺產合掌造聚落，氛圍靜謐純樸，適合上午慢遊拍照。",
-              mapQuery: "五箇山 合掌造り集落",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "門票：免費入園",
+                "東京最經典賞櫻聖地，超過 800 棵櫻花沿中央大道盛開",
+                "可順遊不忍池辯天堂與清水觀音堂"
+              ],
+              mapQuery: "上野恩賜公園"
             },
             {
-              id: "d6-s2",
-              time: "11:30 – 15:00",
-              type: "spot",
-              title: "白川鄉合掌村 ＆ 荻町城跡展望台",
-              mustGo: true,
-              stayDuration: "約 3 – 3.5 小時",
-              note: "登上荻町城跡展望台俯瞰合掌村全景，村內散策並享用午餐。",
-              mapQuery: "白川郷 荻町城跡展望台",
-              isDemo: false
-            },
-            {
-              id: "d6-s3",
-              time: "16:00 – 17:30",
-              type: "spot",
-              title: "兼六園",
-              mustGo: true,
-              stayDuration: "約 1 – 1.5 小時",
-              note: "日本三大名園之一，秋季可欣賞紅葉與雪吊景緻（10/16–2/末開放時間為 07:00 – 18:00）。",
-              mapQuery: "兼六園 金沢",
-              isDemo: false
-            },
-            {
-              id: "d6-s4",
-              time: "18:00 – 19:30",
+              id: "d6-e2",
               type: "food",
-              title: "金澤市區晚餐（[示範資料]）",
-              cuisine: "北陸鄉土料理／金澤關東煮",
-              signature: "金澤關東煮、治部煮、能登牛料理",
-              budget: "約 ¥2,500 – ¥4,000 / 人",
-              bookingTip: "秋冬夜晚適合品嚐熱呼呼的金澤關東煮。",
-              mapQuery: "金沢 おでん 夕食",
-              isDemo: true
+              time: "12:00 – 14:30",
+              title: "上野阿美橫丁商店街（午餐＆採買）",
+              isDemo: false,
+              cuisine: "海鮮丼／鐵火丼／街頭小吃",
+              signature: "皆川海鮮丼、二木的菓子伴手禮、志村商店巧克力",
+              budget: "約 ¥1,200 – ¥2,500（HK$58 – HK$122）",
+              bookingTip: "多數為現金交易攤位與平價食堂，建議備妥日圓小鈔",
+              mapQuery: "アメヤ横丁 上野"
+            },
+            {
+              id: "d6-e3",
+              type: "spot",
+              time: "17:30 – 20:30",
+              title: "皇居千鳥之淵綠道（夜櫻絕景）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2 – 2.5 小時",
+              bullets: [
+                "門票：免費散步（夜間划船排隊人潮極多，建議以綠道漫步賞夜櫻為主）",
+                "沿皇居護城河約 700 公尺櫻花隧道倒映水面，被譽為東京最夢幻夜櫻"
+              ],
+              mapQuery: "千鳥ヶ淵緑道"
             }
           ],
           rainyEvents: [
             {
               id: "d6-r1",
-              time: "09:00 – 14:30",
               type: "spot",
-              title: "五箇山合掌之里 → 白川鄉合掌村",
-              mustGo: true,
-              stayDuration: "視巴士班次安排",
-              note: "雨天請備妥雨具與防水鞋套，合掌村木造屋簷與石板路雨天請小心步伐。",
-              mapQuery: "白川郷",
-              isDemo: true
+              time: "10:00 – 13:00",
+              title: "東京國立博物館／國立科學博物館（上野公園內）",
+              isDemo: true,
+              stayDuration: "預計停留 3 小時",
+              bullets: [
+                "雨天替代方案：深度參觀上野公園內世界級博物館",
+                "館內建築宏偉且常設展豐富"
+              ],
+              mapQuery: "東京国立博物館"
             },
             {
               id: "d6-r2",
-              time: "16:00 – 18:00",
-              type: "spot",
-              title: "兼六園（[示範資料：雨天縮短停留並留意濕滑]）",
-              mustGo: true,
-              stayDuration: "約 1 小時",
-              note: "若雨勢較大，可改至金澤車站百貨與地下街用餐逛街。",
-              mapQuery: "兼六園",
-              isDemo: true
+              type: "shopping",
+              time: "13:30 – 18:30",
+              title: "上野阿美橫丁 ＆ 多慶屋（TAKEYA）免稅採買",
+              isDemo: true,
+              items: "二木的菓子、日本零食、家電、藥妝",
+              taxFree: "多慶屋與二木的菓子（指定館別）支援滿 ¥5,500 免稅",
+              hours: "10:00 – 20:00",
+              bullets: [
+                "部分路段有高架橋遮蔽，適合集中採購伴手禮"
+              ],
+              mapQuery: "多慶屋 御徒町"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "濃飛巴士",
-              direction: "五箇山 → 白川鄉",
-              from: "五箇山巴士站",
-              to: "白川鄉巴士總站",
-              duration: "約 35 – 45 分鐘",
-              walkInfo: "展望台可搭接駁車或步行約 15–20 分鐘",
-              isDemo: true
+              mode: "全程步行",
+              direction: "出公園不忍口往高架橋下商店街",
+              from: "上野恩賜公園",
+              to: "阿美橫丁商店街",
+              duration: "步行約 5 分鐘（距離約 350 公尺）",
+              fare: "¥0（新宿至上野 JR 山手線約 ¥210）",
+              walkNote: "過馬路即達阿美橫丁入口"
             },
             {
               afterIndex: 1,
-              mode: "濃飛巴士",
-              direction: "白川鄉 → 金澤站 → 兼六園",
-              from: "白川鄉巴士總站",
-              to: "兼六園",
-              duration: "巴士約 75 分鐘＋市區移動約 15 分鐘",
-              walkInfo: "兼六園桂坂口或真弓坂口步行入園",
-              isDemo: true
+              mode: "東京地下鐵銀座線／半藏門線",
+              direction: "上野 → 三越前 → 九段下方向",
+              from: "上野站",
+              to: "九段下站（2號出口）",
+              duration: "搭乘約 15 – 20 分鐘（含轉乘）",
+              fare: "約 ¥210",
+              walkNote: "九段下站 2 號出口步行約 5 分鐘達千鳥之淵綠道入口"
             }
           ]
         },
         {
           day: 7,
-          date: "2026-11-13",
-          displayDate: "11/13 (五)",
-          area: "富山黑部峽谷・宇奈月・富山",
+          dateStr: "3/30",
+          weekday: "週二",
+          fullDate: "2027-03-30",
+          title: "三井 OUTLET PARK 木更津・目黑川夜櫻",
+          hotelId: "hotel-shinjuku-1",
           weather: {
-            icon: "🚃",
+            icon: "🛍️",
+            low: 10,
             high: 18,
-            low: 6,
-            rainProb: "20%",
-            outfit: "峽谷風大且氣溫變化大（6–18°C），搭乘小火車務必攜帶防風外套或羽絨衣。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-toyama-2",
-            name: "富山站2號周邊住宿（試算表：富山站2號）",
-            areaTag: "JR富山站周邊",
-            address: "富山県富山市明輪町・桜町周辺",
-            nearestStation: "JR富山站／電鐵富山站",
-            walkMinutes: "步行約 3–6 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-TOY-20261113",
-            mapQuery: "富山駅",
-            isDemo: true
+            rain: "20%",
+            isDemo: false,
+            outfit: [
+              "木更津海灣微風較強，建議穿防風外套",
+              "方便試穿的輕便服裝與舒適運動鞋"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d7-s1",
-              time: "09:31 – 10:36",
-              type: "hub",
-              title: "前往宇奈月溫泉 ＆ 山彥展望台（09:31 – 10:36）",
-              mustGo: false,
-              stayDuration: "車程約 65 分鐘＋散步",
-              note: "試算表路線：新高岡 → 黑部宇奈月溫泉 → 新黑部 → 宇奈月溫泉，可順遊山彥展望台。",
-              mapQuery: "やまびこ展望台 宇奈月",
-              isDemo: false
-            },
-            {
-              id: "d7-s2",
-              time: "12:09 – 13:27",
-              type: "spot",
-              title: "富山黑部峽谷小火車（去程：宇奈月 → 欅平）",
+              id: "d7-e1",
+              type: "shopping",
+              time: "10:00 – 15:30",
+              title: "三井 OUTLET PARK 木更津（全日購物）",
               mustGo: true,
-              stayDuration: "去程 12:09 – 13:27（約 78 分鐘）",
-              note: "往返票價 4,960 日圓；Reservation No：5617。需提前 20 分鐘於櫃檯付款取票；沿途可見奧鐘橋、人喰岩、河原足湯、鐘釣站／黑薙站。",
-              mapQuery: "黒部峡谷鉄道 宇奈月駅",
-              isDemo: false
+              isDemo: false,
+              items: "日系服飾（BEAMS、UNITED ARROWS）、運動品牌、精品包款、廚具雜貨",
+              taxFree: "園區多數店鋪支援免稅，先至服務台領取外國旅客優惠券",
+              hours: "10:00 – 20:00",
+              bullets: [
+                "關東最大規模 Outlet 之一，超過 300 間店鋪",
+                "建議提前確認返程高速巴士時刻表"
+              ],
+              mapQuery: "三井アウトレットパーク 木更津"
             },
             {
-              id: "d7-s3",
-              time: "14:37 – 15:54",
+              id: "d7-e2",
               type: "spot",
-              title: "富山黑部峽谷小火車（回程：欅平 → 宇奈月）",
+              time: "17:30 – 20:00",
+              title: "目黑川櫻花大道（中目黑夜櫻）",
               mustGo: true,
-              stayDuration: "回程 14:37 – 15:54（約 77 分鐘）",
-              note: "搭乘回程小火車返回宇奈月溫泉，再前往富山市區飯店辦理入住。",
-              mapQuery: "欅平駅 黒部峡谷鉄道",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費參觀",
+                "約 800 棵櫻花沿目黑川兩岸交織成粉色拱門，夜間雪洞燈籠點亮極具氛圍"
+              ],
+              mapQuery: "目黒川 桜並木 中目黒"
             },
             {
-              id: "d7-s4",
-              time: "17:30 – 18:45",
-              type: "spot",
-              title: "富山環水公園（世界最美星巴克）",
-              mustGo: true,
-              stayDuration: "約 1 小時",
-              note: "試算表標註富山環水公園、紅葉與銀杏、夜之散步道、富山縣美術館；星巴克營業時間 08:00 – 22:00。",
-              mapQuery: "富岩運河環水公園",
-              isDemo: false
-            },
-            {
-              id: "d7-s5",
-              time: "19:00 – 20:00",
+              id: "d7-e3",
               type: "food",
-              title: "天婦羅 富山白蝦亭（白えび亭）",
-              cuisine: "富山灣白蝦天婦羅料理",
-              signature: "白蝦天婦羅丼、白蝦天婦羅定食",
-              budget: "約 ¥1,400 – ¥2,400 / 人",
-              bookingTip: "營業時間 11:00 – 20:00，建議 19:00 前抵達以免接近打烊。",
-              mapQuery: "白えび亭 富山",
-              isDemo: false
+              time: "19:30 – 21:00",
+              title: "中目黑高架下・咖啡與居酒屋晚餐",
+              isDemo: true,
+              cuisine: "創意居酒屋／義式料理／精品咖啡",
+              signature: "Onibus Coffee 咖啡、窯烤披薩或日式串燒",
+              budget: "約 ¥2,000 – ¥3,800（HK$97 – HK$185）",
+              bookingTip: "櫻花季中目黑餐廳極熱門，建議提前線上訂位",
+              mapQuery: "中目黒高架下"
             }
           ],
           rainyEvents: [
             {
               id: "d7-r1",
-              time: "12:09 – 15:54",
-              type: "spot",
-              title: "富山黑部峽谷小火車往返（Res: 5617）",
+              type: "shopping",
+              time: "10:00 – 16:30",
+              title: "三井 OUTLET PARK 木更津（走廊設有遮雨棚）",
               mustGo: true,
-              stayDuration: "去程 12:09–13:27 / 回程 14:37–15:54",
-              note: "需提前 20 分鐘於櫃檯付款取票；雨天請穿戴防水外套與雨褲。",
-              mapQuery: "黒部峡谷鉄道 宇奈月駅",
-              isDemo: false
-            },
-            {
-              id: "d7-r2",
-              time: "17:30 – 20:00",
-              type: "food",
-              title: "天婦羅 富山白蝦亭（11:00–20:00）",
-              cuisine: "富山白蝦天婦羅",
-              signature: "白蝦天婦羅丼",
-              budget: "約 ¥1,400 – ¥2,400 / 人",
-              bookingTip: "位於富山站附近，雨天移動方便。",
-              mapQuery: "白えび亭",
-              isDemo: true
+              isDemo: false,
+              items: "精品、運動休閒、日系品牌",
+              taxFree: "滿 ¥5,500（含稅）現場免稅",
+              hours: "10:00 – 20:00",
+              bullets: [
+                "Outlet 購物廊道多數設有遮雨棚，雨天仍可順暢逛街"
+              ],
+              mapQuery: "三井アウトレットパーク 木更津"
             }
           ],
           transitions: [
             {
-              afterIndex: 1,
-              mode: "峽谷小火車",
-              direction: "宇奈月站 → 欅平站",
-              from: "宇奈月站",
-              to: "欅平站",
-              duration: "約 78 分鐘（12:09–13:27）",
-              walkInfo: "請提前 20 分鐘至櫃檯辦理付款取票",
-              isDemo: false
-            },
-            {
-              afterIndex: 2,
-              mode: "小火車＋地方鐵道/新幹線",
-              direction: "欅平 → 宇奈月 → 富山市區",
-              from: "欅平站",
-              to: "JR富山站",
-              duration: "小火車 77 分鐘＋市區移動約 50–65 分鐘",
-              walkInfo: "富山站北口步行約 9 分鐘至環水公園",
-              isDemo: true
+              afterIndex: 0,
+              mode: "高速巴士（經東京灣跨海公路）",
+              direction: "木更津 → 新宿／澀谷方向",
+              from: "三井 OUTLET PARK 木更津巴士站",
+              to: "新宿高速巴士總站（轉乘副都心線至中目黑）",
+              duration: "巴士約 55 分鐘＋地下鐵約 10 分鐘",
+              fare: "高速巴士單程約 ¥1,400（來回約 ¥2,800）",
+              walkNote: "中目黑站出站步行 1 分鐘即達目黑川河畔"
             }
           ]
         },
         {
           day: 8,
-          date: "2026-11-14",
-          displayDate: "11/14 (六)",
-          area: "富山 → 飛驒高山",
+          dateStr: "3/31",
+          weekday: "週三",
+          fullDate: "2027-03-31",
+          title: "移動日：東京 → 東北新幹線前往仙台・榴岡公園",
+          hotelId: "hotel-sendai-1",
           weather: {
-            icon: "🍣",
-            high: 15,
-            low: 4,
-            rainProb: "20%",
-            outfit: "高山海拔較高且早晚冷（4–15°C），務必備妥保暖外套、圍巾與好走平底鞋。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-takayama-kuretakeso",
-            name: "高山站前吳竹莊酒店",
-            areaTag: "JR高山站前（試算表：高山站前吳竹莊酒店）",
-            address: "岐阜県高山市花里町4-126",
-            nearestStation: "JR高山站／高山濃飛巴士中心",
-            walkMinutes: "步行約 2–4 分鐘",
-            checkIn: "15:00",
-            checkOut: "10:00",
-            bookingRef: "DEMO-TAK-20261114",
-            mapQuery: "ホテル呉竹荘 高山駅前",
-            isDemo: true
+            icon: "🚄",
+            low: 5,
+            high: 14,
+            rain: "20%",
+            isDemo: false,
+            outfit: [
+              "仙台氣溫比東京低約 3–5°C（5°C–14°C）",
+              "建議穿著輕羽絨或厚針織外套，注意早晚保暖"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d8-s1",
-              time: "09:30 – 11:30",
+              id: "d8-e1",
               type: "hub",
-              title: "JR 高山本線：富山 → 飛驒高山（[示範資料：建議上午班次]）",
-              mustGo: false,
-              stayDuration: "車程約 1 小時 30 分鐘",
-              note: "沿宮川與溪谷鐵道前往飛驒高山，抵達後先至飯店寄放行李。",
-              mapQuery: "高山駅 岐阜",
-              isDemo: true
+              time: "09:00 – 12:30",
+              title: "東橫INN 新宿退房 → 搭乘東北新幹線前往仙台",
+              isDemo: false,
+              bullets: [
+                "10:00 前完成新宿退房，前往東京站或上野站轉乘東北新幹線（隼號 Hayabusa 全車指定席）",
+                "東京至仙台車程約 1 小時 30 分鐘，抵達後先至東橫INN 仙台站西口中央寄放行李"
+              ],
+              mapQuery: "仙台駅"
             },
             {
-              id: "d8-s2",
-              time: "11:45 – 13:15",
+              id: "d8-e2",
               type: "food",
-              title: "すし処鳴海 Sushi",
-              cuisine: "壽司料理",
-              signature: "握壽司拼盤、季節海鮮壽司",
-              budget: "約 ¥2,500 – ¥4,500 / 人",
-              bookingTip: "營業時間約 11:30 – 14:00，建議中午前前往用餐。",
-              mapQuery: "すし処鳴海 高山",
-              isDemo: false
-            },
-            {
-              id: "d8-s3",
-              time: "13:30 – 17:00",
-              type: "spot",
-              title: "飛驒高山古建築群・高山陣屋・高山中橋",
+              time: "12:30 – 14:00",
+              title: "仙台站「牛舌通（牛たん通り）」午餐",
               mustGo: true,
-              stayDuration: "約 3 – 3.5 小時",
-              note: "試算表重點景點：漫步老街古建築群、參觀高山陣屋（08:45 – 16:30）與朱紅色高山中橋紅葉景緻。",
-              mapQuery: "高山陣屋",
-              isDemo: false
+              isDemo: false,
+              cuisine: "仙台炭烤厚切牛舌定食",
+              signature: "善治郎／利久／伊達牛舌厚切牛舌定食（附麥飯與牛尾湯）",
+              budget: "約 ¥2,200 – ¥3,500（HK$107 – HK$170）",
+              bookingTip: "位於 JR 仙台站 3 樓牛舌通，建議 12:00 前或 13:30 後錯峰排隊",
+              mapQuery: "仙台駅 牛たん通り"
             },
             {
-              id: "d8-s4",
-              time: "18:00 – 19:30",
-              type: "food",
-              title: "飛驒高山晚餐（[示範資料]）",
-              cuisine: "飛驒牛料理／鄉土料理",
-              signature: "飛驒牛朴葉味噌燒、飛驒牛壽司",
-              budget: "約 ¥3,000 – ¥5,500 / 人",
-              bookingTip: "週六晚餐建議提早入座或預約。",
-              mapQuery: "高山 飛騨牛 夕食",
-              isDemo: true
+              id: "d8-e3",
+              type: "spot",
+              time: "14:30 – 17:00",
+              title: "榴岡公園（仙台知名枝垂櫻名所）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費入園",
+                "仙台最代表性賞櫻公園，園內約 360 棵枝垂櫻與染井吉野櫻盛開"
+              ],
+              mapQuery: "榴岡公園 仙台"
             }
           ],
           rainyEvents: [
             {
               id: "d8-r1",
-              time: "11:45 – 13:15",
-              type: "food",
-              title: "すし処鳴海 Sushi（11:30–14:00）",
-              cuisine: "壽司料理",
-              signature: "握壽司套餐",
-              budget: "約 ¥2,500 – ¥4,500 / 人",
-              bookingTip: "午餐時段建議盡早前往。",
-              mapQuery: "すし処鳴海 高山",
-              isDemo: false
+              type: "hub",
+              time: "09:00 – 12:30",
+              title: "東北新幹線移動：東京 → 仙台站",
+              isDemo: false,
+              bullets: [
+                "抵達仙台站後可由站內連通動線前往 S-PAL 商場與飯店"
+              ],
+              mapQuery: "仙台駅"
             },
             {
               id: "d8-r2",
-              time: "13:30 – 16:30",
-              type: "spot",
-              title: "高山陣屋（08:45–16:30）＆ 陣屋前朝市/老街散策",
-              mustGo: true,
-              stayDuration: "約 2 – 3 小時",
-              note: "雨天可重點參觀高山陣屋室內建築與歷史展廳，並視雨勢逛老街。",
-              mapQuery: "高山陣屋",
-              isDemo: true
+              type: "shopping",
+              time: "14:00 – 18:00",
+              title: "仙台站 S-PAL 商場 ＆ 商店街逛街",
+              isDemo: true,
+              items: "仙台銘菓萩之月、毛豆甜點、日系服飾",
+              taxFree: "S-PAL 指定櫃位滿 ¥5,500 可享免稅",
+              hours: "10:00 – 20:00",
+              bullets: [
+                "與 JR 仙台站直結，雨天完全免淋雨"
+              ],
+              mapQuery: "エスパル仙台"
             }
           ],
           transitions: [
             {
               afterIndex: 1,
-              mode: "步行",
-              direction: "高山站／壽司店 → 高山陣屋・中橋・古建築群",
-              from: "すし処鳴海",
-              to: "高山中橋・古建築群",
-              duration: "約 10 – 15 分鐘",
-              walkInfo: "全程步行約 10–15 分鐘，老街區適合步行探索",
-              isDemo: true
+              mode: "JR 仙石線（或步行）",
+              direction: "往石卷・多賀城方向",
+              from: "JR仙台站",
+              to: "JR榴岡站（2號出口）",
+              duration: "搭乘約 3 分鐘（或從仙台站東口步行約 15 分鐘）",
+              fare: "單程 ¥150（來回約 ¥300）",
+              walkNote: "JR榴岡站 2 號出口步行約 3 分鐘即達公園入口"
             }
           ]
         },
         {
           day: 9,
-          date: "2026-11-15",
-          displayDate: "11/15 (日)",
-          area: "飛驒高山 → 下呂溫泉 → 名古屋",
+          dateStr: "4/1",
+          weekday: "週四",
+          fullDate: "2027-04-01",
+          title: "仙台歷史文化巡禮：瑞鳳殿・仙台城跡・仙台東照宮",
+          hotelId: "hotel-sendai-1",
           weather: {
-            icon: "♨️",
-            high: 16,
-            low: 9,
-            rainProb: "15%",
-            outfit: "白天可穿薄長袖＋針織衫，17:00 後賞夜楓與移動至名古屋建議備妥外套。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-nagoya-d9",
-            name: "名古屋市區住宿（試算表：名古屋）",
-            areaTag: "名古屋站／榮周邊",
-            address: "愛知県名古屋市中村区・中区周辺",
-            nearestStation: "JR名古屋站／名鐵名古屋站",
-            walkMinutes: "步行約 4–8 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-NGO-20261115",
-            mapQuery: "名古屋駅",
-            isDemo: true
+            icon: "🏯",
+            low: 5,
+            high: 15,
+            rain: "20%",
+            isDemo: false,
+            outfit: [
+              "瑞鳳殿與仙台城跡皆有坡道與石階，務必穿抓地力佳的步鞋",
+              "山上風較涼，建議防風外套"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d9-s1",
-              time: "09:36 – 10:26",
-              type: "hub",
-              title: "JR 特急飛驒號：高山站 → 下呂站（09:36 – 10:26，備選 11:35 – 12:21）",
-              mustGo: false,
-              stayDuration: "車程約 50 分鐘",
-              note: "試算表標註搭乘 JR 特急飛驒號前往下呂溫泉，建議提前確認指定席劃位。",
-              mapQuery: "下呂駅",
-              isDemo: false
-            },
-            {
-              id: "d9-s2",
-              time: "10:40 – 14:00",
-              type: "food",
-              title: "下呂溫泉美食巡禮：下呂布丁・GEROGERO BUTTER STAND・湯島庵飛驒牛壽司",
-              cuisine: "溫泉甜點與飛驒牛壽司",
-              signature: "下呂布丁、GEROGERO BUTTER STAND 奶油點心、湯島庵飛驒牛握壽司",
-              budget: "約 ¥1,800 – ¥3,500 / 人",
-              bookingTip: "湯島庵週三公休（11/15 為週日正常營業）；亦可順遊溫泉博物館與下呂溫泉合掌村。",
-              mapQuery: "湯島庵 下呂",
-              isDemo: false
-            },
-            {
-              id: "d9-s3",
-              time: "12:05 – 12:18 / 14:34 – 14:47",
+              id: "d9-e1",
               type: "spot",
-              title: "中山七里溪谷散步",
-              mustGo: false,
-              stayDuration: "約 1 – 1.5 小時",
-              note: "試算表標註中山七里散步時段（12:05–12:18 / 14:34–14:47），欣賞溪谷與秋葉景緻。",
-              mapQuery: "中山七里 岐阜",
-              isDemo: false
-            },
-            {
-              id: "d9-s4",
-              time: "17:00 – 18:30",
-              type: "spot",
-              title: "下呂溫泉寺（173級石階夜楓）＆ 郡上八幡城紅葉點燈",
+              time: "09:30 – 11:30",
+              title: "瑞鳳殿（伊達政宗靈廟）",
               mustGo: true,
-              stayDuration: "點燈時段 17:00 – 20:00",
-              note: "試算表重點夜楓行程（17:00 – 20:00）：下呂溫泉寺 173 級石階與郡上八幡城紅葉點燈，隨後前往名古屋入住。",
-              mapQuery: "温泉寺 下呂",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 1.5 – 2 小時",
+              bullets: [
+                "門票：成人 ¥550（出示盧葡兒仙台一日券可享折扣）",
+                "桃山文化華麗建築代表，杉木參道莊嚴清幽"
+              ],
+              mapQuery: "瑞鳳殿 仙台"
+            },
+            {
+              id: "d9-e2",
+              type: "spot",
+              time: "12:00 – 14:30",
+              title: "仙台城跡（青葉城跡・伊達政宗騎馬像）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：園區免費參觀（青葉城資料展示館另計）",
+                "必看：伊達政宗公騎馬像與俯瞰仙台市區及廣瀨川全景",
+                "可於城跡內飲食區品嚐毛豆奶昔（ずんだシェイク）"
+              ],
+              mapQuery: "仙台城跡"
+            },
+            {
+              id: "d9-e3",
+              type: "spot",
+              time: "15:15 – 17:00",
+              title: "仙台東照宮（春日櫻花參道）",
+              mustGo: false,
+              isDemo: false,
+              stayDuration: "預計停留 1.5 小時",
+              bullets: [
+                "門票：免費參拜",
+                "國家重要文化財，境內櫻花與石燈籠相互映襯"
+              ],
+              mapQuery: "仙台東照宮"
             }
           ],
           rainyEvents: [
             {
               id: "d9-r1",
-              time: "09:36 – 10:26",
-              type: "hub",
-              title: "JR 特急飛驒號：高山站 → 下呂站（09:36 – 10:26）",
-              mustGo: false,
-              stayDuration: "約 50 分鐘",
-              note: "抵達下呂後可先參觀溫泉博物館室內展區或品嚐湯島庵飛驒牛壽司與下呂布丁。",
-              mapQuery: "下呂温泉博物館",
-              isDemo: true
+              type: "spot",
+              time: "10:00 – 12:30",
+              title: "仙台市博物館／青葉城資料展示館（[示範資料]）",
+              isDemo: true,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "雨天替代方案：室內深入了解伊達政宗與仙台藩歷史"
+              ],
+              mapQuery: "仙台市博物館"
             },
             {
               id: "d9-r2",
-              time: "17:30 – 20:00",
-              type: "hub",
-              title: "前往名古屋市區飯店與室內晚餐（[示範資料]）",
-              mustGo: false,
-              stayDuration: "視交通班次安排",
-              note: "雨天若山區夜楓點燈受影響，可提早前往名古屋站或榮商圈用餐休息。",
-              mapQuery: "名古屋駅",
-              isDemo: true
+              type: "shopping",
+              time: "14:00 – 18:00",
+              title: "仙台一番町・Clis Road 有頂棚商店街逛街",
+              isDemo: true,
+              items: "仙台名產、藥妝、咖啡廳",
+              taxFree: "大型藥妝店支援免稅",
+              hours: "10:00 – 20:00",
+              bullets: [
+                "仙台市中心擁有超長有頂棚商店街，雨天散步購物最輕鬆"
+              ],
+              mapQuery: "クリスロード商店街 仙台"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "步行",
-              direction: "JR下呂站 → 下呂溫泉街／湯島庵",
-              from: "JR下呂站",
-              to: "下呂溫泉街",
-              duration: "約 8 – 12 分鐘",
-              walkInfo: "全程步行約 8–12 分鐘",
-              isDemo: true
+              mode: "盧葡兒仙台觀光巴士（Loople Sendai）",
+              direction: "瑞鳳殿前 → 仙台城跡方向",
+              from: "瑞鳳殿前巴士站",
+              to: "仙台城跡巴士站",
+              duration: "搭乘約 15 分鐘（建議購買盧葡兒仙台一日券 ¥630）",
+              fare: "單程 ¥260（一日券 ¥630）",
+              walkNote: "瑞鳳殿參道石階較陡，上下坡步行約 10 分鐘"
             },
             {
-              afterIndex: 2,
-              mode: "JR / 巴士 / 鐵道",
-              direction: "下呂／郡上八幡 → 名古屋",
-              from: "下呂站／郡上八幡",
-              to: "名古屋",
-              duration: "特急飛驒號至名古屋約 1 小時 30 分鐘",
-              walkInfo: "視最終轉乘方式步行至飯店",
-              isDemo: true
+              afterIndex: 1,
+              mode: "盧葡兒仙台巴士＋JR 仙山線",
+              direction: "仙台城跡 → 仙台站 → 東照宮站",
+              from: "仙台城跡",
+              to: "JR東照宮站",
+              duration: "巴士約 25 分鐘＋JR 電車約 4 分鐘",
+              fare: "JR 單程 ¥150",
+              walkNote: "JR東照宮站出站步行約 5 分鐘達仙台東照宮"
             }
           ]
         },
         {
           day: 10,
-          date: "2026-11-16",
-          displayDate: "11/16 (一)",
-          area: "吉卜力公園・香嵐溪",
+          dateStr: "4/2",
+          weekday: "週五",
+          fullDate: "2027-04-02",
+          title: "三神峯公園櫻花海・新寺地區古寺巡禮・西公園夜櫻",
+          hotelId: "hotel-sendai-1",
           weather: {
-            icon: "🍁",
-            high: 18,
-            low: 9,
-            rainProb: "15%",
-            outfit: "白天氣溫舒適（9–18°C），建議洋蔥式穿搭，傍晚前往香嵐溪賞楓請帶外套。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-nagoya-d10",
-            name: "名古屋市區住宿（試算表：名古屋）",
-            areaTag: "名古屋站／榮周邊（連住）",
-            address: "愛知県名古屋市中村区・中区周辺",
-            nearestStation: "JR名古屋站／名鐵名古屋站",
-            walkMinutes: "步行約 4–8 分鐘",
-            checkIn: "15:00",
-            checkOut: "11:00",
-            bookingRef: "DEMO-NGO-20261115",
-            mapQuery: "名古屋駅",
-            isDemo: true
+            icon: "🌸",
+            low: 6,
+            high: 16,
+            rain: "15%",
+            isDemo: false,
+            outfit: [
+              "日間陽光和煦適合公園野餐賞櫻",
+              "晚間西公園賞夜櫻氣溫下降，建議攜帶保暖外套"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d10-s1",
-              time: "10:00 – 15:30",
+              id: "d10-e1",
               type: "spot",
-              title: "吉卜力公園（愛・地球博紀念公園內）",
+              time: "09:30 – 12:00",
+              title: "三神峯公園（約 750 棵多品種櫻花）",
               mustGo: true,
-              stayDuration: "約 4 – 5 小時",
-              note: "試算表重點行程；營業時間 10:00 – 17:00，建議依預約票券時段入園暢遊各大園區。",
-              mapQuery: "ジブリパーク 愛知県",
-              isDemo: false
+              isDemo: false,
+              stayDuration: "預計停留 2 – 2.5 小時",
+              bullets: [
+                "門票：免費入園",
+                "仙台市內櫻花數量最多的公園，不同品種接力綻放"
+              ],
+              mapQuery: "三神峯公園 仙台"
             },
             {
-              id: "d10-s2",
-              time: "16:30 – 19:30",
+              id: "d10-e2",
               type: "spot",
-              title: "香嵐溪 – 待月橋",
-              mustGo: true,
-              stayDuration: "約 2 – 3 小時",
-              note: "愛知縣知名紅葉勝地，搭配待月橋與秋季夜間點燈欣賞河畔楓紅。",
-              mapQuery: "香嵐渓 待月橋",
-              isDemo: false
+              time: "13:30 – 16:00",
+              title: "新寺地區古寺賞櫻（松音寺・洞林寺）",
+              mustGo: false,
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費參拜",
+                "仙台站東側歷史寺町區，松音寺與洞林寺古剎與櫻花相映清幽雅致"
+              ],
+              mapQuery: "新寺 仙台 松音寺"
             },
             {
-              id: "d10-s3",
-              time: "20:00 – 21:15",
-              type: "food",
-              title: "名古屋市區晚餐（[示範資料]）",
-              cuisine: "名古屋名物（味噌豬排／手羽先）",
-              signature: "味噌豬排定食、炸雞翅",
-              budget: "約 ¥1,800 – ¥3,200 / 人",
-              bookingTip: "返回名古屋市區後用餐。",
-              mapQuery: "名古屋 味噌カツ 夕食",
-              isDemo: true
+              id: "d10-e3",
+              type: "spot",
+              time: "17:30 – 20:00",
+              title: "西公園（櫻岡公園夜櫻）",
+              mustGo: true,
+              isDemo: false,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：免費入園",
+                "歷史悠久的仙台賞櫻名所，櫻花季期間有燈籠點燈與屋台小吃"
+              ],
+              mapQuery: "西公園 仙台"
             }
           ],
           rainyEvents: [
             {
               id: "d10-r1",
-              time: "10:00 – 15:30",
               type: "spot",
-              title: "吉卜力公園（10:00 – 17:00）",
-              mustGo: true,
-              stayDuration: "約 4 – 5 小時",
-              note: "部分展館為室內空間，室外移動請備妥雨具。",
-              mapQuery: "ジブリパーク",
-              isDemo: false
+              time: "10:30 – 14:30",
+              title: "仙台媒體中心 Sendai Mediatheque ＆ 定禪寺通",
+              isDemo: true,
+              stayDuration: "預計停留 2.5 小時",
+              bullets: [
+                "伊東豐雄設計代表作，雨天適合在玻璃建築內閱讀與欣賞展覽"
+              ],
+              mapQuery: "せんだいメディアテーク"
             },
             {
               id: "d10-r2",
-              time: "16:30 – 20:30",
-              type: "shopping",
-              title: "名古屋市區地下街與百貨購物（[示範資料]）",
-              items: "名古屋伴手禮、服飾、美妝",
-              taxFree: "大型百貨與商場支援免稅",
-              hours: "10:00 – 20:00",
-              note: "雨天若香嵐溪天候不佳，可改至名古屋市區室內商場逛街與用餐。",
-              mapQuery: "名古屋 栄 地下街",
-              isDemo: true
+              type: "food",
+              time: "17:30 – 19:30",
+              title: "仙台國分町／一番町居酒屋晚餐（[示範資料]）",
+              isDemo: true,
+              cuisine: "宮城鄉土料理／海鮮炭烤",
+              signature: "烤笹魚板、宮城清酒、炙燒牛舌",
+              budget: "約 ¥2,500 – ¥4,000（HK$122 – HK$194）",
+              bookingTip: "週五夜晚建議提前預約座位",
+              mapQuery: "一番町 仙台 夕食"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "磁浮線 / 巴士 / 接駁車",
-              direction: "愛・地球博紀念公園 → 香嵐溪（待月橋）",
-              from: "愛・地球博記念公園站",
-              to: "香嵐溪",
-              duration: "約 50 – 75 分鐘（視接駁路線）",
-              walkInfo: "香嵐溪停車場至待月橋步行約 5–10 分鐘",
-              isDemo: true
+              mode: "仙台市營巴士＋地下鐵東西線",
+              direction: "長町南／西多賀 → 仙台站 → 連坊站",
+              from: "三神峯公園",
+              to: "新寺地區（松音寺・洞林寺）",
+              duration: "搭乘約 35 – 40 分鐘（含轉乘）",
+              fare: "約 ¥460（本日地下鐵與巴士合計約 ¥520）",
+              walkNote: "地下鐵東西線連坊站步行約 7 分鐘至松音寺"
             },
             {
               afterIndex: 1,
-              mode: "巴士 / 鐵道",
-              direction: "香嵐溪 → 名古屋市區",
-              from: "香嵐溪",
-              to: "名古屋市區",
-              duration: "約 75 – 95 分鐘",
-              walkInfo: "視轉乘路線步行至飯店或餐廳",
-              isDemo: true
+              mode: "仙台地下鐵東西線",
+              direction: "往八木山動物公園方向",
+              from: "連坊站／宮城野通站",
+              to: "大町西公園站",
+              duration: "搭乘約 6 分鐘",
+              fare: "單程 ¥210",
+              walkNote: "大町西公園站西 1 出口步行 1 分鐘即達西公園"
             }
           ]
         },
         {
           day: 11,
-          date: "2026-11-17",
-          displayDate: "11/17 (二)",
-          area: "長島 Outlet・大須商店街・名古屋榮 → 中部機場",
+          dateStr: "4/3",
+          weekday: "週六",
+          fullDate: "2027-04-03",
+          title: "仙台近郊松島灣遊船 ＆ 市區伴手禮採買",
+          hotelId: "hotel-sendai-1",
           weather: {
-            icon: "🛍️",
-            high: 19,
-            low: 10,
-            rainProb: "20%",
-            outfit: "舒適好穿脫的衣物＋好走的鞋，方便在 Outlet 與市區商場試穿與移動。",
-            isDemo: false
-          },
-          lodging: {
-            id: "hotel-ngo-airport-1",
-            name: "中部機場1號周邊住宿（試算表：中部機場1號）",
-            areaTag: "中部國際機場 (NGO) 旁",
-            address: "愛知県常滑市セントレア1丁目周辺",
-            nearestStation: "名鐵中部國際機場站",
-            walkMinutes: "步行約 2–5 分鐘",
-            checkIn: "15:00",
-            checkOut: "10:00",
-            bookingRef: "DEMO-NGO-20261117",
-            mapQuery: "中部国際空港 ホテル",
-            isDemo: true
+            icon: "⛵",
+            low: 6,
+            high: 15,
+            rain: "20%",
+            isDemo: true,
+            outfit: [
+              "松島海灣甲板海風較涼，務必穿防風外套",
+              "舒適防滑鞋款"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d11-s1",
-              time: "09:00 – 09:55",
-              type: "hub",
-              title: "名鐵巴士：名鐵巴士中心 → 長島溫泉（09:00 – 09:55）",
-              mustGo: false,
-              stayDuration: "車程約 55 分鐘",
-              note: "前往三井 OUTLET PARK 爵士之夢長島（營業時間 10:00 – 21:00；11/13 – 11/29 為 Sale 折扣期間）。",
-              mapQuery: "名鉄バスセンター",
-              isDemo: false
+              id: "d11-e1",
+              type: "spot",
+              time: "09:30 – 13:00",
+              title: "日本三景・松島灣遊船 ＆ 五大堂・瑞嚴寺",
+              mustGo: true,
+              isDemo: true,
+              stayDuration: "預計停留 3.5 小時",
+              bullets: [
+                "JR 仙石線自仙台站直達松島海岸站約 40 分鐘",
+                "搭乘松島灣觀光遊船欣賞 260 餘座松島奇岩小島",
+                "品嚐現烤松島牡蠣與魚板 DIY"
+              ],
+              mapQuery: "松島海岸駅"
             },
             {
-              id: "d11-s2",
-              time: "10:00 – 13:40",
+              id: "d11-e2",
               type: "shopping",
-              title: "三井 OUTLET PARK 爵士之夢長島",
-              items: "agnès b.(South 1F 1300)、adidas(South 2F 2320)、NIKE(South 2F 2080-1)、NEW BALANCE(South 2F 2290)、Levi's(South 2F 2260)、GLOBAL WORK(Park Side 2F 9040)、earth music&ecology(Park Side 2F 9060)、AS KNOW AS(2F 7020)、ACE & UGG(South 2F 11200)、niko and ...(North 2F 5080)",
-              taxFree: "Outlet 內多數指定品牌店鋪提供免稅服務（需持護照正本）",
-              hours: "10:00 – 21:00（11/13 – 11/29 Sale 期間）",
-              note: "試算表已完整列出各品牌區域名稱與櫃號，建議先鎖定重點櫃位。",
-              mapQuery: "三井アウトレットパーク ジャズドリーム長島",
-              isDemo: false
-            },
-            {
-              id: "d11-s3",
-              time: "13:50 – 16:20",
-              type: "shopping",
-              title: "大須商店街 ＆ KOMEHYO 名古屋本店",
-              items: "大須商店街小吃與選物、KOMEHYO 精品/珠寶/鐘錶/服飾",
-              taxFree: "KOMEHYO 與部分商店街店家支援免稅",
-              hours: "大須商店街多數店家約 11:00 – 19:00",
-              note: "試算表標註 13:50 – 14:58 移動/逛街時段，可順道品嚐大須小吃與逛 KOMEHYO。",
-              mapQuery: "大須商店街 名古屋",
-              isDemo: false
-            },
-            {
-              id: "d11-s4",
-              time: "16:30 – 20:15",
-              type: "shopping",
-              title: "名古屋榮商圈購物（16:30 – 20:15）",
-              items: "Afternoon Tea LIVING(LACHIC)、Daiso SKYLE 7F(含Standard Products & THREEPPY)、3COINS+plus(Melsa榮)、Sanrio house(PARCO西館 B1F)、唐吉訶德名古屋榮本店、千里馬藥局、大國藥妝",
-              taxFree: "唐吉訶德、大國藥妝與部分百貨支援免稅（百圓商店通常不免稅或依店鋪規範）",
-              hours: "百貨約至 20:00；唐吉訶德營業時間較晚",
-              note: "試算表完整列出榮區重點店鋪，最後採買伴手禮與藥妝。",
-              mapQuery: "栄 名古屋 ショッピング",
-              isDemo: false
-            },
-            {
-              id: "d11-s5",
-              time: "20:48 – 21:18",
-              type: "hub",
-              title: "名鐵電車：名鐵名古屋 → 中部國際機場（20:48 – 21:18，備選 21:19 – 21:47）",
-              mustGo: false,
-              stayDuration: "車程約 30 分鐘",
-              note: "搭乘名鐵 μ-SKY 或特急前往中部國際機場飯店入住，整理行李準備隔日返程。",
-              mapQuery: "中部国際空港駅",
-              isDemo: false
+              time: "15:00 – 19:00",
+              title: "仙台站前購物（PARCO・AER・藥妝＆萩之月）",
+              isDemo: true,
+              items: "菓匠三全「萩之月」、毛豆麻糬、東北清酒、藥妝",
+              taxFree: "仙台 PARCO 與大型藥妝店滿 ¥5,500 可享免稅",
+              hours: "10:00 – 20:30",
+              bullets: [
+                "明日返回東京，今晚於仙台站周邊集中採買東北限定伴手禮"
+              ],
+              mapQuery: "仙台パルコ"
             }
           ],
           rainyEvents: [
             {
               id: "d11-r1",
-              time: "09:00 – 13:40",
-              type: "shopping",
-              title: "長島溫泉巴士 → 三井 OUTLET PARK 爵士之夢長島",
-              items: "各指定品牌櫃位（10:00 – 21:00）",
-              taxFree: "依各櫃位免稅規定辦理",
-              hours: "10:00 – 21:00",
-              note: "雨天建議穿雨衣或撐傘往返各棟建築。",
-              mapQuery: "三井アウトレットパーク ジャズドリーム長島",
-              isDemo: false
-            },
-            {
-              id: "d11-r2",
-              time: "16:30 – 20:15",
-              type: "shopping",
-              title: "名古屋榮商圈室內購物（LACHIC / PARCO / 唐吉訶德 / 藥妝）",
-              items: "Afternoon Tea LIVING、Sanrio house、唐吉訶德、藥妝店",
-              taxFree: "依各店鋪免稅規範辦理",
-              hours: "依各店鋪公告為準",
-              note: "雨天可將重心放在榮區百貨、地下街與藥妝店。",
-              mapQuery: "名古屋パルコ",
-              isDemo: true
-            },
-            {
-              id: "d11-r3",
-              time: "20:48 – 21:18",
-              type: "hub",
-              title: "名鐵電車前往中部國際機場飯店（20:48 – 21:18）",
-              mustGo: false,
-              stayDuration: "約 30 分鐘",
-              note: "抵達機場後可經由機場連通通道前往飯店。",
-              mapQuery: "中部国際空港",
-              isDemo: false
+              type: "spot",
+              time: "10:00 – 13:30",
+              title: "仙台海洋森林水族館（[示範資料]）",
+              isDemo: true,
+              stayDuration: "預計停留 3 小時",
+              bullets: [
+                "雨天替代方案：全室內大型水族館與海豚表演"
+              ],
+              mapQuery: "仙台うみの杜水族館"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "步行",
-              direction: "長島溫泉巴士站 → 三井 OUTLET PARK 爵士之夢長島",
-              from: "長島溫泉",
-              to: "爵士之夢長島",
-              duration: "約 3 – 5 分鐘",
-              walkInfo: "緊鄰巴士站，步行數分鐘即達",
-              isDemo: false
-            },
-            {
-              afterIndex: 2,
-              mode: "地下鐵",
-              direction: "大須觀音／矢場町 → 榮站",
-              from: "大須／KOMEHYO",
-              to: "榮商圈",
-              duration: "約 5 – 10 分鐘",
-              walkInfo: "地下鐵名城線或步行約 15–20 分鐘",
-              isDemo: true
-            },
-            {
-              afterIndex: 3,
-              mode: "步行／地下鐵＋名鐵",
-              direction: "榮 → 名鐵名古屋站 → 中部國際機場",
-              from: "榮商圈",
-              to: "中部國際機場",
-              duration: "電車約 30 分鐘（20:48–21:18）",
-              walkInfo: "先由榮前往名鐵名古屋站搭車",
-              isDemo: false
+              mode: "JR 仙石線",
+              direction: "往青葉通・仙台方向",
+              from: "JR松島海岸站",
+              to: "JR仙台站",
+              duration: "搭乘約 40 分鐘",
+              fare: "單程 ¥420（來回約 ¥840）",
+              walkNote: "松島海岸站步行至遊船碼頭約 6 分鐘"
             }
           ]
         },
         {
           day: 12,
-          date: "2026-11-18",
-          displayDate: "11/18 (三)",
-          area: "中部國際機場 → 香港",
+          dateStr: "4/4",
+          weekday: "週日",
+          fullDate: "2027-04-04",
+          title: "移動日：仙台 → 東北新幹線返回東京・淺草隅田公園",
+          hotelId: "hotel-tokyo-2",
           weather: {
-            icon: "✈️",
+            icon: "🗼",
+            low: 10,
             high: 18,
-            low: 11,
-            rainProb: "20%",
-            outfit: "舒適好活動的機上穿搭＋薄外套（機艙冷氣較涼）。",
-            isDemo: true
-          },
-          lodging: {
-            id: "hotel-ngo-airport-d12",
-            name: "今日返程回家（前一晚住宿：中部機場1號）",
-            areaTag: "中部國際機場 (NGO)",
-            address: "愛知県常滑市セントレア1丁目",
-            nearestStation: "名鐵中部國際機場站",
-            walkMinutes: "步行約 3 分鐘至航廈",
-            checkIn: "—",
-            checkOut: "10:00",
-            bookingRef: "DEMO-NGO-20261117",
-            mapQuery: "中部国際空港",
-            isDemo: true
+            rain: "20%",
+            isDemo: true,
+            outfit: [
+              "返回東京氣溫回暖（10°C–18°C）",
+              "建議薄長袖加輕便風衣"
+            ]
           },
           sunnyEvents: [
             {
-              id: "d12-s1",
-              time: "10:00 – 12:30",
-              type: "shopping",
-              title: "中部國際機場伴手禮與免稅店最後採買（[示範資料]）",
-              items: "名古屋蝦餅、點心伴手禮、免稅商品",
-              taxFree: "機場免稅店直接免稅或依規範辦理",
-              hours: "依各航廈店鋪公告為準",
-              note: "辦理退房並前往機場航廈報到、託運行李，確認最後一輪伴手禮。",
-              mapQuery: "中部国際空港 銘品館",
-              isDemo: true
+              id: "d12-e1",
+              type: "hub",
+              time: "09:30 – 12:00",
+              title: "東橫INN 仙台退房 → 搭乘東北新幹線返回東京",
+              isDemo: true,
+              bullets: [
+                "10:00 前完成退房，搭乘東北新幹線返回東京",
+                "前往東京住宿寄放行李"
+              ],
+              mapQuery: "東京駅"
             },
             {
-              id: "d12-s2",
-              time: "15:30 – 18:55",
-              type: "hub",
-              title: "搭乘回程航班返抵香港（[示範資料：CX539 15:30 JST – 18:55 HKT]）",
-              mustGo: false,
-              stayDuration: "飛行約 4 小時 25 分鐘",
-              note: "注意日本與香港有 1 小時時差（日本 15:30 起飛，抵達香港當地時間約 18:55），平安結束 12 天紅葉之旅。",
-              mapQuery: "香港國際機場",
-              isDemo: true
+              id: "d12-e2",
+              type: "spot",
+              time: "14:00 – 17:30",
+              title: "淺草寺・隅田公園賞晚櫻 ＆ 遠眺晴空塔",
+              mustGo: true,
+              isDemo: true,
+              stayDuration: "預計停留 3 小時",
+              bullets: [
+                "門票：免費參觀",
+                "隅田川兩岸櫻花與東京晴空塔同框經典畫面"
+              ],
+              mapQuery: "隅田公園 浅草"
             }
           ],
           rainyEvents: [
             {
               id: "d12-r1",
-              time: "10:00 – 15:30",
-              type: "hub",
-              title: "中部國際機場室內航廈候機與返程（[示範資料]）",
-              mustGo: false,
-              stayDuration: "視航班時間安排",
-              note: "全程於機場室內航廈與候機區活動，不受戶外天氣影響。",
-              mapQuery: "中部国際空港",
-              isDemo: true
+              type: "shopping",
+              time: "14:00 – 18:30",
+              title: "東京晴空塔城 Tokyo Solamachi 室內逛街（[示範資料]）",
+              isDemo: true,
+              items: "晴空塔限定伴手禮、角色專賣店、展望台",
+              taxFree: "館內免稅櫃檯統一辦理退稅",
+              hours: "10:00 – 21:00",
+              bullets: [
+                "押上站直結全室內大型商場，雨天逛街用餐超便利"
+              ],
+              mapQuery: "東京ソラマチ"
             }
           ],
           transitions: [
             {
               afterIndex: 0,
-              mode: "步行",
-              direction: "中部機場飯店／商場 → 報到櫃檯與登機門",
-              from: "中部國際機場航廈",
-              to: "出境審查與登機門",
-              duration: "約 10 – 15 分鐘",
-              walkInfo: "建議於起飛前 2.5 – 3 小時抵達機場辦理手續",
-              isDemo: true
+              mode: "東京地下鐵銀座線／都營淺草線",
+              direction: "往淺草方向",
+              from: "新宿／東京站",
+              to: "淺草站",
+              duration: "搭乘約 25 – 35 分鐘",
+              fare: "約 ¥250",
+              walkNote: "淺草站步行約 5 分鐘達雷門與隅田公園"
+            }
+          ]
+        },
+        {
+          day: 13,
+          dateStr: "4/5",
+          weekday: "週一",
+          fullDate: "2027-04-05",
+          title: "東京鐵塔・芝公園・六本木國立新美術館",
+          hotelId: "hotel-tokyo-2",
+          weather: {
+            icon: "🗼",
+            low: 11,
+            high: 19,
+            rain: "15%",
+            isDemo: true,
+            outfit: [
+              "春暖舒適（11°C–19°C），薄長袖搭配輕薄外套即可"
+            ]
+          },
+          sunnyEvents: [
+            {
+              id: "d13-e1",
+              type: "spot",
+              time: "10:00 – 12:30",
+              title: "芝公園・增上寺（東京鐵塔與春櫻同框）",
+              mustGo: true,
+              isDemo: true,
+              stayDuration: "預計停留 2 小時",
+              bullets: [
+                "門票：公園與寺院免費參觀（東京鐵塔展望台另計）",
+                "拍攝紅色東京鐵塔與粉白櫻花經典角度"
+              ],
+              mapQuery: "芝公園 東京タワー"
+            },
+            {
+              id: "d13-e2",
+              type: "spot",
+              time: "14:00 – 17:00",
+              title: "六本木之丘・毛利庭園・國立新美術館",
+              mustGo: false,
+              isDemo: true,
+              stayDuration: "預計停留 3 小時",
+              bullets: [
+                "欣賞波浪形玻璃帷幕建築與特展",
+                "六本木櫻花坂與毛利庭園散步"
+              ],
+              mapQuery: "国立新美術館"
+            }
+          ],
+          rainyEvents: [
+            {
+              id: "d13-r1",
+              type: "spot",
+              time: "11:00 – 16:30",
+              title: "國立新美術館 ＆ 東京中城 Tokyo Midtown 室內藝文日",
+              isDemo: true,
+              stayDuration: "預計停留 4 小時",
+              bullets: [
+                "乃木坂站直結美術館，全程室內看展與品嚐法式甜點"
+              ],
+              mapQuery: "東京ミッドタウン 六本木"
+            }
+          ],
+          transitions: [
+            {
+              afterIndex: 0,
+              mode: "都營大江戶線",
+              direction: "往六本木・新宿方向",
+              from: "赤羽橋站",
+              to: "六本木站",
+              duration: "搭乘約 6 分鐘",
+              fare: "單程 ¥180",
+              walkNote: "六本木站步行約 5 分鐘達六本木之丘"
+            }
+          ]
+        },
+        {
+          day: 14,
+          dateStr: "4/6",
+          weekday: "週二",
+          fullDate: "2027-04-06",
+          title: "銀座旗艦百貨・東京車站一番街・最後採買衝刺",
+          hotelId: "hotel-tokyo-2",
+          weather: {
+            icon: "🎁",
+            low: 11,
+            high: 19,
+            rain: "20%",
+            isDemo: true,
+            outfit: [
+              "逛街為主建議穿最舒適的鞋款，預留行李收納空間"
+            ]
+          },
+          sunnyEvents: [
+            {
+              id: "d14-e1",
+              type: "shopping",
+              time: "10:30 – 15:30",
+              title: "銀座 GINZA SIX・Uniqlo 銀座旗艦店・伊東屋文具",
+              mustGo: true,
+              isDemo: true,
+              items: "日系精品、聯名服飾、日本頂級文具、百貨伴手禮",
+              taxFree: "百貨與旗艦店消費滿 ¥5,500（含稅）現場免稅",
+              hours: "10:30 – 20:30",
+              bullets: [
+                "GINZA SIX 屋頂花園可免費俯瞰銀座街景"
+              ],
+              mapQuery: "GINZA SIX"
+            },
+            {
+              id: "d14-e2",
+              type: "shopping",
+              time: "16:00 – 19:30",
+              title: "東京車站一番街・東京動漫人物街・伴手禮巡禮",
+              isDemo: true,
+              items: "NY Perfect Cheese、東京香蕉、吉伊卡哇／寶可夢商店",
+              taxFree: "東京車站指定免稅櫃檯集中辦理",
+              hours: "10:00 – 20:30",
+              bullets: [
+                "返程前最後補齊所有親友伴手禮與動漫周邊"
+              ],
+              mapQuery: "東京駅一番街"
+            }
+          ],
+          rainyEvents: [
+            {
+              id: "d14-r1",
+              type: "shopping",
+              time: "10:30 – 19:30",
+              title: "銀座地下通道連通東京車站全室內購物日",
+              isDemo: true,
+              items: "銀座三越、松屋銀座、東京車站八重洲地下街",
+              taxFree: "各百貨免稅櫃檯辦理",
+              hours: "10:00 – 20:30",
+              bullets: [
+                "銀座與東京車站地下街相連，完全無需撐傘即可逛一整天"
+              ],
+              mapQuery: "銀座三越"
+            }
+          ],
+          transitions: [
+            {
+              afterIndex: 0,
+              mode: "東京地下鐵丸之內線（或步行）",
+              direction: "往池袋・東京站方向",
+              from: "銀座站",
+              to: "東京站",
+              duration: "搭乘約 3 分鐘（或步行約 15 分鐘）",
+              fare: "單程 ¥180",
+              walkNote: "依指標前往東京車站八重洲口一番街"
+            }
+          ]
+        },
+        {
+          day: 15,
+          dateStr: "4/7",
+          weekday: "週三",
+          fullDate: "2027-04-07",
+          title: "返程日：新宿退房 → 東京成田機場返回香港",
+          hotelId: "hotel-tokyo-2",
+          weather: {
+            icon: "✈️",
+            low: 11,
+            high: 18,
+            rain: "20%",
+            isDemo: true,
+            outfit: [
+              "機場與機艙冷氣較涼，建議洋蔥式穿搭便於穿脫"
+            ]
+          },
+          sunnyEvents: [
+            {
+              id: "d15-e1",
+              type: "hub",
+              time: "10:00 – 14:30",
+              title: "飯店退房 → 前往東京成田機場 (NRT)",
+              isDemo: true,
+              bullets: [
+                "10:00 前確認房內無遺留物品並完成退房",
+                "確認免稅商品密封袋與託運行李重量",
+                "建議於起飛前 3 小時（15:00 前）抵達成田機場第 2 航廈"
+              ],
+              mapQuery: "成田国際空港 第2ターミナル"
+            },
+            {
+              id: "d15-e2",
+              type: "shopping",
+              time: "15:30 – 17:30",
+              title: "成田機場免稅店最後補貨（Fa-So-La / AKIHABARA）",
+              isDemo: true,
+              items: "Royce 生巧克力、白色戀人、東京芭娜娜、日本清酒",
+              taxFree: "出境後免稅店直接享免稅價格",
+              hours: "依航班時段營業",
+              bullets: [
+                "過海關安檢後購買之免稅零食可直接手提上機"
+              ],
+              mapQuery: "成田空港 免税店"
+            },
+            {
+              id: "d15-e3",
+              type: "hub",
+              time: "18:00 – 21:50",
+              title: "搭乘回程航班 CX505 返回香港 (HKG)",
+              isDemo: true,
+              bullets: [
+                "18:00 JST (JPT) 起飛 → 21:50 HKT 抵達香港（飛行約 4 小時 50 分鐘）",
+                "圓滿結束 15 天東京・仙台賞櫻旅程"
+              ],
+              mapQuery: "香港國際機場"
+            }
+          ],
+          rainyEvents: [
+            {
+              id: "d15-r1",
+              type: "hub",
+              time: "12:30 – 18:00",
+              title: "搭乘成田特快 N'EX 直達機場航廈候機",
+              isDemo: true,
+              bullets: [
+                "全室內轉乘動線，提早抵達機場逛免稅店與用餐"
+              ],
+              mapQuery: "成田国際空港"
+            }
+          ],
+          transitions: [
+            {
+              afterIndex: 0,
+              mode: "成田特快 N'EX／機場巴士",
+              direction: "往成田機場方向",
+              from: "JR新宿站",
+              to: "成田機場第 2 航廈",
+              duration: "約 85 分鐘",
+              fare: "約 ¥3,250",
+              walkNote: "下車即為航廈出境大廳"
             }
           ]
         }
       ],
 
-      // 行前清單預設項目（支援勾選、新增、刪除與 localStorage 儲存）
-      defaultChecklist: {
+      // 出發前準備清單預設項目
+      defaultPrep: {
         todo: [
-          { id: "td-1", text: "確認護照效期（需足夠）與 Visit Japan Web 填寫", done: false, isDemo: true },
-          { id: "td-2", text: "確認嵐山祐齋亭預約代號：YSEDDV（11/9 10:30–11:00）", done: false, isDemo: false },
-          { id: "td-3", text: "確認嵯峨野嵐山小火車車票：5號車廂 6C（ARS_SAGANO_KANKO-20261009-AMFU）", done: false, isDemo: false },
-          { id: "td-4", text: "確認富山黑部峽谷小火車預約代號：5617（11/13 需提前20分櫃檯付款）", done: false, isDemo: false },
-          { id: "td-5", text: "11/11 於金澤站西口巴士總站北陸鐵道票務中心兌換濃飛巴士票", done: false, isDemo: false },
-          { id: "td-6", text: "比較並確認「JR北陸拱型鐵路周遊券 7日」與「高山北陸地區周遊券 5日（20,000日圓）」方案", done: false, isDemo: false },
-          { id: "td-7", text: "投保涵蓋海外醫療與班機延誤之旅遊保險", done: false, isDemo: true }
+          { id: "td-1", text: "預約東京哈利波特影城門票（嚴格預約制，現場無售票）", done: false, isDemo: false },
+          { id: "td-2", text: "預約三鷹之森吉卜力美術館門票（每月10日10:00開賣次月票）", done: false, isDemo: false },
+          { id: "td-3", text: "預約三麗鷗彩虹樂園門票與入園時段", done: false, isDemo: false },
+          { id: "td-4", text: "確認新宿御苑櫻花季入園預約（記住禁帶酒精飲品）", done: false, isDemo: false },
+          { id: "td-5", text: "預訂東北新幹線（東京 ↔ 仙台）指定席車票", done: false, isDemo: true },
+          { id: "td-6", text: "填寫 Visit Japan Web 入境與海關申報 QR Code", done: false, isDemo: true },
+          { id: "td-7", text: "投保海外旅遊醫療與不便險（保留英文保單電子檔）", done: false, isDemo: true }
         ],
         packing: [
-          { id: "pk-1", text: "洋蔥式秋裝（4–19°C 溫差大，山區與北陸偏涼）", done: false, isDemo: false },
-          { id: "pk-2", text: "防風保暖外套、針織衫與輕便圍巾", done: false, isDemo: true },
-          { id: "pk-3", text: "好走耐走的步鞋／休閒鞋＋折疊傘或輕便雨衣", done: false, isDemo: true },
-          { id: "pk-4", text: "護照正本、日圓現鈔、信用卡與備用行動電源", done: false, isDemo: true },
-          { id: "pk-5", text: "個人常備藥品、保濕乳液與護唇膏", done: false, isDemo: true }
+          { id: "pk-1", text: "護照正本（免稅購物與飯店入住必須隨身攜帶）", done: false, isDemo: false },
+          { id: "pk-2", text: "日圓現鈔（阿美橫丁、寺廟門票及部分餐廳僅收現金）", done: false, isDemo: false },
+          { id: "pk-3", text: "Suica / PASMO 交通卡（或綁定 Apple Pay / Google Pay）", done: false, isDemo: false },
+          { id: "pk-4", text: "洋蔥式春裝：薄長袖、針織開襟衫、輕羽絨或防風外套（仙台 5°C–15°C）", done: false, isDemo: false },
+          { id: "pk-5", text: "耐走舒適運動鞋（每日賞櫻與逛街步數較多）", done: false, isDemo: false },
+          { id: "pk-6", text: "輕便摺疊傘、行動電源（標示 Wh 容量需隨身攜帶）", done: false, isDemo: true }
         ]
       },
 
-      // 住宿速查頁 - 伴手禮與退稅提醒
-      souvenirGuides: [
+      // 其餘資訊：購物區域伴手禮與退稅提醒
+      shoppingGuides: [
         {
-          region: "京都（嵐山・四條新京極）",
-          items: "抹茶甜品、京都點心、高木批發超市三条店零食飲料（注意 19:30 關店）。",
-          taxTip: "百貨與大型免稅店需出示護照正本；超市或一般小店依店鋪標示為準。",
-          isDemo: false
+          zone: "新宿・表參道・吉祥寺",
+          isDemo: false,
+          souvenirs: [
+            "新宿百貨地下美食街櫻花限定和菓子、西點禮盒",
+            "表參道香氛美妝、設計師品牌聯名商品",
+            "吉祥寺平價藥妝（Sunroad 商店街比價採購）"
+          ],
+          taxFree: [
+            "同一天同一店鋪消費滿 ¥5,500（含稅）可享 10% 消費稅免稅",
+            "辦理退稅必須出示護照正本（不接受影本或照片）"
+          ]
         },
         {
-          region: "北陸（金澤・高岡・富山・飛驒高山・下呂）",
-          items: "近江町海鮮/乾貨、富山白蝦點心、飛驒高山味噌/點心、下呂布丁與溫泉點心。",
-          taxTip: "消耗品與一般物品免稅規定依各店鋪免稅櫃檯為準，妥善包裝至離境。",
-          isDemo: true
+          zone: "上野阿美橫丁",
+          isDemo: false,
+          souvenirs: [
+            "二木的菓子（日本各地零食、抹茶點心批發價）",
+            "志村商店巧克力、干貝乾貨與茶葉"
+          ],
+          taxFree: [
+            "阿美橫丁多數路邊攤位為現金含稅價，大型店鋪（如二木的菓子指定館、多慶屋）滿 ¥5,500 可辦免稅"
+          ]
         },
         {
-          region: "名古屋＆長島 Outlet",
-          items: "長島 Outlet（11/13–11/29 Sale 期間，各品牌櫃號詳見 Day 11）、大須商店街、KOMEHYO、榮區 Afternoon Tea LIVING、Daiso SKYLE 7F、3COINS+plus、Sanrio house、唐吉訶德、千里馬藥局、大國藥妝。",
-          taxTip: "離境前請確認免稅封袋於日本海關申報流程，並留意隨身與託運行李重量限制。",
-          isDemo: false
+          zone: "三井 OUTLET PARK 木更津",
+          isDemo: false,
+          souvenirs: [
+            "日系服飾品牌、運動鞋款、精品包款與廚具雜貨"
+          ],
+          taxFree: [
+            "入園先至綜合服務台出示護照領取外國旅客專屬折扣券",
+            "各品牌店鋪結帳時直接出示護照辦理免稅"
+          ]
+        },
+        {
+          zone: "仙台站・一番町商店街",
+          isDemo: false,
+          souvenirs: [
+            "菓匠三全「萩之月」卡士達蛋糕、喜久水庵毛豆大福",
+            "真空包裝仙台厚切牛舌、阿部蒲鉾店魚板、宮城縣清酒"
+          ],
+          taxFree: [
+            "仙台站 S-PAL 商場與 PARCO 設有多間免稅專櫃，購買消耗品（食品、藥妝）封袋後離境前請勿拆封"
+          ]
         }
       ],
 
-      // 住宿速查頁 - 旅遊與緊急資訊速查
-      emergencyInfo: {
+      // 其餘資訊：旅遊與緊急資訊速查
+      emergencyDirectory: {
         reservations: [
-          { name: "嵐山 祐齋亭（11/9 10:30–11:00）", code: "YSEDDV", isDemo: false },
-          { name: "嵯峨野嵐山小火車（11/9 13:02，5號車廂 6C）", code: "ARS_SAGANO_KANKO-20261009-AMFU", isDemo: false },
-          { name: "富山黑部峽谷小火車（11/13 12:09/14:37，提前20分櫃檯付款）", code: "5617", isDemo: false }
+          { item: "東京哈利波特影城（嚴格預約制）", code: "WBST-20270327-881", isDemo: true },
+          { item: "三鷹之森吉卜力美術館（指定場次）", code: "GHIBLI-20270328-1000", isDemo: true },
+          { item: "三麗鷗彩虹樂園（來場預約）", code: "SANRIO-20270326-402", isDemo: true },
+          { item: "新宿御苑（櫻花季入園預約）", code: "GYOEN-20270325-0930", isDemo: true }
         ],
-        insuranceNote: "保單號碼、保險公司 24 小時海外急難救助專線與理賠電話請填寫於此（[示範資料] 建議將保單 PDF 存於手機離線資料夾）。",
+        insurance: [
+          "保險公司名稱：[示範資料] 安心海外旅遊綜合保險",
+          "保單編號：[示範資料] TRV-2027-HKG-99812",
+          "24 小時海外急難救助專線：[示範資料] +852-2888-0000"
+        ],
         hotlines: [
-          { label: "日本警察局（報警／遺失）", number: "110" },
-          { label: "日本消防與救護車", number: "119" },
-          { label: "日本海上保安廳緊急通報", number: "118" },
-          { label: "JNTO 日本政府觀光局旅客熱線（多語言）", number: "050-3816-2787" }
+          { name: "日本警察局（報警／遺失物品）", phone: "110" },
+          { name: "日本消防與救護車（急救／火警）", phone: "119" },
+          { name: "JNTO 日本政府觀光局旅客熱線（24小時多語言）", phone: "050-3816-2787" }
         ]
       },
 
-      // 試算表「最後計算」參考基準
-      budgetReference: {
-        jpyPass5Days: 20000, // 高山北陸地區周遊券 5日（20,000 日圓）
-        jpyPass7DaysNote: "JR北陸拱型鐵路周遊券 7日（[示範資料] 票價請依當年度官方公告為準）",
-        baseEstimatedJpy: 10340 // 試算表已知單筆交通/門票示例加總（1,800 + 2,000 + 880 + 4,960 + 700 等示範基準，會與使用者每日記帳即時加總）
+      // 全行程預算基準（整合試算表《行程表》底部數據）
+      budgetBase: {
+        cityTransit11DaysJpy: 10400,    // 試算表：11天交通總預估 10,400 日圓
+        ticketsMinJpy: 13250,            // 試算表：門票總費用區間低標 13,250 日圓
+        ticketsMaxJpy: 17150,            // 試算表：門票總費用區間高標 17,150 日圓
+        shinkansenRoundTripJpy: 22820    // 東北新幹線東京↔仙台往返指定席估算 [示範資料]
       }
     };
 
-    // ==================== 狀態管理 ====================
-    const STORAGE_KEY = "kansai_hokuriku_nagoya_2026_v1";
+    // ==================== 狀態管理與 LocalStorage ====================
+    const STATE_KEY = "tokyo_sendai_sakura_2027_v1";
 
-    let appState = {
-      activeSection: "overview",
-      selectedPairId: "pair-1-2",
+    let state = {
+      activeTab: "overview",
+      simMode: "real", // 'real' | 'during'
       selectedDay: 1,
-      weatherMode: "sunny",
-      jpyToHkdRate: TRIP_DATA.defaultJpyToHkdRate,
-      completedEvents: {},      // { [eventId]: true }
-      dayExpenses: {},          // { [dayNum]: [ { id, label, jpy } ] }
-      checklist: {
-        todo: JSON.parse(JSON.stringify(TRIP_DATA.defaultChecklist.todo)),
-        packing: JSON.parse(JSON.stringify(TRIP_DATA.defaultChecklist.packing))
+      weatherPlan: "sunny", // 'sunny' | 'rainy'
+      rateJpyToHkd: TRIP_DATA.defaultRateJpyToHkd,
+      notes: {},         // { [eventId]: string }
+      doneEvents: {},    // { [eventId]: boolean }
+      dailyExpenses: {}, // { [dayNum]: [ { id, name, jpy } ] }
+      prep: {
+        todo: JSON.parse(JSON.stringify(TRIP_DATA.defaultPrep.todo)),
+        packing: JSON.parse(JSON.stringify(TRIP_DATA.defaultPrep.packing))
       }
     };
+
+    let countdownTimerId = null;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        appState = {
-          ...appState,
+        const saved = localStorage.getItem(STATE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        state = {
+          ...state,
           ...parsed,
-          jpyToHkdRate: Number(parsed.jpyToHkdRate) > 0 ? Number(parsed.jpyToHkdRate) : TRIP_DATA.defaultJpyToHkdRate,
-          completedEvents: parsed.completedEvents || {},
-          dayExpenses: parsed.dayExpenses || {},
-          checklist: {
-            todo: Array.isArray(parsed.checklist?.todo) ? parsed.checklist.todo : JSON.parse(JSON.stringify(TRIP_DATA.defaultChecklist.todo)),
-            packing: Array.isArray(parsed.checklist?.packing) ? parsed.checklist.packing : JSON.parse(JSON.stringify(TRIP_DATA.defaultChecklist.packing))
+          rateJpyToHkd: Number(parsed.rateJpyToHkd) > 0 ? Number(parsed.rateJpyToHkd) : TRIP_DATA.defaultRateJpyToHkd,
+          notes: parsed.notes || {},
+          doneEvents: parsed.doneEvents || {},
+          dailyExpenses: parsed.dailyExpenses || {},
+          prep: {
+            todo: Array.isArray(parsed.prep?.todo) ? parsed.prep.todo : JSON.parse(JSON.stringify(TRIP_DATA.defaultPrep.todo)),
+            packing: Array.isArray(parsed.prep?.packing) ? parsed.prep.packing : JSON.parse(JSON.stringify(TRIP_DATA.defaultPrep.packing))
           }
         };
-      } catch (err) {
-        console.warn("讀取儲存資料時發生錯誤，使用預設值：", err);
+      } catch (e) {
+        console.warn("讀取儲存資料失敗：", e);
       }
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (err) {
-        console.warn("儲存資料時發生錯誤：", err);
+        localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("儲存資料失敗：", e);
       }
     }
 
-    function showToast(message) {
-      const box = document.getElementById("toast-box");
+    function showToast(msg) {
+      const box = document.getElementById("toast-area");
       if (!box) return;
-      const item = document.createElement("div");
-      item.className = "bg-[#1D3557] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl border-2 border-[#FFFDF9] card-animate";
-      item.textContent = message;
-      box.appendChild(item);
-      setTimeout(() => {
-        item.remove();
-      }, 2400);
+      const el = document.createElement("div");
+      el.className = "bg-[#8E354A] text-white text-sm font-bold px-4 py-2.5 rounded-2xl border-2 border-[#FFFFFF] stagger-card";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
     }
 
-    function formatHkd(jpyAmount) {
-      const val = Number(jpyAmount || 0) * Number(appState.jpyToHkdRate || TRIP_DATA.defaultJpyToHkdRate);
-      return val.toFixed(1);
+    function toHkd(jpy) {
+      return (Number(jpy || 0) * Number(state.rateJpyToHkd || TRIP_DATA.defaultRateJpyToHkd)).toFixed(2);
     }
 
-    function demoBadge(isDemo) {
+    function renderDemoTag(isDemo) {
       if (!isDemo) return "";
-      return `<span class="inline-block text-[11px] font-bold bg-[#EFECE6] text-[#635B56] border border-[#C7BFB2] px-2 py-0.5 rounded-full ml-1.5 align-middle">[示範資料]</span>`;
+      return `<span class="inline-block text-xs font-bold bg-[#FDF2F5] text-[#8E354A] border border-[#E58FA6] px-2 py-0.5 rounded-full ml-1.5 align-middle">[示範資料]</span>`;
     }
 
-    function googleMapsUrl(query) {
+    function getMapLink(query) {
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
     }
 
-    // ==================== 導覽與捲動 ====================
-    function switchSection(sectionKey) {
-      appState.activeSection = sectionKey;
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== 導覽與分頁切換 ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
       saveState();
 
-      const sections = ["overview", "itinerary", "checklist", "lodging"];
-      sections.forEach((key) => {
-        const secEl = document.getElementById(`section-${key}`);
-        const navBtn = document.getElementById(`nav-${key}`);
-        if (secEl) {
-          if (key === sectionKey) {
-            secEl.classList.remove("hidden");
-          } else {
-            secEl.classList.add("hidden");
-          }
+      const tabs = ["overview", "itinerary", "checklist", "more"];
+      tabs.forEach((key) => {
+        const panel = document.getElementById(`panel-${key}`);
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (panel) {
+          panel.classList.toggle("hidden", key !== tabName);
         }
-        if (navBtn) {
-          if (key === sectionKey) {
-            navBtn.className = "nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#1D3557] text-white border-[#1D3557]";
+        if (btn) {
+          if (key === tabName) {
+            btn.className = "min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#E58FA6] text-white border-[#8E354A]";
           } else {
-            navBtn.className = "nav-btn min-h-[64px] rounded-2xl border-2 px-3 py-2 flex flex-col items-center justify-center gap-1 font-hand font-bold text-sm transition-colors cursor-pointer bg-[#FFFDF9] text-[#262322] border-[#E2D9CC] hover:border-[#C84B31]";
+            btn.className = "min-h-[64px] rounded-2xl border-2 px-3 py-2.5 flex flex-col items-center justify-center gap-1 font-bold text-base transition-colors cursor-pointer bg-[#FFFFFF] text-[#2C2225] border-[#E58FA6] hover:bg-[#FDF2F5]";
           }
         }
       });
 
-      if (sectionKey === "itinerary") renderItinerarySection();
-      if (sectionKey === "checklist") renderChecklistSection();
-      if (sectionKey === "lodging") renderLodgingSection();
-      if (sectionKey === "overview") renderOverviewSection();
+      if (tabName === "overview") renderOverview();
+      if (tabName === "itinerary") renderItinerary();
+      if (tabName === "checklist") renderChecklist();
+      if (tabName === "more") renderMoreInfo();
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function scrollToTopMenu() {
-      const el = document.getElementById("top-menu");
+    function backToMainMenu() {
+      const el = document.getElementById("main-menu-anchor");
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
       } else {
@@ -2127,502 +2295,484 @@
       }
     }
 
-    function updateGlobalRate(val) {
-      const parsed = parseFloat(val);
-      if (!isNaN(parsed) && parsed > 0) {
-        appState.jpyToHkdRate = parsed;
+    function updateExchangeRate(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        state.rateJpyToHkd = num;
         saveState();
-        renderOverviewSection();
-        if (appState.activeSection === "itinerary") renderDayExpenses();
-        if (appState.activeSection === "lodging") renderTotalBudgetCard();
-        showToast(`已更新匯率：1 JPY = ${parsed} HKD`);
+        if (state.activeTab === "itinerary") renderDailyExpenses();
+        if (state.activeTab === "more") renderTotalBudget();
+        showToast(`已更新匯率：1 JPY = ${num} HKD`);
       }
     }
 
-    // ==================== 一、總覽頁渲染 ====================
-    function renderOverviewSection() {
-      const rateInput = document.getElementById("global-jpy-rate");
-      const rateDisp = document.getElementById("current-rate-display");
-      if (rateInput) rateInput.value = appState.jpyToHkdRate;
-      if (rateDisp) rateDisp.textContent = appState.jpyToHkdRate;
-
-      renderTripStatusBanner();
-      renderBoardingPasses();
-      renderRouteSummary();
+    // ==================== 一、總覽頁 ====================
+    function setSimMode(mode) {
+      state.simMode = mode;
+      saveState();
+      updateSimButtons();
+      renderCountdownCard();
     }
 
-    function renderTripStatusBanner() {
-      const banner = document.getElementById("trip-status-banner");
-      if (!banner) return;
+    function updateSimButtons() {
+      const realBtn = document.getElementById("sim-real-btn");
+      const tripBtn = document.getElementById("sim-trip-btn");
+      if (!realBtn || !tripBtn) return;
 
+      if (state.simMode === "real") {
+        realBtn.className = "px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#E58FA6] text-white cursor-pointer";
+        tripBtn.className = "px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer";
+      } else {
+        tripBtn.className = "px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#E58FA6] text-white cursor-pointer";
+        realBtn.className = "px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer";
+      }
+    }
+
+    function renderOverview() {
+      updateSimButtons();
+      renderCountdownCard();
+      renderBoardingCards();
+      renderOverviewDaysList();
+    }
+
+    function renderCountdownCard() {
+      const card = document.getElementById("countdown-card");
+      if (!card) return;
+
+      const tripStart = new Date("2027-03-24T09:10:00+08:00");
+      const tripEnd = new Date("2027-04-07T23:59:59+09:00");
       const now = new Date();
-      // 旅程起訖日期（以當地時間年月日比對）
-      const start = new Date("2026-11-07T00:00:00");
-      const endExclusive = new Date("2026-11-19T00:00:00");
 
-      if (now >= start && now < endExclusive) {
-        const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24)) + 1;
-        const currentDayNum = Math.min(Math.max(diffDays, 1), 12);
-        const dayObj = TRIP_DATA.days.find((d) => d.day === currentDayNum) || TRIP_DATA.days[0];
-        const nextEvent = dayObj.sunnyEvents[0];
+      const isSimulatedDuring = state.simMode === "during";
+      const isActuallyDuring = now >= tripStart && now <= tripEnd;
 
-        banner.innerHTML = `
+      if (isSimulatedDuring || isActuallyDuring) {
+        let dayIndex = 1;
+        if (isActuallyDuring && !isSimulatedDuring) {
+          dayIndex = Math.min(15, Math.max(1, Math.floor((now - new Date("2027-03-24T00:00:00+09:00")) / 86400000) + 1));
+        }
+        const dayData = TRIP_DATA.days.find((d) => d.day === dayIndex) || TRIP_DATA.days[0];
+        const nextEv = dayData.sunnyEvents[0];
+
+        card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 bg-[#C84B31] text-white text-xs font-bold px-3 py-1 rounded-full">
-              🍁 旅程進行中・第 ${currentDayNum} 天 / 共 12 天
+            <span class="bg-[#E58FA6] text-white text-sm font-bold px-3.5 py-1 rounded-full">
+              🌸 旅程進行中・第 ${dayIndex} 天（共 15 天）
             </span>
-            <span class="text-xs font-bold text-[#1D3557] bg-[#EBF4FA] px-3 py-1 rounded-full border border-[#9EC5DF]">
-              ${dayObj.displayDate} · ${dayObj.area}
-            </span>
+            <span class="text-sm font-bold text-[#8E354A]">${dayData.dateStr}（${dayData.weekday}）</span>
           </div>
-          <p class="font-hand text-lg sm:text-xl font-black text-[#262322]">
-            下一個行程提醒：${nextEvent ? nextEvent.title : dayObj.area}
-          </p>
-          <p class="text-xs sm:text-sm text-[#635B56] mt-1">
-            ${nextEvent ? `${nextEvent.time} — ${nextEvent.note}` : "祝旅途愉快！"}
-          </p>
+          <div class="text-xl sm:text-2xl font-black text-[#2C2225] mb-2">
+            今日主題：${dayData.title}
+          </div>
+          <ul class="point-list text-base text-[#2C2225]">
+            <li>下一個行程提醒：<strong>${nextEv ? `${nextEv.time}｜${nextEv.title}` : dayData.title}</strong></li>
+            <li>今日天氣：${dayData.weather.icon} ${dayData.weather.low}°C – ${dayData.weather.high}°C（降雨機率 ${dayData.weather.rain}）</li>
+          </ul>
         `;
-      } else if (now < start) {
-        const diffMs = start - now;
-        const daysLeft = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        const hoursLeft = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minsLeft = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        return;
+      }
 
-        banner.innerHTML = `
+      if (now < tripStart) {
+        const diff = tripStart - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 bg-[#9E2A2B] text-white text-xs font-bold px-3 py-1 rounded-full">
+            <span class="bg-[#8E354A] text-white text-sm font-bold px-3.5 py-1 rounded-full">
               ⏳ 出發倒數計時
             </span>
-            <span class="text-xs font-bold text-[#635B56]">出發日：2026 年 11 月 7 日（六）</span>
+            <span class="text-sm font-bold text-[#635358]">出發日：2027/03/24（三）</span>
           </div>
-          <div class="font-hand text-2xl sm:text-3xl font-black text-[#C84B31] my-1">
-            還有 ${daysLeft} 天 ${hoursLeft} 小時 ${minsLeft} 分
+          <div class="text-2xl sm:text-3xl font-black text-[#8E354A] my-2">
+            ${days} 天 ${String(hours).padStart(2, "0")} 時 ${String(mins).padStart(2, "0")} 分 ${String(secs).padStart(2, "0")} 秒
           </div>
-          <p class="text-xs sm:text-sm text-[#635B56]">
-            首站前往關西大阪梅田，展開 12 天關西・北陸・名古屋賞楓之旅！
-          </p>
+          <ul class="point-list text-base text-[#2C2225]">
+            <li>目的地：日本東京（Day 1–7）→ 仙台（Day 8–11）→ 東京（Day 12–15）</li>
+            <li>全程共 15 天 14 晚賞櫻巡禮</li>
+          </ul>
         `;
       } else {
-        banner.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 bg-[#1D3557] text-white text-xs font-bold px-3 py-1 rounded-full">
-              📖 旅程紀錄模式（2026/11/07 – 11/18）
-            </span>
-            <span class="text-xs font-bold text-[#635B56]">共 12 天行程手冊</span>
-          </div>
-          <p class="font-hand text-lg sm:text-xl font-black text-[#262322]">
-            關西・北陸・名古屋紅葉之旅（12 天完整行程）
-          </p>
-          <p class="text-xs sm:text-sm text-[#635B56] mt-1">
-            可隨時切換「每日行程」、「行前清單」與「住宿速查」檢視或編輯旅遊紀錄。
-          </p>
+        card.innerHTML = `
+          <div class="text-lg font-black text-[#8E354A] mb-1">📖 東京仙台賞櫻（24 Mar - 7 Apr 2027）旅遊紀錄</div>
+          <ul class="point-list text-base text-[#2C2225]">
+            <li>共 15 天完整行程、交通與花費明細已整理於各分頁中。</li>
+          </ul>
         `;
       }
     }
 
-    function renderBoardingPasses() {
-      const container = document.getElementById("boarding-passes-container");
+    function renderBoardingCards() {
+      const container = document.getElementById("boarding-cards-grid");
       if (!container) return;
 
-      const passes = [TRIP_DATA.flights.outbound, TRIP_DATA.flights.inbound];
-      container.innerHTML = passes.map((f) => `
-        <article class="bg-[#FFFDF9] border-2 border-[#C84B31] rounded-2xl overflow-hidden">
-          <div class="bg-[#C84B31] text-white px-4 py-2.5 flex items-center justify-between">
-            <span class="font-hand font-bold text-sm">${f.label} · ${f.flightNo}</span>
-            <span class="text-xs font-bold bg-[#FFFDF9] text-[#9E2A2B] px-2.5 py-0.5 rounded-full">
+      const list = [TRIP_DATA.flights.outbound, TRIP_DATA.flights.inbound];
+      container.innerHTML = list.map((f) => `
+        <article class="bg-[#FFFFFF] border-2 border-[#E58FA6] rounded-3xl overflow-hidden">
+          <div class="bg-[#E58FA6] text-white px-4 py-2.5 flex items-center justify-between">
+            <span class="font-black text-base">${f.direction}｜${f.flightNo}</span>
+            <span class="text-sm font-bold bg-[#FFFFFF] text-[#8E354A] px-2.5 py-0.5 rounded-full">
               ${f.flightDuration}
             </span>
           </div>
-
-          <div class="p-4 space-y-2.5">
-            <div class="text-xs font-bold text-[#635B56]">
-              ${f.airline}${demoBadge(f.isDemo)}
+          <div class="p-4 space-y-2">
+            <div class="text-base font-bold text-[#2C2225]">
+              ${f.airline}${renderDemoTag(f.isDemo)}
             </div>
-
-            <div class="flex items-center justify-between gap-2 py-1">
-              <div>
-                <div class="text-xs text-[#635B56]">出發</div>
-                <div class="font-hand font-black text-base text-[#262322]">${f.departAirport}</div>
-                <div class="text-xs text-[#635B56]">${f.departTerminal}</div>
-              </div>
-              <div class="text-lg font-bold text-[#C84B31]">➔</div>
-              <div class="text-right">
-                <div class="text-xs text-[#635B56]">抵達</div>
-                <div class="font-hand font-black text-base text-[#262322]">${f.arriveAirport}</div>
-                <div class="text-xs text-[#635B56]">${f.arriveTerminal}</div>
-              </div>
-            </div>
-
-            <div class="ticket-cut pt-2.5 space-y-1 text-xs">
-              <div><span class="font-bold text-[#262322]">起飛時間：</span>${f.departDateTime}</div>
-              <div><span class="font-bold text-[#262322]">抵達時間：</span>${f.arriveDateTime}</div>
-              <p class="text-[#635B56] pt-1 leading-relaxed">${f.note}</p>
+            <ul class="point-list text-base text-[#2C2225]">
+              <li>出發機場：${f.departAirport}（${f.departTerminal}）</li>
+              <li>抵達機場：${f.arriveAirport}（${f.arriveTerminal}）</li>
+            </ul>
+            <div class="boarding-divider pt-2.5">
+              <ul class="point-list text-base text-[#2C2225]">
+                <li>起飛時間：<strong>${f.departTimeLocal}</strong></li>
+                <li>抵達時間：<strong>${f.arriveTimeLocal}</strong></li>
+                <li>時差說明：${f.timezoneNote}</li>
+              </ul>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    function renderRouteSummary() {
-      const container = document.getElementById("overview-route-summary");
+    function renderOverviewDaysList() {
+      const container = document.getElementById("overview-days-list");
       if (!container) return;
 
-      container.innerHTML = TRIP_DATA.dayPairs.map((pair) => {
-        const d1 = TRIP_DATA.days.find((x) => x.day === pair.days[0]);
-        const d2 = TRIP_DATA.days.find((x) => x.day === pair.days[1]);
-        return `
-          <div class="flex items-center justify-between gap-2 bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl px-3 py-2">
-            <div>
-              <span class="font-bold text-[#1D3557]">${pair.label}</span>
-              <span class="text-[#262322] ml-1.5">${d1 ? d1.area : ""} ／ ${d2 ? d2.area : ""}</span>
-            </div>
-            <button type="button" onclick="openPairAndDay('${pair.id}', ${pair.days[0]})"
-              class="text-xs font-bold text-[#C84B31] underline cursor-pointer shrink-0">
-              查看行程
-            </button>
+      container.innerHTML = TRIP_DATA.days.map((d) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FFFDFD] border border-[#EBCAD3] rounded-2xl px-3.5 py-2.5">
+          <div class="text-base">
+            <span class="font-black text-[#8E354A]">Day ${d.day}（${d.dateStr} ${d.weekday}）</span>
+            <span class="text-[#2C2225] ml-1">${d.title}</span>
           </div>
-        `;
-      }).join("");
+          <button type="button" onclick="jumpToDay(${d.day})"
+            class="text-sm font-bold bg-[#FDF2F5] text-[#8E354A] border border-[#E58FA6] px-3 py-1 rounded-xl cursor-pointer hover:bg-[#E58FA6] hover:text-white">
+            查看當天 →
+          </button>
+        </div>
+      `).join("");
     }
 
-    function openPairAndDay(pairId, dayNum) {
-      appState.selectedPairId = pairId;
-      appState.selectedDay = dayNum;
+    function jumpToDay(dayNum) {
+      state.selectedDay = dayNum;
       saveState();
-      switchSection("itinerary");
+      switchTab("itinerary");
     }
 
-    // ==================== 二、每日行程頁渲染 ====================
-    function renderItinerarySection() {
-      renderPairButtons();
-      renderStickyDaySummary();
-      updateWeatherModeButtons();
-      renderTimelineAndTransitions();
-      renderDayExpenses();
+    // ==================== 二、每日行程頁 ====================
+    function renderItinerary() {
+      renderDayButtons();
+      renderStickyDayInfo();
+      updateWeatherButtons();
+      renderTimeline();
+      renderDailyExpenses();
     }
 
-    function renderPairButtons() {
-      const container = document.getElementById("pair-buttons-container");
-      if (!container) return;
+    function renderDayButtons() {
+      const grid = document.getElementById("day-buttons-grid");
+      if (!grid) return;
 
-      container.innerHTML = TRIP_DATA.dayPairs.map((pair) => {
-        const active = pair.id === appState.selectedPairId;
+      grid.innerHTML = TRIP_DATA.days.map((d) => {
+        const active = d.day === state.selectedDay;
         return `
-          <button type="button" onclick="selectPair('${pair.id}')"
-            class="min-h-[56px] rounded-xl border-2 px-2.5 py-2 text-xs sm:text-sm font-hand font-bold transition-colors cursor-pointer text-center ${
+          <button type="button" onclick="selectDay(${d.day})"
+            class="min-h-[64px] rounded-2xl border-2 px-2 py-2 flex flex-col items-center justify-center transition-colors cursor-pointer ${
               active
-                ? "bg-[#1D3557] text-white border-[#1D3557]"
-                : "bg-[#FAF7F2] text-[#262322] border-[#E2D9CC] hover:border-[#C84B31]"
+                ? "bg-[#E58FA6] text-white border-[#8E354A]"
+                : "bg-[#FFFDFD] text-[#2C2225] border-[#EBCAD3] hover:border-[#E58FA6]"
             }">
-            ${pair.label}
+            <span class="text-xs font-bold opacity-90">Day ${d.day}</span>
+            <span class="text-base font-black leading-tight">${d.dateStr}</span>
+            <span class="text-xs font-bold">${d.weekday}</span>
           </button>
         `;
       }).join("");
     }
 
-    function selectPair(pairId) {
-      appState.selectedPairId = pairId;
-      const pair = TRIP_DATA.dayPairs.find((p) => p.id === pairId);
-      if (pair && !pair.days.includes(appState.selectedDay)) {
-        appState.selectedDay = pair.days[0];
-      }
+    function selectDay(dayNum) {
+      state.selectedDay = dayNum;
       saveState();
-      renderItinerarySection();
+      renderItinerary();
     }
 
-    function selectDayInPair(dayNum) {
-      appState.selectedDay = dayNum;
-      saveState();
-      renderItinerarySection();
-    }
+    function renderStickyDayInfo() {
+      const box = document.getElementById("sticky-day-info");
+      if (!box) return;
 
-    function renderStickyDaySummary() {
-      const container = document.getElementById("sticky-day-summary");
-      if (!container) return;
+      const dayObj = TRIP_DATA.days.find((d) => d.day === state.selectedDay) || TRIP_DATA.days[0];
+      const hotel = TRIP_DATA.hotels.find((h) => h.id === dayObj.hotelId) || TRIP_DATA.hotels[0];
 
-      const pair = TRIP_DATA.dayPairs.find((p) => p.id === appState.selectedPairId) || TRIP_DATA.dayPairs[0];
-      const dayObj = TRIP_DATA.days.find((d) => d.day === appState.selectedDay) || TRIP_DATA.days[0];
-
-      const pairToggleHtml = pair.days.map((dNum) => {
-        const dItem = TRIP_DATA.days.find((x) => x.day === dNum);
-        const isCurrent = dNum === dayObj.day;
-        return `
-          <button type="button" onclick="selectDayInPair(${dNum})"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold border-2 cursor-pointer transition-colors ${
-              isCurrent
-                ? "bg-[#C84B31] text-white border-[#C84B31]"
-                : "bg-[#FAF7F2] text-[#262322] border-[#E2D9CC]"
-            }">
-            Day ${dNum}（${dItem ? dItem.displayDate : ""}）
-          </button>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E2D9CC]">
-          <div class="flex items-center gap-2">
-            <span class="font-hand text-base sm:text-lg font-black text-[#C84B31]">
-              Day ${dayObj.day} · ${dayObj.displayDate}
-            </span>
-            <span class="text-xs sm:text-sm font-bold text-[#262322]">${dayObj.area}</span>
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#EBCAD3]">
+          <div class="text-lg font-black text-[#8E354A]">
+            Day ${dayObj.day}｜${dayObj.dateStr}（${dayObj.weekday}）
           </div>
-          <div class="flex items-center gap-1.5">
-            ${pairToggleHtml}
-          </div>
+          <div class="text-base font-bold text-[#2C2225]">${dayObj.title}</div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
           <!-- 天氣摘要 -->
-          <div class="bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl p-2.5 space-y-1">
-            <div class="font-bold text-[#1D3557] flex items-center justify-between">
-              <span>${dayObj.weather.icon} 天氣：${dayObj.weather.low}°C – ${dayObj.weather.high}°C（降雨 ${dayObj.weather.rainProb}）</span>
-              ${demoBadge(dayObj.weather.isDemo)}
+          <div class="bg-[#FDF2F5] border border-[#EBCAD3] rounded-2xl p-3">
+            <div class="font-black text-[#8E354A] mb-1">
+              ${dayObj.weather.icon} 天氣與穿搭${renderDemoTag(dayObj.weather.isDemo)}
             </div>
-            <p class="text-[#635B56] leading-relaxed">穿搭建議：${dayObj.weather.outfit}</p>
+            <ul class="point-list text-sm text-[#2C2225]">
+              <li>氣溫：${dayObj.weather.low}°C – ${dayObj.weather.high}°C（降雨機率 ${dayObj.weather.rain}）</li>
+              ${dayObj.weather.outfit.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}
+            </ul>
           </div>
 
-          <!-- 住宿摘要 -->
-          <div class="bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl p-2.5 space-y-1">
-            <div class="flex items-start justify-between gap-2">
-              <div class="font-bold text-[#262322]">
-                🏨 ${dayObj.lodging.name}${demoBadge(dayObj.lodging.isDemo)}
+          <!-- 指定住宿摘要 -->
+          <div class="bg-[#FDF2F5] border border-[#EBCAD3] rounded-2xl p-3">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div class="font-black text-[#2C2225]">
+                🏨 ${hotel.name}${renderDemoTag(hotel.isDemo)}
               </div>
-              <a href="${googleMapsUrl(dayObj.lodging.mapQuery)}" target="_blank" rel="noopener noreferrer"
-                class="shrink-0 bg-[#1D3557] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">
-                地圖
+              <a href="${getMapLink(hotel.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                class="shrink-0 bg-[#E58FA6] text-white text-xs font-bold px-2.5 py-1 rounded-xl border border-[#8E354A]">
+                📍 地圖
               </a>
             </div>
-            <div class="text-[#635B56]">地址：${dayObj.lodging.address}</div>
-            <div class="text-[#635B56]">鄰近：${dayObj.lodging.nearestStation}（${dayObj.lodging.walkMinutes}）</div>
+            <ul class="point-list text-sm text-[#2C2225]">
+              <li>地址：${hotel.address}</li>
+              <li>鄰近車站：${hotel.nearestStation}</li>
+            </ul>
           </div>
         </div>
       `;
     }
 
-    function setWeatherMode(mode) {
-      appState.weatherMode = mode;
+    function switchWeatherPlan(plan) {
+      state.weatherPlan = plan;
       saveState();
-      updateWeatherModeButtons();
-      renderTimelineAndTransitions();
+      updateWeatherButtons();
+      renderTimeline();
     }
 
-    function updateWeatherModeButtons() {
-      const sunnyBtn = document.getElementById("mode-sunny-btn");
-      const rainyBtn = document.getElementById("mode-rainy-btn");
-      if (!sunnyBtn || !rainyBtn) return;
+    function updateWeatherButtons() {
+      const sBtn = document.getElementById("btn-weather-sunny");
+      const rBtn = document.getElementById("btn-weather-rainy");
+      if (!sBtn || !rBtn) return;
 
-      if (appState.weatherMode === "sunny") {
-        sunnyBtn.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#C84B31] text-white border-[#C84B31]";
-        rainyBtn.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#FFFDF9] text-[#262322] border-[#C7BFB2]";
+      if (state.weatherPlan === "sunny") {
+        sBtn.className = "px-4 py-2 rounded-xl text-base font-bold border-2 border-[#8E354A] bg-[#E58FA6] text-white cursor-pointer";
+        rBtn.className = "px-4 py-2 rounded-xl text-base font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer";
       } else {
-        rainyBtn.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#1D3557] text-white border-[#1D3557]";
-        sunnyBtn.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border-2 cursor-pointer transition-colors bg-[#FFFDF9] text-[#262322] border-[#C7BFB2]";
+        rBtn.className = "px-4 py-2 rounded-xl text-base font-bold border-2 border-[#8E354A] bg-[#E58FA6] text-white cursor-pointer";
+        sBtn.className = "px-4 py-2 rounded-xl text-base font-bold border-2 border-[#E58FA6] bg-[#FFFFFF] text-[#2C2225] cursor-pointer";
       }
     }
 
-    function renderTimelineAndTransitions() {
-      const container = document.getElementById("timeline-cards-container");
-      const badge = document.getElementById("day-completion-badge");
-      if (!container) return;
+    function renderTimeline() {
+      const area = document.getElementById("itinerary-timeline-area");
+      const counter = document.getElementById("day-done-counter");
+      if (!area) return;
 
-      const dayObj = TRIP_DATA.days.find((d) => d.day === appState.selectedDay) || TRIP_DATA.days[0];
-      const events = appState.weatherMode === "rainy" ? dayObj.rainyEvents : dayObj.sunnyEvents;
+      const dayObj = TRIP_DATA.days.find((d) => d.day === state.selectedDay) || TRIP_DATA.days[0];
+      const events = state.weatherPlan === "rainy" ? dayObj.rainyEvents : dayObj.sunnyEvents;
 
-      const doneCount = events.filter((ev) => !!appState.completedEvents[ev.id]).length;
-      if (badge) {
-        badge.textContent = `完成 ${doneCount} / ${events.length} 項`;
-      }
+      const doneNum = events.filter((e) => !!state.doneEvents[e.id]).length;
+      if (counter) counter.textContent = `已完成 ${doneNum} / ${events.length} 項`;
 
-      const typeStyles = {
+      const styleMap = {
         spot: {
-          cardClass: "bg-[#EBF4FA] border-[#9EC5DF]",
-          pillText: "觀光景點",
-          pillClass: "bg-[#1D3557] text-white"
+          cardBg: "bg-[#EBF5FB] border-[#AED6F1]",
+          badgeBg: "bg-[#2E86C1] text-white",
+          badgeLabel: "觀光景點"
         },
         food: {
-          cardClass: "bg-[#FDF4DC] border-[#E6C875]",
-          pillText: "美食餐廳",
-          pillClass: "bg-[#9E2A2B] text-white"
+          cardBg: "bg-[#FEF9E7] border-[#F9E79F]",
+          badgeBg: "bg-[#B7950B] text-white",
+          badgeLabel: "美食餐廳"
         },
         shopping: {
-          cardClass: "bg-[#FBECEF] border-[#E5AEB8]",
-          pillText: "購物行程",
-          pillClass: "bg-[#C84B31] text-white"
+          cardBg: "bg-[#FDEDEC] border-[#F5B7B1]",
+          badgeBg: "bg-[#E58FA6] text-white",
+          badgeLabel: "購物行程"
         },
         hub: {
-          cardClass: "bg-[#EFECE6] border-[#C7BFB2]",
-          pillText: "交通／樞紐",
-          pillClass: "bg-[#262322] text-white"
+          cardBg: "bg-[#F4F6F7] border-[#D5D8DC]",
+          badgeBg: "bg-[#566573] text-white",
+          badgeLabel: "交通／飯店"
         }
       };
 
-      const htmlParts = [];
+      const blocks = [];
 
       events.forEach((ev, idx) => {
-        const st = typeStyles[ev.type] || typeStyles.hub;
-        const isDone = !!appState.completedEvents[ev.id];
-        const staggerDelay = Math.min(idx * 55, 330);
+        const st = styleMap[ev.type] || styleMap.hub;
+        const isDone = !!state.doneEvents[ev.id];
+        const savedNote = state.notes[ev.id] || "";
+        const delayMs = Math.min(idx * 50, 300);
 
-        let extraMetaHtml = "";
+        let detailPoints = [];
         if (ev.type === "spot") {
-          extraMetaHtml = `
-            <div class="text-xs text-[#262322] mt-1.5">
-              <span class="font-bold">預計停留時間：</span>${ev.stayDuration || "約 1 小時"}
-            </div>
-          `;
+          if (ev.stayDuration) detailPoints.push(`預計停留時間：${ev.stayDuration}`);
         } else if (ev.type === "food") {
-          extraMetaHtml = `
-            <div class="text-xs text-[#262322] mt-1.5 space-y-0.5 bg-[#FFFDF9]/80 border border-[#E6C875] rounded-xl p-2.5">
-              <div><span class="font-bold">料理類型：</span>${ev.cuisine || "日式料理"}</div>
-              <div><span class="font-bold">招牌菜色：</span>${ev.signature || "店內招牌"}</div>
-              <div><span class="font-bold">預算參考：</span>${ev.budget || "依現場菜單"}</div>
-              <div><span class="font-bold">訂位建議：</span>${ev.bookingTip || "建議留意營業時間"}</div>
-            </div>
-          `;
+          if (ev.cuisine) detailPoints.push(`料理類型：${ev.cuisine}`);
+          if (ev.signature) detailPoints.push(`招牌菜色：${ev.signature}`);
+          if (ev.budget) detailPoints.push(`預算參考：${ev.budget}`);
+          if (ev.bookingTip) detailPoints.push(`訂位建議：${ev.bookingTip}`);
         } else if (ev.type === "shopping") {
-          extraMetaHtml = `
-            <div class="text-xs text-[#262322] mt-1.5 space-y-0.5 bg-[#FFFDF9]/85 border border-[#E5AEB8] rounded-xl p-2.5">
-              <div><span class="font-bold">推薦商品／櫃位：</span>${ev.items || "精選商品"}</div>
-              <div><span class="font-bold">營業時間：</span>${ev.hours || "依店鋪公告"}</div>
-              <div><span class="font-bold">退稅資訊：</span>${ev.taxFree || "依店鋪免稅規範"}</div>
-            </div>
-          `;
-        } else if (ev.type === "hub") {
-          extraMetaHtml = `
-            <div class="text-xs text-[#262322] mt-1.5">
-              <span class="font-bold">移動／停留：</span>${ev.stayDuration || "依班次時間"}
-            </div>
-          `;
+          if (ev.items) detailPoints.push(`推薦商品：${ev.items}`);
+          if (ev.hours) detailPoints.push(`營業時間：${ev.hours}`);
+          if (ev.taxFree) detailPoints.push(`退稅資訊：${ev.taxFree}`);
         }
 
-        htmlParts.push(`
-          <article style="animation-delay: ${staggerDelay}ms;"
-            class="card-animate border-2 rounded-2xl p-4 ${st.cardClass} ${isDone ? "opacity-75" : ""}">
-            <div class="flex items-start justify-between gap-2">
+        if (Array.isArray(ev.bullets)) {
+          detailPoints = detailPoints.concat(ev.bullets);
+        }
+
+        blocks.push(`
+          <article style="animation-delay: ${delayMs}ms;"
+            class="stagger-card border-2 rounded-3xl p-4 sm:p-5 ${st.cardBg} ${isDone ? "opacity-75" : ""}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${st.pillClass}">${st.pillText}</span>
-                <span class="text-xs font-bold text-[#262322] bg-[#FFFDF9] border border-[#C7BFB2] px-2.5 py-0.5 rounded-full">
+                <span class="text-sm font-bold px-3 py-0.5 rounded-full ${st.badgeBg}">${st.badgeLabel}</span>
+                <span class="text-sm font-bold bg-[#FFFFFF] text-[#2C2225] border border-[#EBCAD3] px-3 py-0.5 rounded-full">
                   ${ev.time}
                 </span>
-                ${ev.mustGo ? `<span class="text-xs font-black bg-[#C84B31] text-white px-2.5 py-0.5 rounded-full">必去</span>` : ""}
-                ${demoBadge(ev.isDemo)}
+                ${ev.mustGo ? `<span class="text-sm font-black bg-[#8E354A] text-white px-3 py-0.5 rounded-full">⭐ 必去</span>` : ""}
+                ${renderDemoTag(ev.isDemo)}
               </div>
 
-              <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none bg-[#FFFDF9] border border-[#C7BFB2] px-2.5 py-1 rounded-xl shrink-0">
-                <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleEventDone('${ev.id}')"
-                  class="w-4 h-4 accent-[#C84B31] cursor-pointer" />
-                <span>${isDone ? "已完成" : "標記完成"}</span>
+              <label class="inline-flex items-center gap-1.5 bg-[#FFFFFF] border border-[#E58FA6] px-3 py-1 rounded-xl text-sm font-bold cursor-pointer select-none">
+                <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleEventStatus('${ev.id}')"
+                  class="w-4 h-4 accent-[#E58FA6] cursor-pointer" />
+                <span>${isDone ? "已完成" : "完成打勾"}</span>
               </label>
             </div>
 
-            <h3 class="font-hand text-base sm:text-lg font-black text-[#262322] mt-2 ${isDone ? "line-through" : ""}">
+            <h3 class="text-lg sm:text-xl font-black text-[#2C2225] mb-2 ${isDone ? "line-through" : ""}">
               ${ev.title}
             </h3>
 
-            ${extraMetaHtml}
+            <ul class="point-list text-base text-[#2C2225]">
+              ${detailPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+            </ul>
 
-            <p class="text-xs sm:text-sm text-[#262322] mt-2 leading-relaxed">
-              ${ev.note}
-            </p>
-
-            ${ev.mapQuery ? `
-              <div class="mt-3 flex justify-end">
-                <a href="${googleMapsUrl(ev.mapQuery)}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 bg-[#FFFDF9] hover:bg-[#1D3557] hover:text-white text-[#1D3557] border border-[#1D3557] text-xs font-bold px-3 py-1.5 rounded-xl transition-colors">
-                  <span>📍 查看地圖位置</span>
-                </a>
+            <!-- 個人備註空格 + Google 地圖按鈕 -->
+            <div class="mt-3 pt-3 border-t border-[#2C2225]/15 space-y-2.5">
+              <div>
+                <label for="note-${ev.id}" class="block text-sm font-bold text-[#8E354A] mb-1">
+                  📝 個人備註（自動儲存）：
+                </label>
+                <input id="note-${ev.id}" type="text" value="${escapeHtml(savedNote)}"
+                  onchange="saveEventNote('${ev.id}', this.value)"
+                  placeholder="輸入備註（例如：集合時間、想買清單、訂位編號）"
+                  class="w-full bg-[#FFFFFF] border-2 border-[#EBCAD3] rounded-xl px-3 py-2 text-base text-[#2C2225] focus:outline-none focus:border-[#E58FA6]" />
               </div>
-            ` : ""}
+
+              ${ev.mapQuery ? `
+                <div class="flex justify-end">
+                  <a href="${getMapLink(ev.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#E58FA6] hover:text-white text-[#8E354A] border-2 border-[#E58FA6] text-sm font-bold px-3.5 py-1.5 rounded-xl transition-colors">
+                    <span>📍 Google 地圖</span>
+                  </a>
+                </div>
+              ` : ""}
+            </div>
           </article>
         `);
 
-        // 相鄰行程之間的交通指引卡（僅晴天主行程顯示或依 afterIndex 對應）
-        if (appState.weatherMode === "sunny" && Array.isArray(dayObj.transitions)) {
-          const trans = dayObj.transitions.find((t) => t.afterIndex === idx);
-          if (trans) {
-            htmlParts.push(`
-              <div class="mx-2 sm:mx-5 bg-[#FFFDF9] border-l-4 border-[#1D3557] border-y border-r border-[#E2D9CC] rounded-r-xl px-3.5 py-2.5 text-xs text-[#262322]">
-                <div class="flex flex-wrap items-center justify-between gap-1 font-bold text-[#1D3557]">
-                  <span>🚉 交通指引：${trans.mode}（${trans.direction}）</span>
-                  <span>約 ${trans.duration}${demoBadge(trans.isDemo)}</span>
+        // 相鄰行程卡片之間的交通指引
+        if (state.weatherPlan === "sunny" && Array.isArray(dayObj.transitions)) {
+          const tr = dayObj.transitions.find((t) => t.afterIndex === idx);
+          if (tr) {
+            blocks.push(`
+              <div class="mx-2 sm:mx-6 bg-[#FFFFFF] border-l-4 border-[#E58FA6] border-y border-r border-[#EBCAD3] rounded-r-2xl p-3.5">
+                <div class="text-base font-black text-[#8E354A] mb-1">
+                  🚆 交通指引｜${tr.mode}
                 </div>
-                <div class="text-[#635B56] mt-0.5">
-                  起訖：${trans.from} → ${trans.to}
-                </div>
-                ${trans.walkInfo ? `<div class="text-[#635B56] mt-0.5">步行／轉乘：${trans.walkInfo}</div>` : ""}
+                <ul class="point-list text-sm text-[#2C2225]">
+                  <li>路線方向：${tr.direction}</li>
+                  <li>出發 → 抵達：${tr.from} → ${tr.to}</li>
+                  <li>預估時間與費用：${tr.duration}（${tr.fare}）</li>
+                  <li>步行／轉乘提示：${tr.walkNote}</li>
+                </ul>
               </div>
             `);
           }
         }
       });
 
-      container.innerHTML = htmlParts.join("");
+      area.innerHTML = blocks.join("");
     }
 
-    function toggleEventDone(eventId) {
-      appState.completedEvents[eventId] = !appState.completedEvents[eventId];
+    function toggleEventStatus(evId) {
+      state.doneEvents[evId] = !state.doneEvents[evId];
       saveState();
-      renderTimelineAndTransitions();
+      renderTimeline();
     }
 
-    function addDayExpense(e) {
-      e.preventDefault();
-      const labelInput = document.getElementById("day-exp-label");
-      const jpyInput = document.getElementById("day-exp-jpy");
-      const label = (labelInput?.value || "").trim();
-      const jpy = parseInt(jpyInput?.value || "0", 10);
-      if (!label || isNaN(jpy) || jpy <= 0) return;
+    function saveEventNote(evId, val) {
+      state.notes[evId] = val;
+      saveState();
+      showToast("已儲存備註");
+    }
 
-      const dKey = String(appState.selectedDay);
-      if (!Array.isArray(appState.dayExpenses[dKey])) {
-        appState.dayExpenses[dKey] = [];
+    function handleAddDailyExpense(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("input-exp-name");
+      const jpyInput = document.getElementById("input-exp-jpy");
+      const name = (nameInput?.value || "").trim();
+      const jpy = parseInt(jpyInput?.value || "0", 10);
+      if (!name || isNaN(jpy) || jpy <= 0) return;
+
+      const key = String(state.selectedDay);
+      if (!Array.isArray(state.dailyExpenses[key])) {
+        state.dailyExpenses[key] = [];
       }
-      appState.dayExpenses[dKey].push({
+      state.dailyExpenses[key].push({
         id: "exp-" + Date.now(),
-        label,
+        name,
         jpy
       });
 
-      if (labelInput) labelInput.value = "";
+      if (nameInput) nameInput.value = "";
       if (jpyInput) jpyInput.value = "";
       saveState();
-      renderDayExpenses();
-      showToast(`已新增當日花費 ¥${jpy.toLocaleString()}`);
+      renderDailyExpenses();
+      showToast(`已記錄 ¥${jpy.toLocaleString()}`);
     }
 
-    function deleteDayExpense(expId) {
-      const dKey = String(appState.selectedDay);
-      const list = appState.dayExpenses[dKey] || [];
-      appState.dayExpenses[dKey] = list.filter((x) => x.id !== expId);
+    function removeDailyExpense(expId) {
+      const key = String(state.selectedDay);
+      state.dailyExpenses[key] = (state.dailyExpenses[key] || []).filter((x) => x.id !== expId);
       saveState();
-      renderDayExpenses();
+      renderDailyExpenses();
     }
 
-    function renderDayExpenses() {
-      const dKey = String(appState.selectedDay);
-      const list = appState.dayExpenses[dKey] || [];
-      const totalJpy = list.reduce((acc, item) => acc + Number(item.jpy || 0), 0);
+    function renderDailyExpenses() {
+      const rateLabel = document.getElementById("itinerary-rate-label");
+      const jpySpan = document.getElementById("day-spend-jpy");
+      const hkdSpan = document.getElementById("day-spend-hkd");
+      const listBox = document.getElementById("day-expense-items");
 
-      const jpyEl = document.getElementById("day-expense-jpy");
-      const hkdEl = document.getElementById("day-expense-hkd");
-      const listContainer = document.getElementById("day-expense-list");
+      if (rateLabel) rateLabel.textContent = state.rateJpyToHkd;
 
-      if (jpyEl) jpyEl.textContent = totalJpy.toLocaleString();
-      if (hkdEl) hkdEl.textContent = formatHkd(totalJpy);
+      const key = String(state.selectedDay);
+      const list = state.dailyExpenses[key] || [];
+      const sumJpy = list.reduce((acc, item) => acc + Number(item.jpy || 0), 0);
 
-      if (!listContainer) return;
+      if (jpySpan) jpySpan.textContent = sumJpy.toLocaleString();
+      if (hkdSpan) hkdSpan.textContent = toHkd(sumJpy);
+
+      if (!listBox) return;
       if (list.length === 0) {
-        listContainer.innerHTML = `<div class="text-xs text-[#635B56] py-1">尚無當日花費紀錄，可於上方輸入日圓金額。</div>`;
+        listBox.innerHTML = `<div class="text-sm text-[#635358]">尚無當日花費紀錄。</div>`;
         return;
       }
 
-      listContainer.innerHTML = list.map((item) => `
-        <div class="flex items-center justify-between gap-2 bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl px-3 py-2 text-xs sm:text-sm">
-          <span class="font-medium text-[#262322]">${item.label}</span>
+      listBox.innerHTML = list.map((item) => `
+        <div class="flex items-center justify-between gap-2 bg-[#FFFDFD] border border-[#EBCAD3] rounded-xl px-3.5 py-2 text-base">
+          <span>• ${escapeHtml(item.name)}</span>
           <div class="flex items-center gap-3 shrink-0">
-            <span class="font-bold text-[#9E2A2B]">¥${Number(item.jpy).toLocaleString()}（HK$${formatHkd(item.jpy)}）</span>
-            <button type="button" onclick="deleteDayExpense('${item.id}')"
-              class="text-xs font-bold text-[#635B56] hover:text-[#9E2A2B] cursor-pointer">
+            <span class="font-bold text-[#8E354A]">¥${Number(item.jpy).toLocaleString()}（HK$${toHkd(item.jpy)}）</span>
+            <button type="button" onclick="removeDailyExpense('${item.id}')"
+              class="text-sm font-bold text-[#635358] hover:text-[#8E354A] cursor-pointer">
               移除
             </button>
           </div>
@@ -2630,251 +2780,238 @@
       `).join("");
     }
 
-    // ==================== 三、行前清單頁渲染 ====================
-    function renderChecklistSection() {
-      const todoItems = appState.checklist.todo || [];
-      const packingItems = appState.checklist.packing || [];
+    // ==================== 三、行前清單頁 ====================
+    function renderChecklist() {
+      const todo = state.prep.todo || [];
+      const packing = state.prep.packing || [];
 
-      const todoDone = todoItems.filter((i) => i.done).length;
-      const packingDone = packingItems.filter((i) => i.done).length;
+      const todoDone = todo.filter((x) => x.done).length;
+      const packingDone = packing.filter((x) => x.done).length;
+      const total = todo.length + packing.length;
+      const done = todoDone + packingDone;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
-      const totalCount = todoItems.length + packingItems.length;
-      const totalDone = todoDone + packingDone;
-      const pct = totalCount === 0 ? 0 : Math.round((totalDone / totalCount) * 100);
+      const progText = document.getElementById("prep-progress-text");
+      const progBar = document.getElementById("prep-progress-bar");
+      const todoBadge = document.getElementById("todo-badge");
+      const packBadge = document.getElementById("packing-badge");
 
-      const summaryEl = document.getElementById("checklist-summary-text");
-      const barEl = document.getElementById("checklist-progress-bar");
-      const todoBadge = document.getElementById("todo-count-badge");
-      const packBadge = document.getElementById("packing-count-badge");
+      if (progText) progText.textContent = `已完成 ${done} / ${total} 項（${percent}%）`;
+      if (progBar) progBar.style.width = `${percent}%`;
+      if (todoBadge) todoBadge.textContent = `${todoDone} / ${todo.length}`;
+      if (packBadge) packBadge.textContent = `${packingDone} / ${packing.length}`;
 
-      if (summaryEl) summaryEl.textContent = `已完成 ${totalDone} / ${totalCount} 項（${pct}%）`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (todoBadge) todoBadge.textContent = `${todoDone} / ${todoItems.length}`;
-      if (packBadge) packBadge.textContent = `${packingDone} / ${packingItems.length}`;
-
-      renderSingleChecklistGroup("todo", todoItems, document.getElementById("todo-list-container"));
-      renderSingleChecklistGroup("packing", packingItems, document.getElementById("packing-list-container"));
+      renderPrepGroup("todo", todo, document.getElementById("list-todo"));
+      renderPrepGroup("packing", packing, document.getElementById("list-packing"));
     }
 
-    function renderSingleChecklistGroup(category, items, container) {
+    function renderPrepGroup(groupName, list, container) {
       if (!container) return;
-      if (items.length === 0) {
-        container.innerHTML = `<div class="text-xs text-[#635B56] py-2">目前沒有項目，請在上方新增。</div>`;
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-sm text-[#635358]">目前無項目，請於上方新增。</div>`;
         return;
       }
 
-      container.innerHTML = items.map((item) => `
-        <div class="flex items-center justify-between gap-2 bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl px-3 py-2.5 ${item.done ? "opacity-70" : ""}">
-          <label class="flex items-start gap-2.5 cursor-pointer flex-1 text-xs sm:text-sm">
-            <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleChecklistItem('${category}', '${item.id}')"
-              class="mt-0.5 w-4 h-4 accent-[#1D3557] cursor-pointer shrink-0" />
-            <span class="${item.done ? "line-through text-[#635B56]" : "text-[#262322] font-medium"}">
-              ${item.text}${demoBadge(item.isDemo)}
+      container.innerHTML = list.map((item) => `
+        <div class="flex items-center justify-between gap-2 bg-[#FFFDFD] border border-[#EBCAD3] rounded-2xl px-3.5 py-2.5 ${item.done ? "opacity-70" : ""}">
+          <label class="flex items-start gap-2.5 cursor-pointer flex-1 text-base">
+            <input type="checkbox" ${item.done ? "checked" : ""} onchange="togglePrepItem('${groupName}', '${item.id}')"
+              class="mt-1 w-5 h-5 accent-[#E58FA6] cursor-pointer shrink-0" />
+            <span class="${item.done ? "line-through text-[#635358]" : "text-[#2C2225]"}">
+              ${escapeHtml(item.text)}${renderDemoTag(item.isDemo)}
             </span>
           </label>
-          <button type="button" onclick="deleteChecklistItem('${category}', '${item.id}')"
-            class="text-xs font-bold text-[#635B56] hover:text-[#9E2A2B] px-2 py-1 cursor-pointer shrink-0">
-            刪除
+          <button type="button" onclick="deletePrepItem('${groupName}', '${item.id}')"
+            class="text-sm font-bold text-[#635358] hover:text-[#8E354A] px-2 py-1 cursor-pointer shrink-0">
+            移除
           </button>
         </div>
       `).join("");
     }
 
-    function addChecklistItem(e, category) {
+    function handleAddPrepItem(e, groupName) {
       e.preventDefault();
-      const inputId = category === "todo" ? "new-todo-input" : "new-packing-input";
-      const inputEl = document.getElementById(inputId);
-      const text = (inputEl?.value || "").trim();
+      const inputId = groupName === "todo" ? "input-todo-text" : "input-packing-text";
+      const input = document.getElementById(inputId);
+      const text = (input?.value || "").trim();
       if (!text) return;
 
-      appState.checklist[category].push({
-        id: `${category}-${Date.now()}`,
+      state.prep[groupName].push({
+        id: `${groupName}-${Date.now()}`,
         text,
         done: false,
         isDemo: false
       });
 
-      if (inputEl) inputEl.value = "";
+      if (input) input.value = "";
       saveState();
-      renderChecklistSection();
+      renderChecklist();
       showToast("已新增清單項目");
     }
 
-    function toggleChecklistItem(category, id) {
-      const target = (appState.checklist[category] || []).find((i) => i.id === id);
+    function togglePrepItem(groupName, id) {
+      const target = (state.prep[groupName] || []).find((x) => x.id === id);
       if (target) {
         target.done = !target.done;
         saveState();
-        renderChecklistSection();
+        renderChecklist();
       }
     }
 
-    function deleteChecklistItem(category, id) {
-      appState.checklist[category] = (appState.checklist[category] || []).filter((i) => i.id !== id);
+    function deletePrepItem(groupName, id) {
+      state.prep[groupName] = (state.prep[groupName] || []).filter((x) => x.id !== id);
       saveState();
-      renderChecklistSection();
+      renderChecklist();
     }
 
-    // ==================== 四、住宿速查頁渲染（四大卡片） ====================
-    function renderLodgingSection() {
-      renderLodgingListCard();
-      renderSouvenirGuideCard();
-      renderEmergencyInfoCard();
-      renderTotalBudgetCard();
+    // ==================== 四、其餘資訊頁 ====================
+    function renderMoreInfo() {
+      renderHotelsList();
+      renderShoppingZones();
+      renderEmergencyDirectory();
+      renderTotalBudget();
     }
 
-    function renderLodgingListCard() {
-      const container = document.getElementById("lodging-cards-container");
-      if (!container) return;
+    function renderHotelsList() {
+      const area = document.getElementById("hotels-list-area");
+      if (!area) return;
 
-      // 彙整 12 天住宿（去重保留各段住宿）
-      const seenIds = new Set();
-      const uniqueLodgings = [];
-      TRIP_DATA.days.forEach((d) => {
-        const l = d.lodging;
-        if (!l || seenIds.has(l.id)) return;
-        seenIds.add(l.id);
-        uniqueLodgings.push({ ...l, dayHint: `Day ${d.day}（${d.displayDate}）` });
-      });
-
-      container.innerHTML = uniqueLodgings.map((h) => `
-        <article class="bg-[#FAF7F2] border border-[#E2D9CC] rounded-2xl p-3.5 space-y-1.5 text-xs sm:text-sm">
-          <div class="flex items-start justify-between gap-2">
+      area.innerHTML = TRIP_DATA.hotels.map((h) => `
+        <article class="bg-[#FFFDFD] border-2 border-[#EBCAD3] rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <span class="text-xs font-bold bg-[#EFECE6] text-[#262322] px-2 py-0.5 rounded-full">${h.dayHint}</span>
-              <h3 class="font-hand text-base font-black text-[#262322] mt-1">
-                ${h.name}${demoBadge(h.isDemo)}
+              <div class="text-sm font-bold text-[#8E354A]">${h.stayRange}</div>
+              <h3 class="text-lg font-black text-[#2C2225]">
+                ${h.name}${renderDemoTag(h.isDemo)}
               </h3>
-              <div class="text-xs text-[#635B56]">${h.areaTag}</div>
             </div>
-            <a href="${googleMapsUrl(h.mapQuery)}" target="_blank" rel="noopener noreferrer"
-              class="shrink-0 bg-[#1D3557] text-white text-xs font-bold px-3 py-1.5 rounded-xl">
-              Google 地圖
+            <a href="${getMapLink(h.mapQuery)}" target="_blank" rel="noopener noreferrer"
+              class="shrink-0 bg-[#E58FA6] text-white text-sm font-bold px-3.5 py-1.5 rounded-xl border border-[#8E354A]">
+              📍 開啟 Google 地圖
             </a>
           </div>
-          <div class="text-xs text-[#262322] pt-1"><span class="font-bold">地址：</span>${h.address}</div>
-          <div class="text-xs text-[#262322]"><span class="font-bold">最近車站／步行：</span>${h.nearestStation}（${h.walkMinutes}）</div>
-          <div class="text-xs text-[#262322]"><span class="font-bold">入住／退房：</span>${h.checkIn} ／ ${h.checkOut}</div>
-          <div class="text-xs text-[#635B56]"><span class="font-bold">訂房編號：</span>${h.bookingRef}</div>
+          <ul class="point-list text-base text-[#2C2225]">
+            <li>詳細地址：${h.address}</li>
+            <li>最近車站：${h.nearestStation}</li>
+            <li>步行時間：${h.walkTime}</li>
+            <li>入住／退房時間：入住 ${h.checkIn} ／ 退房 ${h.checkOut}</li>
+            <li>訂房編號：<strong>${h.bookingRef}</strong>${renderDemoTag(h.bookingRefDemo)}</li>
+          </ul>
         </article>
       `).join("");
     }
 
-    function renderSouvenirGuideCard() {
-      const container = document.getElementById("souvenir-guide-container");
-      if (!container) return;
+    function renderShoppingZones() {
+      const area = document.getElementById("shopping-zones-area");
+      if (!area) return;
 
-      container.innerHTML = TRIP_DATA.souvenirGuides.map((g) => `
-        <div class="bg-[#FFFDF9] border border-[#E5AEB8] rounded-xl p-3 space-y-1">
-          <div class="font-hand font-bold text-sm text-[#9E2A2B]">
-            ${g.region}${demoBadge(g.isDemo)}
+      area.innerHTML = TRIP_DATA.shoppingGuides.map((g) => `
+        <div class="bg-[#FFFFFF] border border-[#E58FA6] rounded-2xl p-4 space-y-1.5">
+          <div class="text-base font-black text-[#8E354A]">
+            🌸 ${g.zone}${renderDemoTag(g.isDemo)}
           </div>
-          <div class="text-xs text-[#262322]"><span class="font-bold">伴手禮與重點店鋪：</span>${g.items}</div>
-          <div class="text-xs text-[#635B56]"><span class="font-bold">退稅提醒：</span>${g.taxTip}</div>
+          <div class="text-sm font-bold text-[#2C2225]">伴手禮推薦：</div>
+          <ul class="point-list text-base text-[#2C2225]">
+            ${g.souvenirs.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>
+          <div class="text-sm font-bold text-[#8E354A] pt-1">退稅提醒：</div>
+          <ul class="point-list text-base text-[#2C2225]">
+            ${g.taxFree.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+          </ul>
         </div>
       `).join("");
     }
 
-    function renderEmergencyInfoCard() {
-      const container = document.getElementById("emergency-info-container");
-      if (!container) return;
+    function renderEmergencyDirectory() {
+      const area = document.getElementById("emergency-area");
+      if (!area) return;
 
-      const resHtml = TRIP_DATA.emergencyInfo.reservations.map((r) => `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl px-3 py-2 text-xs">
-          <span class="font-bold text-[#262322]">${r.name}${demoBadge(r.isDemo)}</span>
-          <span class="font-mono font-bold text-[#C84B31] bg-[#FFFDF9] border border-[#E2D9CC] px-2.5 py-0.5 rounded-lg">
-            ${r.code}
-          </span>
-        </div>
+      const resHtml = TRIP_DATA.emergencyDirectory.reservations.map((r) => `
+        <li>${escapeHtml(r.item)}：<strong>${escapeHtml(r.code)}</strong>${renderDemoTag(r.isDemo)}</li>
       `).join("");
 
-      const hotlineHtml = TRIP_DATA.emergencyInfo.hotlines.map((h) => `
-        <div class="flex items-center justify-between bg-[#FAF7F2] border border-[#E2D9CC] rounded-xl px-3 py-2 text-xs">
-          <span class="font-bold text-[#262322]">${h.label}</span>
-          <a href="tel:${h.number.replace(/[^0-9]/g, "")}" class="font-black text-[#1D3557] underline">
-            ${h.number}
+      const insHtml = TRIP_DATA.emergencyDirectory.insurance.map((i) => `
+        <li>${escapeHtml(i)}</li>
+      `).join("");
+
+      const hotHtml = TRIP_DATA.emergencyDirectory.hotlines.map((h) => `
+        <div class="flex items-center justify-between bg-[#FDF2F5] border border-[#EBCAD3] rounded-xl px-3.5 py-2.5 text-base">
+          <span class="font-bold text-[#2C2225]">${h.name}</span>
+          <a href="tel:${h.phone.replace(/[^0-9]/g, "")}" class="font-black text-[#8E354A] underline">
+            ${h.phone}
           </a>
         </div>
       `).join("");
 
-      container.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="font-bold text-xs text-[#262322]">🎫 預約與票券編號速查</div>
-          ${resHtml}
+      area.innerHTML = `
+        <div class="bg-[#FFFDFD] border border-[#EBCAD3] rounded-2xl p-3.5">
+          <div class="text-base font-black text-[#8E354A] mb-1">🎫 景點與餐廳訂位編號集中速查</div>
+          <ul class="point-list text-base text-[#2C2225]">${resHtml}</ul>
         </div>
 
-        <div class="bg-[#EFECE6] border border-[#C7BFB2] rounded-xl p-3 text-xs text-[#262322]">
-          <span class="font-bold">🛡️ 保險資料提醒：</span>${TRIP_DATA.emergencyInfo.insuranceNote}
+        <div class="bg-[#FFFDFD] border border-[#EBCAD3] rounded-2xl p-3.5">
+          <div class="text-base font-black text-[#8E354A] mb-1">🛡️ 旅遊保險資料</div>
+          <ul class="point-list text-base text-[#2C2225]">${insHtml}</ul>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="font-bold text-xs text-[#9E2A2B]">🚨 日本緊急聯絡電話</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${hotlineHtml}
-          </div>
+        <div class="space-y-2">
+          <div class="text-base font-black text-[#8E354A]">🚨 日本緊急聯絡電話（點擊撥號）</div>
+          ${hotHtml}
         </div>
       `;
     }
 
-    function renderTotalBudgetCard() {
-      const container = document.getElementById("total-budget-container");
-      if (!container) return;
+    function renderTotalBudget() {
+      const rateInput = document.getElementById("rate-adjust-input");
+      if (rateInput) rateInput.value = state.rateJpyToHkd;
 
-      // 加總各日記帳金額
-      let loggedTotalJpy = 0;
-      const dayBreakdownHtml = TRIP_DATA.days.map((d) => {
-        const list = appState.dayExpenses[String(d.day)] || [];
-        const sum = list.reduce((a, b) => a + Number(b.jpy || 0), 0);
-        loggedTotalJpy += sum;
-        return `
-          <div class="flex items-center justify-between text-xs py-1 border-b border-[#E6C875]/60 last:border-b-0">
-            <span class="font-bold text-[#262322]">Day ${d.day}（${d.displayDate}）· ${d.area}</span>
-            <span class="font-bold text-[#9E2A2B]">¥${sum.toLocaleString()}（HK$${formatHkd(sum)}）</span>
-          </div>
-        `;
+      const area = document.getElementById("total-budget-area");
+      if (!area) return;
+
+      let userLoggedTotalJpy = 0;
+      const dayLines = TRIP_DATA.days.map((d) => {
+        const items = state.dailyExpenses[String(d.day)] || [];
+        const daySum = items.reduce((a, b) => a + Number(b.jpy || 0), 0);
+        userLoggedTotalJpy += daySum;
+        return `<li>Day ${d.day}（${d.dateStr}）：¥${daySum.toLocaleString()}（HK$${toHkd(daySum)}）</li>`;
       }).join("");
 
-      const refBase = TRIP_DATA.budgetReference.baseEstimatedJpy;
-      const combinedEstimateJpy = refBase + loggedTotalJpy;
+      const b = TRIP_DATA.budgetBase;
+      const minTotalEst = b.cityTransit11DaysJpy + b.ticketsMinJpy + b.shinkansenRoundTripJpy + userLoggedTotalJpy;
+      const maxTotalEst = b.cityTransit11DaysJpy + b.ticketsMaxJpy + b.shinkansenRoundTripJpy + userLoggedTotalJpy;
 
-      container.innerHTML = `
-        <div class="bg-[#FFFDF9] border border-[#E6C875] rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-xs sm:text-sm text-[#262322]">每日記帳累計（已輸入明細）</span>
-            <span class="font-hand text-base sm:text-lg font-black text-[#C84B31]">
-              ¥${loggedTotalJpy.toLocaleString()}（約 HK$${formatHkd(loggedTotalJpy)}）
-            </span>
-          </div>
-
-          <div class="flex items-center justify-between text-xs text-[#635B56] pt-1 border-t border-dashed border-[#E6C875]">
-            <span>試算表已知單筆交通／門票基準 [示範資料彙整]</span>
-            <span>¥${refBase.toLocaleString()}（約 HK$${formatHkd(refBase)}）</span>
-          </div>
-
-          <div class="flex items-center justify-between text-sm font-black text-[#1D3557] pt-1 border-t border-[#E6C875]">
-            <span>12 天預估總支出（基準＋記帳）</span>
-            <span>¥${combinedEstimateJpy.toLocaleString()}（約 HK$${formatHkd(combinedEstimateJpy)}）</span>
-          </div>
+      area.innerHTML = `
+        <div class="bg-[#FFFFFF] border border-[#E6C875] rounded-2xl p-4 space-y-2">
+          <div class="text-base font-black text-[#8E354A]">📊 試算表基準預算 ＋ 個人每日記帳總和</div>
+          <ul class="point-list text-base text-[#2C2225]">
+            <li>11 天市區交通總預估：<strong>¥${b.cityTransit11DaysJpy.toLocaleString()}</strong>（約 HK$${toHkd(b.cityTransit11DaysJpy)}）</li>
+            <li>景點門票總費用區間預估：<strong>¥${b.ticketsMinJpy.toLocaleString()} – ¥${b.ticketsMaxJpy.toLocaleString()}</strong>（約 HK$${toHkd(b.ticketsMinJpy)} – HK$${toHkd(b.ticketsMaxJpy)}）</li>
+            <li>東北新幹線（東京 ↔ 仙台往返）：<strong>¥${b.shinkansenRoundTripJpy.toLocaleString()}</strong>（約 HK$${toHkd(b.shinkansenRoundTripJpy)}）${renderDemoTag(true)}</li>
+            <li>個人每日記帳累計（Day 1 – Day 15）：<strong>¥${userLoggedTotalJpy.toLocaleString()}</strong>（約 HK$${toHkd(userLoggedTotalJpy)}）</li>
+            <li class="pt-1 text-lg font-black text-[#8E354A]">
+              全行程預估總支出：¥${minTotalEst.toLocaleString()} – ¥${maxTotalEst.toLocaleString()}（約 HK$${toHkd(minTotalEst)} – HK$${toHkd(maxTotalEst)}）
+            </li>
+          </ul>
         </div>
 
-        <div class="bg-[#FFFDF9] border border-[#E6C875] rounded-xl p-3 space-y-1.5 text-xs">
-          <div class="font-bold text-[#1D3557]">🚄 JR Pass 划算度對照參考</div>
-          <div>高山・北陸地區周遊券 5日：¥${TRIP_DATA.budgetReference.jpyPass5Days.toLocaleString()}（約 HK$${formatHkd(TRIP_DATA.budgetReference.jpyPass5Days)}）</div>
-          <div class="text-[#635B56]">${TRIP_DATA.budgetReference.jpyPass7DaysNote}</div>
-        </div>
-
-        <div class="bg-[#FFFDF9] border border-[#E6C875] rounded-xl p-3">
-          <div class="font-bold text-xs text-[#262322] mb-1">各日花費明細統計</div>
-          ${dayBreakdownHtml}
+        <div class="bg-[#FFFFFF] border border-[#E6C875] rounded-2xl p-4">
+          <div class="text-base font-black text-[#2C2225] mb-1">🗓️ 各日已輸入花費明細（Day 1 – Day 15）</div>
+          <ul class="point-list text-sm text-[#2C2225] grid grid-cols-1 sm:grid-cols-2 gap-x-4">
+            ${dayLines}
+          </ul>
         </div>
       `;
     }
 
-    // ==================== 初始化啟動 ====================
+    // ==================== 啟動初始化 ====================
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
-      renderOverviewSection();
-      switchSection(appState.activeSection || "overview");
+      switchTab(state.activeTab || "overview");
+      countdownTimerId = setInterval(() => {
+        if (state.activeTab === "overview") {
+          renderCountdownCard();
+        }
+      }, 1000);
     });
   </script>
 </body>
