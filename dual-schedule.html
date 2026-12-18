@@ -226,8 +226,6 @@ function itineraryMiddle(day){
     }];
   }
   var reasons = [];
-  var sharedUrl = cyPosts.filter(function(cp){ return zyPosts.some(function(zp){ return zp.url === cp.url; }); });
-  if (sharedUrl.length) reasons.push("兩人同一條共創 post" + (sharedUrl[0].time ? "（" + sharedUrl[0].time + "）" : ""));
   if (bothContain(day, ["cancel 27/11"])){
     reasons.push("兩欄同日由長沙返北京，並同提取消 27/11 演唱會；到達機場不同，未證實同一場地");
   } else {
@@ -283,7 +281,12 @@ function syncMiddle(monthKey, day){
       zyPosts.some(function(p){ return p.theme.indexOf(k) !== -1; })) sharedTheme = k;
   });
 
+  var sharedUrl = cyPosts.filter(function(cp){
+    return cp.theme.indexOf("共創") !== -1 &&
+      zyPosts.some(function(zp){ return zp.url === cp.url; });
+  });
   var reasons = [];
+  if (sharedUrl.length) reasons.push("兩人同一條共創 post" + (sharedUrl[0].time ? "（" + sharedUrl[0].time + "）" : ""));
   if (closest && closest.diff <= 360){
     var first = closest.ct <= closest.zt ? closest.cy : closest.zy;
     var second = first === closest.cy ? closest.zy : closest.cy;
