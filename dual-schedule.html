@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>雙人行程表</title>
+<style>
+  :root{
+    --bg:#f6f4f8; --card:#ffffff; --ink:#211c28; --muted:#6f6879; --line:#e4deea;
+    --cy:#c2185b; --cy-bg:#ffd9e8; --cy-soft:#fff0f6;
+    --zy:#0277bd; --zy-bg:#cfeaff; --zy-soft:#eef7ff;
+    --event:#6d28d9; --event-bg:#e7dcff;
+    --maybe:#a21caf; --maybe-bg:#f6d7fb; --mid-bg:#fbf7ff;
+    --tab:#ebe6f2; --shadow:0 1px 3px rgba(45,25,70,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141118; --card:#201b28; --ink:#f1ecf7; --muted:#aaa0b8; --line:#372f45;
+      --cy:#ff8fb8; --cy-bg:#4a1c31; --cy-soft:#2d1622;
+      --zy:#7cc7ff; --zy-bg:#173d5c; --zy-soft:#142a3d;
+      --event:#c4b5fd; --event-bg:#35205f;
+      --maybe:#f0abfc; --maybe-bg:#45184d; --mid-bg:#241a30;
+      --tab:#2b2438; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:14px 12px 40px}
+  .head{padding:4px 2px 10px}
+  .head h1{font-size:1.25rem;margin:0 0 4px;letter-spacing:.02em}
+  .head p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.5}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:600;
+    padding:4px 10px;border-radius:999px;line-height:1.4}
+  .chip.cy{background:var(--cy-bg);color:var(--cy)}
+  .chip.zy{background:var(--zy-bg);color:var(--zy)}
+  .chip.maybe{background:var(--maybe-bg);color:var(--maybe)}
+  .chip.event{background:var(--event-bg);color:var(--event)}
+  .spot{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .spot button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:.8rem;cursor:pointer;min-height:36px;font-family:inherit}
+  .spot button:active{transform:scale(.98)}
+  .bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0 8px}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .tabs button{border:0;background:var(--tab);color:var(--muted);border-radius:10px;
+    padding:9px 2px;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px;font-family:inherit}
+  .tabs button.on{background:var(--ink);color:var(--bg)}
+  .tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .tools input[type=search]{flex:1 1 160px;min-height:40px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--ink);padding:0 12px;font-size:.95rem;font-family:inherit}
+  .toggle{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;
+    padding:0 12px;font-size:.85rem;font-weight:600;cursor:pointer;min-height:40px;font-family:inherit}
+  .toggle.on{background:var(--maybe-bg);color:var(--maybe);border-color:transparent}
+  .toggle:disabled{opacity:.42;cursor:not-allowed}
+  .stats{color:var(--muted);font-size:.82rem;margin:8px 2px 0;line-height:1.6}
+  .stats b{color:var(--ink)}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+  .day.maybe-day{border-color:var(--maybe)}
+  .day.event-day{border-color:var(--event)}
+  .day.flash{outline:3px solid var(--maybe);outline-offset:2px}
+  .day-head{display:flex;align-items:center;gap:8px;padding:9px 12px 0;flex-wrap:wrap}
+  .date{font-weight:800;font-size:1rem}
+  .date .wd{color:var(--muted);font-weight:600;font-size:.82rem;margin-left:5px}
+  .date .wd.sun{color:var(--event)}
+  .badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+  .badge.maybe{background:var(--maybe-bg);color:var(--maybe)}
+  .badge.event{background:var(--event-bg);color:var(--event)}
+  .note{font-size:.75rem;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:1fr .94fr 1fr;gap:8px;margin-top:7px;padding:0 8px 8px}
+  .col{padding:10px 11px 12px;min-width:0;border-radius:12px}
+  .col.cy{background:var(--cy-soft);border-top:3px solid var(--cy)}
+  .col.zy{background:var(--zy-soft);border-top:3px solid var(--zy)}
+  .col.mid{background:var(--mid-bg);border:1px solid var(--line);border-top:3px solid var(--maybe)}
+  .col h3{margin:0 0 7px;font-size:.74rem;letter-spacing:.1em;line-height:1.45}
+  .col.cy h3{color:var(--cy)} .col.zy h3{color:var(--zy)} .col.mid h3{color:var(--maybe)}
+  .middle-item{border-radius:10px;padding:8px 9px}
+  .middle-item+.middle-item{margin-top:7px}
+  .middle-item.event{background:var(--event-bg)}
+  .middle-item.maybe{background:var(--maybe-bg)}
+  .middle-item strong{display:block;font-size:.87rem;line-height:1.45}
+  .middle-item.event strong{color:var(--event)}
+  .middle-item.maybe strong{color:var(--maybe)}
+  .middle-item p{margin:3px 0 0;font-size:.8rem;line-height:1.55;color:var(--ink);opacity:.82}
+  .col ul{margin:0;padding:0;list-style:none}
+  .col li{font-size:.88rem;line-height:1.55;padding-left:13px;position:relative;
+    overflow-wrap:anywhere;white-space:pre-wrap}
+  .col li::before{content:"·";position:absolute;left:2px;font-weight:900;color:var(--muted)}
+  .col li+li{margin-top:3px}
+  .empty{color:var(--muted);opacity:.55;font-size:.88rem}
+  .month-title{font-size:1.05rem;font-weight:800;margin:22px 2px 0}
+  .none{text-align:center;color:var(--muted);padding:44px 0;font-size:.95rem;line-height:1.7}
+  .posts{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+  .posts.only{margin-top:0;padding-top:0;border-top:0}
+  .posts h4{margin:0 0 5px;font-size:.72rem;letter-spacing:.12em;color:var(--muted)}
+  .post{font-size:.85rem;line-height:1.55;padding:6px 0}
+  .post+.post{border-top:1px solid var(--line)}
+  .post-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+  .post .plat{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--card);color:var(--muted)}
+  .post time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+  .post a{color:var(--event);font-size:.78rem;white-space:nowrap;margin-left:auto}
+  .coverage{background:var(--maybe-bg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:.83rem;line-height:1.65;margin-top:10px}
+  .postfilters{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+  .postfilters .lbl{font-size:.8rem;color:var(--muted);font-weight:700}
+  .postfilters button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:600;cursor:pointer;min-height:34px;font-family:inherit}
+  .postfilters button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+  mark{background:#ffe58a;color:#3a2c00;border-radius:3px;padding:0 1px}
+  @media (prefers-color-scheme: dark){ mark{background:#8a6d1a;color:#fff3cf} }
+  @media (min-width:761px){
+    .wrap{padding:22px 18px 48px}
+    .col li{font-size:.93rem}
+  }
+  @media (max-width:760px){
+    .wrap{padding:12px 8px 38px}
+    .head h1{font-size:1.14rem}
+    .tabs{grid-template-columns:repeat(4,1fr)}
+    .tools input[type=search]{flex-basis:100%}
+    .cols{grid-template-columns:1fr 1fr;grid-template-areas:"mid mid" "cy zy";gap:6px;padding:0 6px 6px}
+    .col{padding:9px 9px 11px}
+    .col.cy{grid-area:cy}.col.mid{grid-area:mid}.col.zy{grid-area:zy}
+    .col li{font-size:.84rem}
+    .post{font-size:.82rem}
+    .day-head{padding:9px 10px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>cyzy · 2026 年 7–12 月每日對照</h1>
+    <p>左欄全關於 CY，中間放同場／可能同場／同時發佈，右欄全關於 ZY。備註：2 Apr 初見面，5 Apr 林有有 × 岳綺羅。</p>
+    <div class="legend">
+      <span class="chip cy">左 · CY 個人</span>
+      <span class="chip event">中 · 二人同場</span>
+      <span class="chip maybe">中 · 可能同場／同時發佈</span>
+      <span class="chip zy">右 · ZY 個人</span>
+    </div>
+    <div class="spot" id="spot">
+      <button type="button" data-jump="Aug-19">8 月 19 日 · 七夕同時發佈</button>
+      <button type="button" data-jump="Sep-20">9 月 20 日 12:10 · 四小羊變四小鴨共創</button>
+      <button type="button" data-jump="Oct-7">10 月 7–11 日 · 同在北京（可能）</button>
+      <button type="button" data-jump="Nov-10">11 月 10 日 · 天貓雙十一（同場）</button>
+      <button type="button" data-jump="Nov-22">11 月 22 日 · 前後腳空降</button>
+      <button type="button" data-jump="Nov-27">11 月 27 日 · 深圳演唱會（同場）</button>
+      <button type="button" data-jump="Dec-14">12 月 14 日 · 同日互動</button>
+    </div>
+  </header>
+
+  <div class="coverage"><b>Post 覆蓋範圍（2026-12-18 更新）：</b>抖音官方帳號已登入唯讀查齊 2026 年 7–12 月：ZY 41 條、CY 54 條，逐條有日期時間、主題、連結（共創帖兩邊都計，置頂舊帖不計）。小紅書官方帳號已登入唯讀查齊：ZY 39 篇、CY 49 篇；小紅書網頁版只顯示日期唔顯示時間，所以標「時間未顯示」，「編輯日期／約」照頁面標示，冇估時間。微博、Instagram 仍只收錄公開可核實到嘅記錄，唔係全量，唔代表嗰日冇發佈。撳「來源」可核對。<br><b>中間欄判斷：</b>紫色「同場」要兩欄同提同一活動；只同城或同節目但未證實同一場地／場次，列粉紫色「可能同場」。兩人 post 相差 6 小時內、同一條共創、原表寫前後腳、或一方轉發另一方同日 post，列粉紫色「可能同時發佈／同日互動」，逐項寫依據。撳平台會切換成只睇兩人發佈時間同主題，隱藏行程；撳「只睇發佈」可返回行程。</div>
+  <div class="bar">
+    <nav class="tabs" id="tabs" aria-label="月份"></nav>
+    <div class="tools">
+      <input type="search" id="q" placeholder="搜尋關鍵字（全半年）" aria-label="搜尋關鍵字">
+      <button type="button" class="toggle" id="onlyFilled">只睇有行程</button>
+      <button type="button" class="toggle" id="onlySame">只睇同場／可能／同時</button>
+      <button type="button" class="toggle" id="postOnly">只睇發佈</button>
+    </div>
+    <div class="postfilters" id="postWho"><span class="lbl">Post 人物：</span>
+      <button type="button" data-who="all" class="on">全部</button>
+      <button type="button" data-who="CY">只睇 CY</button>
+      <button type="button" data-who="ZY">只睇 ZY</button>
+    </div>
+    <div class="postfilters" id="postPlat"><span class="lbl">平台（撳選只睇發佈）：</span>
+      <button type="button" data-plat="all" class="on">全部平台</button>
+      <button type="button" data-plat="微博">微博</button>
+      <button type="button" data-plat="抖音">抖音</button>
+      <button type="button" data-plat="小紅書">小紅書</button>
+      <button type="button" data-plat="Instagram">Instagram</button>
+    </div>
+    <p class="stats" id="stats"></p>
+  </div>
+
+  <main id="list"></main>
+</div>
+
+<script>
+var DATA = {"months": [{"key": "Jul", "num": 7, "days": [{"d": 1, "cy": "at home with family", "zy": "• 2026.7.1 【商务】抖音心动榜拍摄◆泉州", "note": ""}, {"d": 2, "cy": "at home with family", "zy": "•2026.7.2泉州会广州", "note": ""}, {"d": 3, "cy": "at home with family", "zy": "•2026.7.3【商务】多情猫直播二9广州", "note": ""}, {"d": 4, "cy": "at home with family", "zy": "• 2026.7.4广州些上海", "note": ""}, {"d": 5, "cy": "7.5 商务拍摄", "zy": "•2026.7.5【商务】薇姿直播こ9上海", "note": ""}, {"d": 6, "cy": "", "zy": "• 2026.7.6上海：北京", "note": "zy vlog"}, {"d": 7, "cy": "", "zy": "•2026.7.7【综艺录制】芒果TV《我家那闺女》飞行 ●北京", "note": ""}, {"d": 8, "cy": "", "zy": "•2026.7.8【节目录制】《星推荐》／《种墨园》宁夏卫视、安徽卫视黄金档开播", "note": ""}, {"d": 9, "cy": "7.9商务拍摄", "zy": "• 2026.7.9 北京上海", "note": ""}, {"d": 10, "cy": "", "zy": "• 2026.7.10【商务】MAC线下站台活动•上海", "note": ""}, {"d": 11, "cy": "", "zy": "•2026.7.11 上海么宣城", "note": ""}, {"d": 12, "cy": "", "zy": "• 2026.7.12【节目录制】《种墨园》剧宣CMG《剧说很好看》录制 ，宣城", "note": ""}, {"d": 13, "cy": "", "zy": "• 2026.7.13南京：长沙", "note": ""}, {"d": 14, "cy": "", "zy": "• 2026.7.14【综艺录制】湖南卫视《你好星期六》飞行β长沙／【综艺播出】咪咕《集美们的世界杯派对》EP04上线", "note": ""}, {"d": 15, "cy": "我家那闺女", "zy": "• 2026.7.15长沙：北京", "note": ""}, {"d": 16, "cy": "我家那闺女", "zy": "• 2026.7.16 空降超话半小时 浪后首次空降", "note": ""}, {"d": 17, "cy": "我家那闺女", "zy": "• 2026.7.17 【综艺录制】芒果TV《我家那闺女》飞行•北京／《种墨园》, 98下午场开播", "note": "禧瑞都 - 朝陽區CBD核心區（國貿/呼家樓一帶）"}, {"d": 18, "cy": "我家那闺女", "zy": "• 2026.7.17&18~8《星推荐》采访播出", "note": ""}, {"d": 19, "cy": "我家那闺女", "zy": "•2026.7.19【专辑制作】第一次专辑制作会", "note": ""}, {"d": 20, "cy": "我家那闺女", "zy": "", "note": ""}, {"d": 21, "cy": "7.21 | 商务拍摄", "zy": "• 2026.7.21 抖音心动榜视频上线", "note": ""}, {"d": 22, "cy": "7.22| 商务拍摄", "zy": "• 2026.7.22【杂志拍摄】／wb【直播】", "note": ""}, {"d": 23, "cy": "7.23 剧宣物料拍摄", "zy": "", "note": ""}, {"d": 24, "cy": "", "zy": "•2026.7.24北京ど长沙", "note": ""}, {"d": 25, "cy": "", "zy": "• 2026.7.25【综艺录制】芒果TV《我家那闺女》观察室飞行●长沙", "note": ""}, {"d": 26, "cy": "7.26 剧宣物料拍摄", "zy": "•2026.7.26长沙：北京", "note": ""}, {"d": 27, "cy": "7.27 | 综艺录制", "zy": "韓國", "note": ""}, {"d": 28, "cy": "", "zy": "韓國", "note": ""}, {"d": 29, "cy": "7.29 | 新剧围读", "zy": "韓國", "note": ""}, {"d": 30, "cy": "新剧定妆", "zy": "韓國", "note": ""}, {"d": 31, "cy": "新剧定妆, 浙江 - 北京", "zy": "韓國", "note": ""}]}, {"key": "Aug", "num": 8, "days": [{"d": 1, "cy": "", "zy": "韓國", "note": ""}, {"d": 2, "cy": "《九门》剧宣线下活动", "zy": "", "note": ""}, {"d": 3, "cy": "《九门》剧宣线下活动", "zy": "", "note": ""}, {"d": 4, "cy": "", "zy": "", "note": ""}, {"d": 5, "cy": "", "zy": "", "note": ""}, {"d": 6, "cy": "和平精英排练", "zy": "• 2026.8.6【专辑制作】第二次专辑制作会", "note": ""}, {"d": 7, "cy": "和平精英排练", "zy": "", "note": ""}, {"d": 8, "cy": "和平精英刺激之夜", "zy": "", "note": ""}, {"d": 9, "cy": "嘉利玛商务活动直播", "zy": "● 2026.8.9北京长沙", "note": "眼鏡?"}, {"d": 10, "cy": "新剧开机 - 短劇 -灼华录 - 橫店", "zy": "• 2026.8.10【综艺录制】湖南卫视《你好星期六》《我们的宿舍·归心季》飞行•长沙", "note": ""}, {"d": 11, "cy": "", "zy": "●2026.8.11长沙些北京【商务】拍摄", "note": ""}, {"d": 12, "cy": "", "zy": "•2026.8.12 【商务】广告拍摄", "note": ""}, {"d": 13, "cy": "", "zy": "•2026.8.13【节目录制】湖南卫视《背后11》", "note": ""}, {"d": 14, "cy": "", "zy": "• 2026.8.14【专辑制作】", "note": ""}, {"d": 15, "cy": "", "zy": "", "note": ""}, {"d": 16, "cy": "", "zy": "", "note": ""}, {"d": 17, "cy": "", "zy": "", "note": ""}, {"d": 18, "cy": "", "zy": "• 2026.8.18【专辑制作】歌曲录音", "note": ""}, {"d": 19, "cy": "", "zy": "• 2026.8.19 【商务】 MAC魅可直播●北京／【节目播出】會8《剧说很好看》种墨园专场第三期上线／「月章」北京生日会官宣", "note": ""}, {"d": 20, "cy": "", "zy": "", "note": ""}, {"d": 21, "cy": "", "zy": "", "note": ""}, {"d": 22, "cy": "", "zy": "•2026.8.22【综艺播出】湖南卫视《你好星期六》上线／【专辑制作】歌曲录音", "note": ""}, {"d": 23, "cy": "", "zy": "• 2026.8.23【综艺播出】芒果TV《我家那闺女》上线（钻超&超like19140就在今天）", "note": ""}, {"d": 24, "cy": "", "zy": "", "note": ""}, {"d": 25, "cy": "", "zy": "• 2026.8.25 北京ど长沙", "note": ""}, {"d": 26, "cy": "", "zy": "", "note": ""}, {"d": 27, "cy": "", "zy": "•2026.8.27【节目录制】芒果TV《娜就聊姐姐》录制●长沙", "note": ""}, {"d": 28, "cy": "", "zy": "•2026.8.28【晚会录制】2026青春芒果夜●长沙", "note": ""}, {"d": 29, "cy": "", "zy": "• 2026.8.29长沙ど北京", "note": ""}, {"d": 30, "cy": "", "zy": "• 2026.8.30【晚会/综艺播出】2026青春芒果夜上线／芒果TV《我家那闺女》上线", "note": ""}, {"d": 31, "cy": "", "zy": "• 2026.8.31 【新歌上线】首专《月・章》先行曲《天生刺猬》上线", "note": ""}]}, {"key": "Sep", "num": 9, "days": [{"d": 1, "cy": "", "zy": "• 2026.9.1 【综艺播出】芒果TV《我们宿舍•归心季》上线", "note": ""}, {"d": 2, "cy": "", "zy": "• 2026.9.2【专辑制作】歌曲录音", "note": ""}, {"d": 3, "cy": "早收工", "zy": "• 2026.9.3 北京 - 杭州", "note": ""}, {"d": 4, "cy": "", "zy": "• 2026.9.4【商务】广告拍摄", "note": ""}, {"d": 5, "cy": "", "zy": "• 2026.9.5杭州丝北京／【综艺播出】湖南卫视《你好星期六》上线", "note": ""}, {"d": 6, "cy": "", "zy": "", "note": ""}, {"d": 7, "cy": "", "zy": "• 2026.9.7 《种墨园》创作座谈会•北京", "note": ""}, {"d": 8, "cy": "", "zy": "", "note": ""}, {"d": 9, "cy": "", "zy": "", "note": ""}, {"d": 10, "cy": "", "zy": "•2026.9.10【节目播出】芒果TV《娜就聊姐姐》上线／【商务】麦吉丽品牌大使官宣", "note": ""}, {"d": 11, "cy": "", "zy": "", "note": ""}, {"d": 12, "cy": "殺青", "zy": "• 2026.9.12【节目播出】湖南卫视《背后I1》上线", "note": ""}, {"d": 13, "cy": "橫店", "zy": "•2026.9.13【生日会】「月章」北京生日会，北京", "note": ""}, {"d": 14, "cy": "橫店", "zy": "914 生日", "note": ""}, {"d": 15, "cy": "《我家那闺女》线上直播", "zy": "0915 广告拍摄", "note": ""}, {"d": 16, "cy": "9.16商务拍摄", "zy": "", "note": ""}, {"d": 17, "cy": "橫店", "zy": "北京 - 上海", "note": ""}, {"d": 18, "cy": "橫店", "zy": "三十五而已 - 試妝 - 上海", "note": ""}, {"d": 19, "cy": "橫店 - 上海", "zy": "上海 - 北京", "note": ""}, {"d": 20, "cy": "", "zy": "", "note": ""}, {"d": 21, "cy": "", "zy": "", "note": ""}, {"d": 22, "cy": "9.22商务品牌直播", "zy": "", "note": ""}, {"d": 23, "cy": "上海 - 成都", "zy": "", "note": ""}, {"d": 24, "cy": "", "zy": "", "note": ""}, {"d": 25, "cy": "", "zy": "", "note": ""}, {"d": 26, "cy": "", "zy": "", "note": ""}, {"d": 27, "cy": "", "zy": "", "note": ""}, {"d": 28, "cy": "", "zy": "", "note": ""}, {"d": 29, "cy": "", "zy": "", "note": ""}, {"d": 30, "cy": "9月30商务拍摄", "zy": "", "note": ""}]}, {"key": "Oct", "num": 10, "days": [{"d": 1, "cy": "at home with family", "zy": "", "note": ""}, {"d": 2, "cy": "at home with family", "zy": "", "note": ""}, {"d": 3, "cy": "at home with family", "zy": "直播 (mum & sis)", "note": ""}, {"d": 4, "cy": "at home with family", "zy": "", "note": ""}, {"d": 5, "cy": "at home with family", "zy": "", "note": ""}, {"d": 6, "cy": "成都 - 北京", "zy": "直播 with 代斯", "note": ""}, {"d": 7, "cy": "北京", "zy": "北京", "note": ""}, {"d": 8, "cy": "北京", "zy": "北京", "note": ""}, {"d": 9, "cy": "北京", "zy": "北京", "note": ""}, {"d": 10, "cy": "北京", "zy": "北京", "note": ""}, {"d": 11, "cy": "北京", "zy": "北京", "note": ""}, {"d": 12, "cy": "10.12商务拍摄", "zy": "", "note": ""}, {"d": 13, "cy": "北京", "zy": "北京", "note": ""}, {"d": 14, "cy": "", "zy": "北京大興 - 長沙", "note": ""}, {"d": 15, "cy": "", "zy": "10月15日 hi6录制", "note": ""}, {"d": 16, "cy": "北京- 杭州", "zy": "長沙 - 北京", "note": ""}, {"d": 17, "cy": "10.17星河回响演唱会-绍兴站", "zy": "", "note": ""}, {"d": 18, "cy": "杭州 - 北京", "zy": "", "note": ""}, {"d": 19, "cy": "10.19商务拍摄", "zy": "", "note": ""}, {"d": 20, "cy": "北京", "zy": "北京", "note": ""}, {"d": 21, "cy": "北京", "zy": "北京", "note": ""}, {"d": 22, "cy": "10.22 物料拍摄", "zy": "", "note": ""}, {"d": 23, "cy": "北京 - 义乌", "zy": "", "note": ""}, {"d": 24, "cy": "10.24 第十二届文荣奖盛典📍横店", "zy": "北京 - 上海", "note": ""}, {"d": 25, "cy": "橫店-北京", "zy": "10月25日商务直播", "note": ""}, {"d": 26, "cy": "北京", "zy": "上海-北京", "note": ""}, {"d": 27, "cy": "北京", "zy": "北京", "note": ""}, {"d": 28, "cy": "北京, 深圳演唱會投票結束", "zy": "北京", "note": ""}, {"d": 29, "cy": "10.29商务直播 - 北京", "zy": "", "note": ""}, {"d": 30, "cy": "北京-杭州", "zy": "徐潔兒生日演唱會", "note": ""}, {"d": 31, "cy": "微博视界大会,浙江省金華市 - 橫店, 10pm 直播", "zy": "16:25 – 18:45? 北京 - 杭州", "note": "生日"}]}, {"key": "Nov", "num": 11, "days": [{"d": 1, "cy": "am 杭州→上海", "zy": "20:00-21:00 直播 - 浙江省杭州市\n🫘：fengxuelang风雪狼服饰旗舰店", "note": ""}, {"d": 2, "cy": "上海", "zy": "杭州 - 北京", "note": ""}, {"d": 3, "cy": "上海", "zy": "", "note": ""}, {"d": 4, "cy": "上海 - 北京", "zy": "", "note": ""}, {"d": 5, "cy": "北京", "zy": "北京", "note": ""}, {"d": 6, "cy": "北京", "zy": "北京", "note": ""}, {"d": 7, "cy": "北京", "zy": "北京 - 长沙, 长沙 - 廣州", "note": ""}, {"d": 8, "cy": "北京 -長沙", "zy": "11月8日费加罗风尚盛典 -廣州\n嘉宾阵容：杨千嬅、张信哲、刘宇、胡夏、小鬼-王琳凯、李昊、魏晨、王一珩、何洛洛、尤长靖、潘玮柏、姚晓棠、赵雅芝、佟大为、蒋勤勤、李若彤、王子文、林允、文咏珊、刘雅瑟、毛晓彤、哈尼克孜、宋轶、陈妍希、杨采钰、胡杏儿、陈凯琳、胡一天、余承恩、王天辰、邓凯、任豪、陈立农、刘迦、蔡文静、张月、陈瑜、CiCi项偞婧、欧阳颖、孟庆旸、范龄兮、李奕臻 李莎旻子、吴泽林、孙乐言、孙恩盛、何丹彤、蒲言延、周芯竹、机智张、涂毓麟等", "note": ""}, {"d": 9, "cy": "长沙", "zy": "廣州 - 长沙", "note": ""}, {"d": 10, "cy": "天貓双十一晚会 - 长沙", "zy": "天貓双十一晚会 - 开福区七彩盒子，红毯是在七彩盒子外面，和好六一样D厅", "note": "2020年 - 宿命之敌开机"}, {"d": 11, "cy": "長沙 - 北京大兴,《大眼》声乐课, cancel 27/11 concert", "zy": "長沙 - 北京首都, cancel 27/11 concert", "note": ""}, {"d": 12, "cy": "跟乐队一起排练", "zy": "", "note": ""}, {"d": 13, "cy": "跟乐队一起排练", "zy": "", "note": ""}, {"d": 14, "cy": "《词不达意》声乐课", "zy": "", "note": ""}, {"d": 15, "cy": "《你啊你啊》声乐课", "zy": "逛北京大悦城 with mum", "note": ""}, {"d": 16, "cy": "沒 vlog", "zy": "22：42 With 代斯", "note": ""}, {"d": 17, "cy": "《那些花儿》声乐课, 《说爱你》舞蹈课， 被拍 - 练舞之后去宠物店，和店里的西高地玩了玩。", "zy": "", "note": ""}, {"d": 18, "cy": "《说爱你》声乐课", "zy": "", "note": ""}, {"d": 19, "cy": "《仰望》声乐课", "zy": "", "note": ""}, {"d": 20, "cy": "北京 -廣州", "zy": "", "note": ""}, {"d": 21, "cy": "星河回响演唱会-佛山站", "zy": "", "note": ""}, {"d": 22, "cy": "廣州 - 北京, 前後腳空降超話", "zy": "前後腳空降超話", "note": ""}, {"d": 23, "cy": "", "zy": "", "note": ""}, {"d": 24, "cy": "", "zy": "小紅書直播 with 閨蜜 & cat", "note": ""}, {"d": 25, "cy": "", "zy": "", "note": ""}, {"d": 26, "cy": "", "zy": "", "note": ""}, {"d": 27, "cy": "《好势成双》乘风25&26跨季演唱会 - 深圳", "zy": "《好势成双》乘风25&26跨季演唱会 - 深圳", "note": ""}, {"d": 28, "cy": "", "zy": "", "note": ""}, {"d": 29, "cy": "", "zy": "", "note": ""}, {"d": 30, "cy": "", "zy": "", "note": ""}]}, {"key": "Dec", "num": 12, "days": [{"d": 1, "cy": "", "zy": "", "note": ""}, {"d": 2, "cy": "12.2 物料拍摄", "zy": "", "note": ""}, {"d": 3, "cy": "", "zy": "北京 - 長沙", "note": ""}, {"d": 4, "cy": "", "zy": "12/04 商务直播， 長沙 - 北京", "note": ""}, {"d": 5, "cy": "", "zy": "", "note": ""}, {"d": 6, "cy": "", "zy": "", "note": ""}, {"d": 7, "cy": "", "zy": "雜誌拍攝", "note": ""}, {"d": 8, "cy": "", "zy": "", "note": ""}, {"d": 9, "cy": "", "zy": "發新歌\n蘇州音樂分享會 - 苏州高新区文体中心", "note": ""}, {"d": 10, "cy": "", "zy": "", "note": ""}, {"d": 11, "cy": "北京 - 杭州", "zy": "", "note": ""}, {"d": 12, "cy": "12.12 商务直播 - 20:00 🫘「东阿阿胶零食专卖店」直播间 - 杭州", "zy": "", "note": ""}, {"d": 13, "cy": "", "zy": "", "note": ""}, {"d": 14, "cy": "12.14 商务直播 - 杭州", "zy": "", "note": ""}, {"d": 15, "cy": "杭州 - 橫店", "zy": "晚会录制 - 央視誇年", "note": ""}, {"d": 16, "cy": "", "zy": "颁奖盛典， 国剧盛典， 北京 安徽卫视, 直播", "note": ""}, {"d": 17, "cy": "", "zy": "", "note": ""}, {"d": 18, "cy": "", "zy": "", "note": ""}, {"d": 19, "cy": "", "zy": "", "note": ""}, {"d": 20, "cy": "12.20 新剧开机, 民国大女主, 谍影重重, 傅菁, 双女主", "zy": "", "note": ""}, {"d": 21, "cy": "", "zy": "", "note": ""}, {"d": 22, "cy": "", "zy": "", "note": ""}, {"d": 23, "cy": "", "zy": "北京台晚會录制", "note": ""}, {"d": 24, "cy": "", "zy": "", "note": ""}, {"d": 25, "cy": "", "zy": "", "note": ""}, {"d": 26, "cy": "", "zy": "", "note": ""}, {"d": 27, "cy": "", "zy": "", "note": ""}, {"d": 28, "cy": "", "zy": "", "note": ""}, {"d": 29, "cy": "", "zy": "", "note": ""}, {"d": 30, "cy": "", "zy": "北京 -", "note": ""}, {"d": 31, "cy": "", "zy": "湖南卫视跨年演唱会 直播，央视跨年晚会播出, 安徽卫视国剧盛典播出 录制版", "note": ""}]}], "extra": [{"month": "Dec", "cy": "", "zy": "- 北京", "note": ""}]};
+var MONTH_NAMES = {Jul:"7 月",Aug:"8 月",Sep:"9 月",Oct:"10 月",Nov:"11 月",Dec:"12 月"};
+var WD = ["日","一","二","三","四","五","六"];
+
+/* 城市對照：簡繁寫法歸一 */
+var CITIES = [
+  ["北京",["北京"]],["上海",["上海"]],["廣州",["廣州","广州"]],["深圳",["深圳"]],
+  ["長沙",["長沙","长沙"]],["杭州",["杭州"]],["成都",["成都"]],["橫店",["橫店","横店"]],
+  ["佛山",["佛山"]],["蘇州",["蘇州","苏州"]],["南京",["南京"]],["泉州",["泉州"]],
+  ["宣城",["宣城"]],["紹興",["绍兴","紹興"]],["義烏",["义乌","義烏"]],["香港",["香港"]]
+];
+/* 同場關鍵詞：兩欄同提同一活動，先列紫色「二人同場」 */
+var EVENT_KEYS = ["双十一","雙十一","好势成双","好勢成雙","乘风25&26","乘風25&26"];
+var PROGRAM_KEYS = ["我家那闺女","我家那閨女"];
+var SYNC_THEME_KEYS = ["十二月行程图","十二月行程圖","官宣加盟","《月·章》","星期一","七夕","四小羊"];
+
+function citiesIn(text){
+  var found = [];
+  CITIES.forEach(function(c){
+    if (c[1].some(function(v){ return text.indexOf(v) !== -1; })) found.push(c[0]);
+  });
+  return found;
+}
+function bothContain(day, keys){
+  for (var i = 0; i < keys.length; i++){
+    if (day.cy.indexOf(keys[i]) !== -1 && day.zy.indexOf(keys[i]) !== -1) return keys[i];
+  }
+  return "";
+}
+function itineraryMiddle(day){
+  if (!day.cy || !day.zy) return [];
+  var eventKey = bothContain(day, EVENT_KEYS);
+  var norm = function(s){ return s.replace(/[\s•·・,，。／\/\-—:：]/g,""); };
+  var a = norm(day.cy), b = norm(day.zy);
+  var sameText = (a === b && a.length >= 10) ||
+    (a.length >= 10 && b.indexOf(a) !== -1) ||
+    (b.length >= 10 && a.indexOf(b) !== -1);
+  if (eventKey || sameText){
+    return [{
+      kind:"event", category:"venue", title:"二人同場",
+      basis:eventKey ? "兩欄同提「" + eventKey + "」同一活動。" :
+        "兩欄行程文字相同或互相包含，指向同一活動。"
+    }];
+  }
+  var reasons = [];
+  var sharedUrl = cyPosts.filter(function(cp){ return zyPosts.some(function(zp){ return zp.url === cp.url; }); });
+  if (sharedUrl.length) reasons.push("兩人同一條共創 post" + (sharedUrl[0].time ? "（" + sharedUrl[0].time + "）" : ""));
+  if (bothContain(day, ["cancel 27/11"])){
+    reasons.push("兩欄同日由長沙返北京，並同提取消 27/11 演唱會；到達機場不同，未證實同一場地");
+  } else {
+    var shared = citiesIn(day.cy).filter(function(c){ return citiesIn(day.zy).indexOf(c) !== -1; });
+    if (shared.length) reasons.push("兩欄同提" + shared.join("、") + "，只證實同城，未有同一場地或活動證據");
+  }
+  var programKey = bothContain(day, PROGRAM_KEYS);
+  if (programKey) reasons.push("兩欄同提《" + programKey + "》，但未標同一場次或地點，未證實同場");
+  if (!reasons.length) return [];
+  return [{kind:"maybe", category:"venue", title:"可能同場", basis:reasons.join("；") + "。"}];
+}
+function timeMinutes(time){
+  if (!time) return null;
+  var parts = time.split(":");
+  return Number(parts[0]) * 60 + Number(parts[1]);
+}
+function durationText(minutes){
+  var h = Math.floor(minutes / 60), m = minutes % 60;
+  if (!h) return m + " 分鐘";
+  return h + " 小時" + (m ? " " + m + " 分鐘" : "");
+}
+function syncMiddle(monthKey, day){
+  var items = [];
+  var scheduleSync = bothContain(day, ["前後腳空降","前后脚空降","前後腳","前后脚"]);
+  if (scheduleSync){
+    items.push({
+      kind:"maybe", category:"sync", title:"同時／接近發佈",
+      basis:"原表兩欄同寫「前後腳空降超話」；未有逐條 post 時間可核對相差幾耐。"
+    });
+  }
+  var dayPosts = POSTS.filter(function(p){ return p.m === monthKey && p.d === day.d; });
+  var cyPosts = dayPosts.filter(function(p){ return p.who === "CY"; });
+  var zyPosts = dayPosts.filter(function(p){ return p.who === "ZY"; });
+  if (!cyPosts.length || !zyPosts.length) return items;
+
+  var closest = null;
+  cyPosts.forEach(function(cp){
+    zyPosts.forEach(function(zp){
+      var ct = timeMinutes(cp.time), zt = timeMinutes(zp.time);
+      if (ct === null || zt === null) return;
+      var diff = Math.abs(ct - zt);
+      if (!closest || diff < closest.diff) closest = {cy:cp, zy:zp, diff:diff, ct:ct, zt:zt};
+    });
+  });
+  var cross = dayPosts.filter(function(p){
+    return (p.who === "CY" && /转发ZY|轉發ZY|转发张月|轉發張月/.test(p.theme)) ||
+      (p.who === "ZY" && /转发CY|轉發CY|转发陈瑶|轉發陳瑤/.test(p.theme));
+  });
+  var sharedTheme = "";
+  SYNC_THEME_KEYS.forEach(function(k){
+    if (!sharedTheme &&
+      cyPosts.some(function(p){ return p.theme.indexOf(k) !== -1; }) &&
+      zyPosts.some(function(p){ return p.theme.indexOf(k) !== -1; })) sharedTheme = k;
+  });
+
+  var reasons = [];
+  if (closest && closest.diff <= 360){
+    var first = closest.ct <= closest.zt ? closest.cy : closest.zy;
+    var second = first === closest.cy ? closest.zy : closest.cy;
+    reasons.push(first.who + " " + first.time + "、" + second.who + " " + second.time +
+      "，相差 " + durationText(closest.diff));
+  }
+  cross.forEach(function(p){
+    reasons.push(p.who + (p.time ? " " + p.time : "（時間未顯示）") + "轉發對方同日 post");
+  });
+  if (sharedTheme) reasons.push("同日主題同涉及「" + sharedTheme + "」");
+  var unknownTimePair = cyPosts.some(function(p){ return !p.time; }) ||
+    zyPosts.some(function(p){ return !p.time; });
+  if (sharedTheme && unknownTimePair && !(closest && closest.diff <= 360)){
+    reasons.push("至少一條時間未顯示，未能證實實際相差幾耐");
+  }
+  if (!reasons.length) return items;
+  if (!(closest && closest.diff <= 360) && !cross.length && !sharedTheme && !sharedUrl.length) return items;
+  items.push({
+    kind:"maybe", category:"sync",
+    title:cross.length ? "可能同時發佈／同日互動" : "可能同時發佈",
+    basis:reasons.join("；") + "。"
+  });
+  return items;
+}
+function middleItems(monthKey, day){
+  return itineraryMiddle(day).concat(syncMiddle(monthKey, day));
+}
+
+
+var POSTS = [
+ {m:"Jul",d:4,time:"18:43",who:"ZY",plat:"微博",theme:"「有期待，终会再相见」《乘风2026》告别／期待再见",url:"https://www.threads.com/@hhh.an.h/post/DaXzwAkGpYM"},
+ {m:"Aug",d:4,time:"11:06",who:"CY",plat:"微博",theme:"「执掌方圆，霍仙姑来了」《九门》霍仙姑（超话转述本人发文）",url:"https://weibo.com/2/detail/5328147350553225?utm_source=tv"},
+ {m:"Aug",d:7,time:"10:35",who:"CY",plat:"抖音",theme:"成為嘉利瑪品牌摯友",url:"https://www.douyin.com/video/7665953365227432296"},
+ {m:"Aug",d:8,time:"",who:"CY",plat:"Instagram",theme:"「一日农场主姑」农场主题写真（@sabrinachenyao）",url:"https://www.instagram.com/p/DbxYiu8k9zF/"},
+ {m:"Sep",d:25,time:"12:00",who:"CY",plat:"微博",theme:"微博「中秋猜猜乐」口令红包（12点档）",url:"https://finance.sina.cn/2026-09-25/detail-iniszrtv4354690.d.html"},
+ {m:"Sep",d:27,time:"",who:"CY",plat:"微博",theme:"长文告别《我家那闺女2026》",url:"https://k.sina.cn/article_7879923116_1d5ae15ac06801l96i.html?from=ent"},
+ {m:"Oct",d:8,time:"",who:"CY",plat:"微博",theme:"官宣加盟《好势乘双》跨季演唱会（11月27日深圳）",url:"https://www.sina.cn/news/detail/5351905112884223.html"},
+ {m:"Oct",d:8,time:"",who:"ZY",plat:"微博",theme:"官宣加盟《好势乘双》跨季演唱会「循着风的方向，赴一场舞台之约」",url:"https://www.sina.cn/news/detail/5351905112884223.html"},
+ {m:"Oct",d:31,time:"00:11",who:"CY",plat:"微博",theme:"工作室：「白开水女孩 part1」生日写真",url:"https://www.sina.cn/news/detail/5359872575016642.html"},
+ {m:"Nov",d:22,time:"19:22",who:"ZY",plat:"微博",theme:"「明天新的一周，好好学习，好好工作，好好生活，好好爱自己」",url:"https://sina.cn/news/detail/5368134947047320.html"},
+ {m:"Nov",d:30,time:"09:36",who:"CY",plat:"微博",theme:"十二月行程图（12.2物料／12.12、12.14商务直播／12.20新剧开机）",url:"https://sina.cn/news/detail/5370886561465337.html"},
+ {m:"Nov",d:30,time:"14:25",who:"ZY",plat:"微博",theme:"十二月行程图（12.4商务直播／12.7杂志／12.16颁奖／12.31跨年）",url:"https://sina.cn/news/detail/5370959267630013.html"},
+ {m:"Dec",d:4,time:"",who:"ZY",plat:"微博",theme:"限时日常（粉丝同日13:45分享，原post时间未显示）",url:"https://m.weibo.cn/2/detail/5372398706626132?utm_source=star"},
+ {m:"Dec",d:7,time:"",who:"ZY",plat:"微博",theme:"工作室官宣《月·章》第二波收录曲12月9日0点上线",url:"https://k.sina.com.cn/article_1960785875_m74df37d303301z5de.html"},
+ {m:"Dec",d:9,time:"",who:"ZY",plat:"微博",theme:"《月·章》全曲上线「歌声所至，陪伴相随」（原博时间未显示）",url:"https://k.sina.com.cn/article_7879995946_1d5af322a06801yb73.html"},
+ {m:"Dec",d:9,time:"13:35",who:"CY",plat:"微博",theme:"转发ZY《月·章》「是‘月’耳动听的《月·章》，全曲上线，都来听~~」",url:"https://k.sina.com.cn/article_7879995946_1d5af322a06801yb73.html"},
+ {m:"Dec",d:11,time:"11:00",who:"CY",plat:"抖音",theme:"超體密室姐妹花（共創）",url:"https://www.douyin.com/video/7717695152319754929"},
+ {m:"Dec",d:12,time:"19:28",who:"CY",plat:"微博",theme:"「元气满满过冬天」冬季写真",url:"https://sina.cn/news/detail/5375384116792502.html"},
+ {m:"Dec",d:14,time:"17:27",who:"ZY",plat:"微博",theme:"「终于到周一了！#星期一是红色的怎么说呢」",url:"https://www.threads.com/@wxy928550211/post/Dg7x9QaEs8K"},
+ {m:"Dec",d:14,time:"19:48",who:"CY",plat:"微博",theme:"工作室视频「就这样淡淡的，美美的。20:00见哦~」",url:"https://sina.cn/news/detail/5376113930928668.html"},
+ {m:"Dec",d:14,time:"23:24",who:"CY",plat:"微博",theme:"工作室转发ZY周一post「星期一是@陈瑶Sebrina的，怎么说呢~」",url:"https://www.threads.com/@wxy928550211/post/Dg7x9QaEs8K"},
+ {"m": "Dec", "d": 14, "time": "17:27", "who": "ZY", "plat": "抖音", "theme": "終於到星期一了", "url": "https://www.douyin.com/video/7719088829567169638"},
+ {"m": "Dec", "d": 9, "time": "23:02", "who": "ZY", "plat": "抖音", "theme": "錄歌的瞬間", "url": "https://www.douyin.com/video/7717319925509010090"},
+ {"m": "Dec", "d": 4, "time": "14:05", "who": "ZY", "plat": "抖音", "theme": "與唐藝昕一起快樂搖擺", "url": "https://www.douyin.com/video/7715326131624939451"},
+ {"m": "Nov", "d": 19, "time": "17:02", "who": "ZY", "plat": "抖音", "theme": "讀書主題短片", "url": "https://www.douyin.com/video/7709805431569721209"},
+ {"m": "Nov", "d": 14, "time": "13:03", "who": "ZY", "plat": "抖音", "theme": "模仿電影裡的反敗為勝（共創）", "url": "https://www.douyin.com/video/7707888355480672232"},
+ {"m": "Nov", "d": 12, "time": "18:00", "who": "ZY", "plat": "抖音", "theme": "匆匆忙忙兩個人拍手勢舞（共創）", "url": "https://www.douyin.com/video/7707222653467299313"},
+ {"m": "Nov", "d": 11, "time": "16:32", "who": "ZY", "plat": "抖音", "theme": "分享喜歡的新髮色", "url": "https://www.douyin.com/video/7706829069744876965"},
+ {"m": "Nov", "d": 10, "time": "18:59", "who": "ZY", "plat": "抖音", "theme": "「這題我會」互動短片", "url": "https://www.douyin.com/video/7706495731796344762"},
+ {"m": "Nov", "d": 10, "time": "12:02", "who": "ZY", "plat": "抖音", "theme": "By5分之2在紅毯相遇", "url": "https://www.douyin.com/video/7706388282464228059"},
+ {"m": "Nov", "d": 3, "time": "20:53", "who": "ZY", "plat": "抖音", "theme": "「算了，發吧」日常短片", "url": "https://www.douyin.com/video/7703927445241570673"},
+ {"m": "Oct", "d": 31, "time": "19:54", "who": "ZY", "plat": "抖音", "theme": "星眼表情主題短片", "url": "https://www.douyin.com/video/7702799008335631739"},
+ {"m": "Oct", "d": 20, "time": "18:01", "who": "ZY", "plat": "抖音", "theme": "來支持燦燦", "url": "https://www.douyin.com/video/7698688005452265969"},
+ {"m": "Oct", "d": 19, "time": "17:12", "who": "ZY", "plat": "抖音", "theme": "搞怪表情主題短片", "url": "https://www.douyin.com/video/7698304235800616113"},
+ {"m": "Oct", "d": 15, "time": "22:01", "who": "ZY", "plat": "抖音", "theme": "誰剛喵了我一下", "url": "https://www.douyin.com/video/7696894555887150257"},
+ {"m": "Oct", "d": 9, "time": "16:30", "who": "ZY", "plat": "抖音", "theme": "護膚碎碎念，麥吉麗超能精萃水", "url": "https://www.douyin.com/video/7694148317223913850"},
+ {"m": "Oct", "d": 7, "time": "18:30", "who": "ZY", "plat": "抖音", "theme": "發現遺留的舊視頻", "url": "https://www.douyin.com/video/7693871428601189745"},
+ {"m": "Sep", "d": 28, "time": "19:11", "who": "ZY", "plat": "抖音", "theme": "星動營業中花絮", "url": "https://www.douyin.com/video/7690542235931509174"},
+ {"m": "Sep", "d": 27, "time": "19:56", "who": "ZY", "plat": "抖音", "theme": "學會閃身步並熟練運用", "url": "https://www.douyin.com/video/7690182641764883813"},
+ {"m": "Sep", "d": 24, "time": "18:10", "who": "ZY", "plat": "抖音", "theme": "holymoly 主題短片", "url": "https://www.douyin.com/video/7689042015807866865"},
+ {"m": "Sep", "d": 21, "time": "16:45", "who": "ZY", "plat": "抖音", "theme": "Nonchalant 練習室版", "url": "https://www.douyin.com/video/7687906939888594609"},
+ {"m": "Sep", "d": 20, "time": "19:27", "who": "ZY", "plat": "抖音", "theme": "天生刺蝟練習室版", "url": "https://www.douyin.com/video/7687577765642070769"},
+ {"m": "Sep", "d": 20, "time": "12:10", "who": "ZY", "plat": "抖音", "theme": "四小羊變四小鴨（共創）", "url": "https://www.douyin.com/video/7687465123031571839"},
+ {"m": "Sep", "d": 16, "time": "23:18", "who": "ZY", "plat": "抖音", "theme": "不如跳舞", "url": "https://www.douyin.com/video/7686152892068306138"},
+ {"m": "Sep", "d": 11, "time": "17:02", "who": "ZY", "plat": "抖音", "theme": "有人擋鏡頭", "url": "https://www.douyin.com/video/7684200401318874874"},
+ {"m": "Sep", "d": 10, "time": "10:00", "who": "ZY", "plat": "抖音", "theme": "成為麥吉麗品牌大使", "url": "https://www.douyin.com/video/7683469477018793401"},
+ {"m": "Sep", "d": 7, "time": "18:33", "who": "ZY", "plat": "抖音", "theme": "糖葫蘆加酸奶與陽光", "url": "https://www.douyin.com/video/7682739542763989435"},
+ {"m": "Sep", "d": 3, "time": "19:39", "who": "ZY", "plat": "抖音", "theme": "天生刺蝟舞蹈挑戰", "url": "https://www.douyin.com/video/7681272314537393273"},
+ {"m": "Sep", "d": 3, "time": "16:05", "who": "ZY", "plat": "抖音", "theme": "肌肉記憶", "url": "https://www.douyin.com/video/7681217203286461722"},
+ {"m": "Sep", "d": 1, "time": "19:16", "who": "ZY", "plat": "抖音", "theme": "九月第一天", "url": "https://www.douyin.com/video/7680524238809505521"},
+ {"m": "Aug", "d": 19, "time": "20:39", "who": "ZY", "plat": "抖音", "theme": "七夕主題短片", "url": "https://www.douyin.com/video/7675721396701582181"},
+ {"m": "Aug", "d": 14, "time": "19:44", "who": "ZY", "plat": "抖音", "theme": "吃宵夜", "url": "https://www.douyin.com/video/7673851754420696186"},
+ {"m": "Aug", "d": 9, "time": "15:19", "who": "ZY", "plat": "抖音", "theme": "瞄準", "url": "https://www.douyin.com/video/7671928079141740721"},
+ {"m": "Aug", "d": 6, "time": "18:01", "who": "ZY", "plat": "抖音", "theme": "煙花主題短片", "url": "https://www.douyin.com/video/7670856763483571065"},
+ {"m": "Jul", "d": 29, "time": "17:39", "who": "ZY", "plat": "抖音", "theme": "ke ke 淺跳手勢舞", "url": "https://www.douyin.com/video/7667882204237013745"},
+ {"m": "Jul", "d": 23, "time": "18:23", "who": "ZY", "plat": "抖音", "theme": "做遊戲", "url": "https://www.douyin.com/video/7665667036274673905"},
+ {"m": "Jul", "d": 21, "time": "18:03", "who": "ZY", "plat": "抖音", "theme": "泉州心動榜餐廳體驗", "url": "https://www.douyin.com/video/7664919844277603624"},
+ {"m": "Jul", "d": 20, "time": "19:55", "who": "ZY", "plat": "抖音", "theme": "回憶發條", "url": "https://www.douyin.com/video/7664577563687142841"},
+ {"m": "Jul", "d": 17, "time": "18:28", "who": "ZY", "plat": "抖音", "theme": "MAC544 凍檸紅茶唇膏", "url": "https://www.douyin.com/video/7663441798074181553"},
+ {"m": "Jul", "d": 15, "time": "11:36", "who": "ZY", "plat": "抖音", "theme": "別翻上一條", "url": "https://www.douyin.com/video/7662593532989404593"},
+ {"m": "Jul", "d": 6, "time": "13:19", "who": "ZY", "plat": "抖音", "theme": "答應你們的星動營業中短片", "url": "https://www.douyin.com/video/7659280199665704049"},
+ {"m": "Jul", "d": 4, "time": "15:56", "who": "ZY", "plat": "抖音", "theme": "課間十分鐘 7 月 5 日預告", "url": "https://www.douyin.com/video/7658578535229427387"},
+ {"m": "Dec", "d": 18, "time": "01:21", "who": "CY", "plat": "抖音", "theme": "葉靈風的心事", "url": "https://www.douyin.com/video/7720324352432464104"},
+ {"m": "Dec", "d": 17, "time": "17:41", "who": "CY", "plat": "抖音", "theme": "記憶力主題短片", "url": "https://www.douyin.com/video/7720205934144926656"},
+ {"m": "Dec", "d": 16, "time": "11:09", "who": "CY", "plat": "抖音", "theme": "人還是要多讀書", "url": "https://www.douyin.com/video/7719733831750470882"},
+ {"m": "Dec", "d": 13, "time": "23:25", "who": "CY", "plat": "抖音", "theme": "鳥妹跳舞", "url": "https://www.douyin.com/video/7718810224928677327"},
+ {"m": "Dec", "d": 12, "time": "10:25", "who": "CY", "plat": "抖音", "theme": "葉靈風的故事", "url": "https://www.douyin.com/video/7718238148732237410"},
+ {"m": "Dec", "d": 11, "time": "17:00", "who": "CY", "plat": "抖音", "theme": "東阿阿膠秋冬元氣直播預告", "url": "https://www.douyin.com/video/7717171327745251752"},
+ {"m": "Dec", "d": 10, "time": "18:05", "who": "CY", "plat": "抖音", "theme": "趕上北京初雪跳手勢舞", "url": "https://www.douyin.com/video/7717614438480238991"},
+ {"m": "Dec", "d": 8, "time": "11:00", "who": "CY", "plat": "抖音", "theme": "如夢", "url": "https://www.douyin.com/video/7716762760990796712"},
+ {"m": "Dec", "d": 6, "time": "18:59", "who": "CY", "plat": "抖音", "theme": "點到誰了", "url": "https://www.douyin.com/video/7716144000897419618"},
+ {"m": "Dec", "d": 4, "time": "18:24", "who": "CY", "plat": "抖音", "theme": "插兜女孩圖文帖", "url": "https://www.douyin.com/note/7715392824368664040"},
+ {"m": "Dec", "d": 3, "time": "18:35", "who": "CY", "plat": "抖音", "theme": "和花拍照", "url": "https://www.douyin.com/video/7715024500547464256"},
+ {"m": "Nov", "d": 21, "time": "21:23", "who": "CY", "plat": "抖音", "theme": "花束主題短片", "url": "https://www.douyin.com/video/7710614911416529512"},
+ {"m": "Nov", "d": 18, "time": "20:07", "who": "CY", "plat": "抖音", "theme": "仙姑造型", "url": "https://www.douyin.com/video/7709482039938195299"},
+ {"m": "Nov", "d": 13, "time": "19:13", "who": "CY", "plat": "抖音", "theme": "請不要闖入我的世界圖文帖", "url": "https://www.douyin.com/note/7707612750419803112"},
+ {"m": "Nov", "d": 10, "time": "13:24", "who": "CY", "plat": "抖音", "theme": "喵主題短片", "url": "https://www.douyin.com/video/7706409312491684928"},
+ {"m": "Nov", "d": 7, "time": "18:27", "who": "CY", "plat": "抖音", "theme": "看到這個視頻會幸福", "url": "https://www.douyin.com/video/7705374163750805160"},
+ {"m": "Nov", "d": 1, "time": "17:38", "who": "CY", "plat": "抖音", "theme": "忘記帶耳機（共創）", "url": "https://www.douyin.com/video/7703135217804990179"},
+ {"m": "Oct", "d": 31, "time": "10:29", "who": "CY", "plat": "抖音", "theme": "生日快樂", "url": "https://www.douyin.com/video/7702653377021143168"},
+ {"m": "Oct", "d": 30, "time": "11:01", "who": "CY", "plat": "抖音", "theme": "東阿阿膠遇元氣秋日代言人", "url": "https://www.douyin.com/video/7701942930660032064"},
+ {"m": "Oct", "d": 24, "time": "20:10", "who": "CY", "plat": "抖音", "theme": "蠟燭主題短片", "url": "https://www.douyin.com/video/7700205658721933032"},
+ {"m": "Oct", "d": 24, "time": "16:50", "who": "CY", "plat": "抖音", "theme": "光主題短片", "url": "https://www.douyin.com/video/7700154146133207650"},
+ {"m": "Oct", "d": 20, "time": "21:40", "who": "CY", "plat": "抖音", "theme": "早上壞", "url": "https://www.douyin.com/video/7698744530300408482"},
+ {"m": "Oct", "d": 18, "time": "10:59", "who": "CY", "plat": "抖音", "theme": "又見面了", "url": "https://www.douyin.com/video/7697837038380371227"},
+ {"m": "Oct", "d": 17, "time": "22:01", "who": "CY", "plat": "抖音", "theme": "下班舞", "url": "https://www.douyin.com/video/7697636645998808168"},
+ {"m": "Oct", "d": 13, "time": "17:47", "who": "CY", "plat": "抖音", "theme": "太帥了陳大人圖文帖", "url": "https://www.douyin.com/note/7696086707644530146"},
+ {"m": "Oct", "d": 7, "time": "14:13", "who": "CY", "plat": "抖音", "theme": "emoji 主題短片", "url": "https://www.douyin.com/video/7693805297295297122"},
+ {"m": "Oct", "d": 3, "time": "17:43", "who": "CY", "plat": "抖音", "theme": "網速真快", "url": "https://www.douyin.com/video/7692374977547036834"},
+ {"m": "Oct", "d": 1, "time": "13:59", "who": "CY", "plat": "抖音", "theme": "同手同腳", "url": "https://www.douyin.com/video/7691574945110125775"},
+ {"m": "Sep", "d": 25, "time": "11:38", "who": "CY", "plat": "抖音", "theme": "一步到位", "url": "https://www.douyin.com/video/7689312238334982543"},
+ {"m": "Sep", "d": 20, "time": "12:10", "who": "CY", "plat": "抖音", "theme": "四小羊變四小鴨（共創）", "url": "https://www.douyin.com/video/7687465123031571839"},
+ {"m": "Sep", "d": 20, "time": "11:00", "who": "CY", "plat": "抖音", "theme": "蘭蔻產品 VLOG", "url": "https://www.douyin.com/video/7686795401123814644"},
+ {"m": "Sep", "d": 17, "time": "15:13", "who": "CY", "plat": "抖音", "theme": "發送成功", "url": "https://www.douyin.com/video/7686398841151606947"},
+ {"m": "Sep", "d": 16, "time": "18:14", "who": "CY", "plat": "抖音", "theme": "跟隨瑤瑤", "url": "https://www.douyin.com/video/7686074406049749952"},
+ {"m": "Sep", "d": 14, "time": "19:03", "who": "CY", "plat": "抖音", "theme": "kiyomi 主題短片", "url": "https://www.douyin.com/video/7685345006013477236"},
+ {"m": "Sep", "d": 5, "time": "11:12", "who": "CY", "plat": "抖音", "theme": "是誰", "url": "https://www.douyin.com/video/7681883923320264931"},
+ {"m": "Sep", "d": 3, "time": "21:37", "who": "CY", "plat": "抖音", "theme": "喵變小了", "url": "https://www.douyin.com/video/7681302796893101007"},
+ {"m": "Sep", "d": 1, "time": "19:28", "who": "CY", "plat": "抖音", "theme": "簽鏡頭", "url": "https://www.douyin.com/video/7680527388611451087"},
+ {"m": "Aug", "d": 30, "time": "11:05", "who": "CY", "plat": "抖音", "theme": "咳嗽舞", "url": "https://www.douyin.com/video/7679655384545627432"},
+ {"m": "Aug", "d": 22, "time": "11:19", "who": "CY", "plat": "抖音", "theme": "cool 輸入法", "url": "https://www.douyin.com/video/7676690472052307956"},
+ {"m": "Aug", "d": 19, "time": "22:07", "who": "CY", "plat": "抖音", "theme": "花式過七夕", "url": "https://www.douyin.com/video/7675744148134180340"},
+ {"m": "Aug", "d": 14, "time": "17:46", "who": "CY", "plat": "抖音", "theme": "正在播放", "url": "https://www.douyin.com/video/7673821438097051712"},
+ {"m": "Aug", "d": 9, "time": "14:25", "who": "CY", "plat": "抖音", "theme": "遇到對手", "url": "https://www.douyin.com/video/7671914195466017186"},
+ {"m": "Aug", "d": 8, "time": "17:02", "who": "CY", "plat": "抖音", "theme": "快來加入隊伍", "url": "https://www.douyin.com/video/7671583619664667776"},
+ {"m": "Aug", "d": 6, "time": "10:40", "who": "CY", "plat": "抖音", "theme": "cool 一夏", "url": "https://www.douyin.com/video/7670589078387601891"},
+ {"m": "Aug", "d": 3, "time": "16:34", "who": "CY", "plat": "抖音", "theme": "約霍家主帶耙耙柑", "url": "https://www.douyin.com/video/7669721081884718179"},
+ {"m": "Aug", "d": 2, "time": "13:22", "who": "CY", "plat": "抖音", "theme": "good day", "url": "https://www.douyin.com/video/7669300429512437859"},
+ {"m": "Aug", "d": 1, "time": "15:52", "who": "CY", "plat": "抖音", "theme": "九門熱度破萬喜報", "url": "https://www.douyin.com/video/7668967850774519988"},
+ {"m": "Jul", "d": 30, "time": "09:33", "who": "CY", "plat": "抖音", "theme": "九門開門", "url": "https://www.douyin.com/video/7668128128543283939"},
+ {"m": "Jul", "d": 27, "time": "10:04", "who": "CY", "plat": "抖音", "theme": "霍家誰說了算", "url": "https://www.douyin.com/video/7667022860947609487"},
+ {"m": "Jul", "d": 15, "time": "20:12", "who": "CY", "plat": "抖音", "theme": "搞怪表情主題短片", "url": "https://www.douyin.com/video/7662726471635228815"},
+ {"m": "Jul", "d": 11, "time": "11:41", "who": "CY", "plat": "抖音", "theme": "成為蔓迪蓬鬆系列代言人", "url": "https://www.douyin.com/video/7660880016683691136"},
+ {"m": "Jul", "d": 5, "time": "18:12", "who": "CY", "plat": "抖音", "theme": "絕版的又一天", "url": "https://www.douyin.com/video/7658984681170222964"},
+ {"m": "Dec", "d": 17, "time": "", "who": "ZY", "plat": "小紅書", "theme": "♥️🖤🩵 國劇盛典造型（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6b2288070000000028021f20"},
+ {"m": "Dec", "d": 9, "time": "", "who": "ZY", "plat": "小紅書", "theme": "给我一首歌的时间🎼（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6b194d59000000001401ab1b"},
+ {"m": "Dec", "d": 7, "time": "", "who": "ZY", "plat": "小紅書", "theme": "吃糖葫芦之前还要念「咒语」", "url": "https://www.xiaohongshu.com/explore/6b169c0b000000000b03b2fb"},
+ {"m": "Nov", "d": 30, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🍁❄️🥶🍲☕️🐈 貓貓樂園日常", "url": "https://www.xiaohongshu.com/explore/6b0d6777000000002303db3a"},
+ {"m": "Nov", "d": 19, "time": "", "who": "ZY", "plat": "小紅書", "theme": "嘿，在想些什么？📚", "url": "https://www.xiaohongshu.com/explore/6afebb06000000001603e221"},
+ {"m": "Nov", "d": 17, "time": "", "who": "ZY", "plat": "小紅書", "theme": "你们知道的吧，还是最近🌝", "url": "https://www.xiaohongshu.com/explore/6afc384d000000001802c0a5"},
+ {"m": "Nov", "d": 14, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🤎「晚上见」", "url": "https://www.xiaohongshu.com/explore/6af80c8e000000002c00ddb6"},
+ {"m": "Nov", "d": 10, "time": "", "who": "ZY", "plat": "小紅書", "theme": "走起来就得洒脱🐎", "url": "https://www.xiaohongshu.com/explore/6af2f63c000000002c00ff95"},
+ {"m": "Nov", "d": 8, "time": "", "who": "ZY", "plat": "小紅書", "theme": "慢门流光📸 費加羅拍攝", "url": "https://www.xiaohongshu.com/explore/6af07161000000001b03399c"},
+ {"m": "Nov", "d": 7, "time": "", "who": "ZY", "plat": "小紅書", "theme": "小吃货上线啦🍖", "url": "https://www.xiaohongshu.com/explore/6aef05af000000001200e70b"},
+ {"m": "Nov", "d": 5, "time": "", "who": "ZY", "plat": "小紅書", "theme": "一闪而过的假期🤩", "url": "https://www.xiaohongshu.com/explore/6aec0e7d00000000190007df"},
+ {"m": "Nov", "d": 1, "time": "", "who": "ZY", "plat": "小紅書", "theme": "天凉了，记得加衣服哦🧣", "url": "https://www.xiaohongshu.com/explore/6ae749fe000000000602e8f0"},
+ {"m": "Oct", "d": 31, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🥰", "url": "https://www.xiaohongshu.com/explore/6ae5d4c1000000002301371a"},
+ {"m": "Oct", "d": 28, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🍂🌞 日常碎片", "url": "https://www.xiaohongshu.com/explore/6ae1c964000000002c00a1dd"},
+ {"m": "Oct", "d": 25, "time": "", "who": "ZY", "plat": "小紅書", "theme": "这是我最爱的六张🌝", "url": "https://www.xiaohongshu.com/explore/6ade1eb60000000033013532"},
+ {"m": "Oct", "d": 9, "time": "", "who": "ZY", "plat": "小紅書", "theme": "护肤碎碎念，解锁超能 buff（麥吉麗）", "url": "https://www.xiaohongshu.com/explore/6aaf5740000000002601d7c5"},
+ {"m": "Oct", "d": 7, "time": "", "who": "ZY", "plat": "小紅書", "theme": "翻一翻，诶，有库存💃 舞蹈", "url": "https://www.xiaohongshu.com/explore/6ac61f30000000001b023544"},
+ {"m": "Oct", "d": 4, "time": "", "who": "ZY", "plat": "小紅書", "theme": "和我一起🤤🍪🎧🥘（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6ac2307c0000000014032f08"},
+ {"m": "Sep", "d": 28, "time": "", "who": "ZY", "plat": "小紅書", "theme": "📷♥️ 雜誌拍攝", "url": "https://www.xiaohongshu.com/explore/6aba475d0000000015002cbd"},
+ {"m": "Sep", "d": 27, "time": "", "who": "ZY", "plat": "小紅書", "theme": "是这样嘛😏 閃身步", "url": "https://www.xiaohongshu.com/explore/6ab9044e0000000015003d2c"},
+ {"m": "Sep", "d": 21, "time": "", "who": "ZY", "plat": "小紅書", "theme": "看到啦👀 練習室", "url": "https://www.xiaohongshu.com/explore/6ab0eecc000000003400cefe"},
+ {"m": "Sep", "d": 20, "time": "", "who": "ZY", "plat": "小紅書", "theme": "早起护肤时间", "url": "https://www.xiaohongshu.com/explore/6aae970c000000002b01cc44"},
+ {"m": "Sep", "d": 19, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🦔 天生刺蝟練習室", "url": "https://www.xiaohongshu.com/explore/6aae87240000000029014126"},
+ {"m": "Sep", "d": 16, "time": "", "who": "ZY", "plat": "小紅書", "theme": "你们都喝了嘛🧋", "url": "https://www.xiaohongshu.com/explore/6aaa72bd00000000260304b8"},
+ {"m": "Sep", "d": 14, "time": "", "who": "ZY", "plat": "小紅書", "theme": "迎接新的一岁啦🎂 生日", "url": "https://www.xiaohongshu.com/explore/6aa7d28f000000000b03499c"},
+ {"m": "Sep", "d": 10, "time": "", "who": "ZY", "plat": "小紅書", "theme": "我的「超能」底气（麥吉麗大使）", "url": "https://www.xiaohongshu.com/explore/6aa11ad6000000002b01d50a"},
+ {"m": "Aug", "d": 31, "time": "", "who": "ZY", "plat": "小紅書", "theme": "最近🧩（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6a955e05000000002c03f41a"},
+ {"m": "Aug", "d": 30, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🦔 青春芒果夜", "url": "https://www.xiaohongshu.com/explore/6a93ac920000000025039129"},
+ {"m": "Aug", "d": 25, "time": "", "who": "ZY", "plat": "小紅書", "theme": "我的护发分享✨ 薇姿", "url": "https://www.xiaohongshu.com/explore/6a8d441a0000000016028769"},
+ {"m": "Aug", "d": 20, "time": "", "who": "ZY", "plat": "小紅書", "theme": "一些记录🧩咔嚓咔嚓📷", "url": "https://www.xiaohongshu.com/explore/6a86b0c0000000001603fa27"},
+ {"m": "Aug", "d": 2, "time": "", "who": "ZY", "plat": "小紅書", "theme": "去走走，去吹风，去感受夏🧊", "url": "https://www.xiaohongshu.com/explore/6a6edcbf000000002800bb8e"},
+ {"m": "Jul", "d": 29, "time": "", "who": "ZY", "plat": "小紅書", "theme": "怪洗脑的😬", "url": "https://www.xiaohongshu.com/explore/6a69ca700000000006011f5c"},
+ {"m": "Jul", "d": 25, "time": "", "who": "ZY", "plat": "小紅書", "theme": "eatttt…🍛🍮", "url": "https://www.xiaohongshu.com/explore/6a6497b8000000001303e92b"},
+ {"m": "Jul", "d": 23, "time": "", "who": "ZY", "plat": "小紅書", "theme": "一起来做游戏啊🎮", "url": "https://www.xiaohongshu.com/explore/6a61ed9e000000000a03b53a"},
+ {"m": "Jul", "d": 20, "time": "", "who": "ZY", "plat": "小紅書", "theme": "一些无法复刻的瞬间🤧", "url": "https://www.xiaohongshu.com/explore/6a5e09b3000000001b01ca8e"},
+ {"m": "Jul", "d": 18, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🍠🫶", "url": "https://www.xiaohongshu.com/explore/6a5b5916000000000f010f1e"},
+ {"m": "Jul", "d": 15, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🫰", "url": "https://www.xiaohongshu.com/explore/6a5700f700000000210223d1"},
+ {"m": "Jul", "d": 6, "time": "", "who": "ZY", "plat": "小紅書", "theme": "🩵", "url": "https://www.xiaohongshu.com/explore/6a4b3c15000000000803011e"},
+ {"m": "Jul", "d": 4, "time": "", "who": "ZY", "plat": "小紅書", "theme": "呀吼🩵", "url": "https://www.xiaohongshu.com/explore/6a48b786000000000702ff53"},
+ {"m": "Dec", "d": 16, "time": "", "who": "CY", "plat": "小紅書", "theme": "今天不是蜡笔小瑶的礼盒开箱 vlog（日期約，頁面顯示相對日期換算）（2天前）", "url": "https://www.xiaohongshu.com/explore/6b20dcd6000000001003f606"},
+ {"m": "Dec", "d": 15, "time": "", "who": "CY", "plat": "小紅書", "theme": "Life be alive（日期約，頁面顯示相對日期換算）（3天前）", "url": "https://www.xiaohongshu.com/explore/6b1ff131000000000b00532c"},
+ {"m": "Dec", "d": 13, "time": "", "who": "CY", "plat": "小紅書", "theme": "一些温柔的小光斑，落在下午（日期約，頁面顯示相對日期換算）（5天前）", "url": "https://www.xiaohongshu.com/explore/6b1d322c0000000014020074"},
+ {"m": "Dec", "d": 12, "time": "", "who": "CY", "plat": "小紅書", "theme": "爱笑的小鸟运气都不会太差🐦（日期約，頁面顯示相對日期換算）（編輯日期6天前）", "url": "https://www.xiaohongshu.com/explore/6b1b790b000000000b007609"},
+ {"m": "Dec", "d": 11, "time": "", "who": "CY", "plat": "小紅書", "theme": "冬天当然要和小呼窝在家啦（蒂佳婷）（日期約，頁面顯示相對日期換算）（7天前）", "url": "https://www.xiaohongshu.com/explore/6b193f77000000000202cf51"},
+ {"m": "Dec", "d": 2, "time": "", "who": "CY", "plat": "小紅書", "theme": "看我", "url": "https://www.xiaohongshu.com/explore/6b0fe080000000002703d745"},
+ {"m": "Nov", "d": 30, "time": "", "who": "CY", "plat": "小紅書", "theme": "是谁化的妆呢？好难猜呀😉", "url": "https://www.xiaohongshu.com/explore/6b0d542f000000002a02654a"},
+ {"m": "Nov", "d": 21, "time": "", "who": "CY", "plat": "小紅書", "theme": "今天不过冬🔅", "url": "https://www.xiaohongshu.com/explore/6b01aa32000000002203a4dd"},
+ {"m": "Nov", "d": 20, "time": "", "who": "CY", "plat": "小紅書", "theme": "软糯糯入冬~", "url": "https://www.xiaohongshu.com/explore/6afff422000000001603fdae"},
+ {"m": "Nov", "d": 17, "time": "", "who": "CY", "plat": "小紅書", "theme": "每天睁眼就是练，我练练不停歇🎤", "url": "https://www.xiaohongshu.com/explore/6afc33bd00000000220383e3"},
+ {"m": "Nov", "d": 10, "time": "", "who": "CY", "plat": "小紅書", "theme": "🐈‍⬛一会儿见~（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6af2fcc0000000002c00d51a"},
+ {"m": "Nov", "d": 6, "time": "", "who": "CY", "plat": "小紅書", "theme": "带妆15小时也能保持好状态（蒂佳婷）", "url": "https://www.xiaohongshu.com/explore/6aec73b7000000001f016d1d"},
+ {"m": "Oct", "d": 31, "time": "", "who": "CY", "plat": "小紅書", "theme": "向新一岁问好！生日", "url": "https://www.xiaohongshu.com/explore/6ae557ee0000000003014821"},
+ {"m": "Oct", "d": 27, "time": "", "who": "CY", "plat": "小紅書", "theme": "瑶的学化妆 vlog（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6adda8380000000033037fc0"},
+ {"m": "Oct", "d": 25, "time": "", "who": "CY", "plat": "小紅書", "theme": "在暗光呼吸🖤", "url": "https://www.xiaohongshu.com/explore/6ade0ce70000000033013f6b"},
+ {"m": "Oct", "d": 24, "time": "", "who": "CY", "plat": "小紅書", "theme": "此帖已被烛光照亮✨（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6adc6082000000002c0262c1"},
+ {"m": "Oct", "d": 17, "time": "", "who": "CY", "plat": "小紅書", "theme": "唱了耳机里的歌🎧", "url": "https://www.xiaohongshu.com/explore/6ad37478000000001a0272a7"},
+ {"m": "Oct", "d": 14, "time": "", "who": "CY", "plat": "小紅書", "theme": "水上遇江南🍃", "url": "https://www.xiaohongshu.com/explore/6acf498f0000000018028d27"},
+ {"m": "Oct", "d": 10, "time": "", "who": "CY", "plat": "小紅書", "theme": "鸭！是我呀！🦆🍎", "url": "https://www.xiaohongshu.com/explore/6ac942d9000000001b01f814"},
+ {"m": "Oct", "d": 8, "time": "", "who": "CY", "plat": "小紅書", "theme": "欢迎光临瑶的早餐厨房 vlog", "url": "https://www.xiaohongshu.com/explore/6ac77ba500000000150042eb"},
+ {"m": "Oct", "d": 1, "time": "", "who": "CY", "plat": "小紅書", "theme": "😁😳✌🏻😊 假期", "url": "https://www.xiaohongshu.com/explore/6abde3ef00000000150023cc"},
+ {"m": "Sep", "d": 27, "time": "", "who": "CY", "plat": "小紅書", "theme": "要和《我家那闺女》说再见啦", "url": "https://www.xiaohongshu.com/explore/6ab92190000000001402d50e"},
+ {"m": "Sep", "d": 26, "time": "", "who": "CY", "plat": "小紅書", "theme": "生成一顶「🌸」帽", "url": "https://www.xiaohongshu.com/explore/6ab69ce9000000001a027831"},
+ {"m": "Sep", "d": 24, "time": "", "who": "CY", "plat": "小紅書", "theme": "✌🏻➕👌🏻🟰🖐🏻", "url": "https://www.xiaohongshu.com/explore/6ab4bf17000000001802988a"},
+ {"m": "Sep", "d": 22, "time": "", "who": "CY", "plat": "小紅書", "theme": "山水藏意 清风入怀⛰️（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6ab27a9a0000000037038d8c"},
+ {"m": "Sep", "d": 20, "time": "", "who": "CY", "plat": "小紅書", "theme": "VLOG｜瑶在中国连轴转的天", "url": "https://www.xiaohongshu.com/explore/6aad1fab000000002601eb71"},
+ {"m": "Sep", "d": 15, "time": "", "who": "CY", "plat": "小紅書", "theme": "收录角色「李意迟」", "url": "https://www.xiaohongshu.com/explore/6aa856c6000000002601d87f"},
+ {"m": "Sep", "d": 12, "time": "", "who": "CY", "plat": "小紅書", "theme": "今天也和镜子打招呼了", "url": "https://www.xiaohongshu.com/explore/6aa4c3ae0000000026032c8b"},
+ {"m": "Sep", "d": 7, "time": "", "who": "CY", "plat": "小紅書", "theme": "猜你可能想看⬆️", "url": "https://www.xiaohongshu.com/explore/6a9ea56d0000000027017e77"},
+ {"m": "Sep", "d": 4, "time": "", "who": "CY", "plat": "小紅書", "theme": "丸子出现在了…头顶🍡", "url": "https://www.xiaohongshu.com/explore/6a9aa93700000000290199c7"},
+ {"m": "Sep", "d": 1, "time": "", "who": "CY", "plat": "小紅書", "theme": "捕捉一些开花时刻💐", "url": "https://www.xiaohongshu.com/explore/6a96a481000000000b03426e"},
+ {"m": "Aug", "d": 31, "time": "", "who": "CY", "plat": "小紅書", "theme": "(◍・ᴗ・◍)ゝ🌷", "url": "https://www.xiaohongshu.com/explore/6a955d41000000000502b7ec"},
+ {"m": "Aug", "d": 29, "time": "", "who": "CY", "plat": "小紅書", "theme": "😚✖️3 😃✖️1", "url": "https://www.xiaohongshu.com/explore/6a92ca810000000029029c32"},
+ {"m": "Aug", "d": 22, "time": "", "who": "CY", "plat": "小紅書", "theme": "（🕶️）（🕶️）TD（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6a89162b000000002b0240fe"},
+ {"m": "Aug", "d": 19, "time": "", "who": "CY", "plat": "小紅書", "theme": "和七仔们一起过七夕💓", "url": "https://www.xiaohongshu.com/explore/6a859f5f000000002701e8a0"},
+ {"m": "Aug", "d": 11, "time": "", "who": "CY", "plat": "小紅書", "theme": "似我鸭！不「瑶」开枪！", "url": "https://www.xiaohongshu.com/explore/6a7a99bb0000000033031008"},
+ {"m": "Aug", "d": 8, "time": "", "who": "CY", "plat": "小紅書", "theme": "所有人，退至我身后！", "url": "https://www.xiaohongshu.com/explore/6a76ef390000000028030b14"},
+ {"m": "Aug", "d": 8, "time": "", "who": "CY", "plat": "小紅書", "theme": "看我做咩呀🐑", "url": "https://www.xiaohongshu.com/explore/6a76a86d000000003302d871"},
+ {"m": "Aug", "d": 7, "time": "", "who": "CY", "plat": "小紅書", "theme": "左划一下切换场景🪄", "url": "https://www.xiaohongshu.com/explore/6a75799d000000003400fbe3"},
+ {"m": "Aug", "d": 6, "time": "", "who": "CY", "plat": "小紅書", "theme": "我 yao 更轻薄的夏天（樂而雅）", "url": "https://www.xiaohongshu.com/explore/6a72b867000000003301d470"},
+ {"m": "Aug", "d": 3, "time": "", "who": "CY", "plat": "小紅書", "theme": "被光环绕了💫（編輯日期）", "url": "https://www.xiaohongshu.com/explore/6a7034d4000000003300cd96"},
+ {"m": "Jul", "d": 31, "time": "", "who": "CY", "plat": "小紅書", "theme": "猜你想搜 宠物合照姿势参考📷", "url": "https://www.xiaohongshu.com/explore/6a6c87c20000000028031326"},
+ {"m": "Jul", "d": 30, "time": "", "who": "CY", "plat": "小紅書", "theme": "看到镜头要🤨☺️", "url": "https://www.xiaohongshu.com/explore/6a6b064c0000000033011e18"},
+ {"m": "Jul", "d": 29, "time": "", "who": "CY", "plat": "小紅書", "theme": "当夏💭", "url": "https://www.xiaohongshu.com/explore/6a69ac84000000001c00df06"},
+ {"m": "Jul", "d": 15, "time": "", "who": "CY", "plat": "小紅書", "theme": "呼啦呼啦🐱", "url": "https://www.xiaohongshu.com/explore/6a5777e2000000002103ee7a"},
+ {"m": "Jul", "d": 10, "time": "", "who": "CY", "plat": "小紅書", "theme": "轻松拥有高颅顶的秘诀⁉️（蔓迪）", "url": "https://www.xiaohongshu.com/explore/6a50cda2000000002101840e"},
+ {"m": "Jul", "d": 9, "time": "", "who": "CY", "plat": "小紅書", "theme": "嘟嘴怎么啦😬", "url": "https://www.xiaohongshu.com/explore/6a4f9ded0000000008026a5e"},
+ {"m": "Jul", "d": 6, "time": "", "who": "CY", "plat": "小紅書", "theme": "十一周年啦，谢谢我的七仔们", "url": "https://www.xiaohongshu.com/explore/6a4bb297000000000803ee7e"},
+ {"m": "Jul", "d": 5, "time": "", "who": "CY", "plat": "小紅書", "theme": "夏天☀️", "url": "https://www.xiaohongshu.com/explore/6a4a30520000000007029934"}
+];
+DATA.months.forEach(function(m){
+  m.days.forEach(function(d){
+    d.middle = middleItems(m.key, d);
+    d.hasEvent = d.middle.some(function(x){ return x.kind === "event"; });
+    d.hasMaybe = d.middle.some(function(x){ return x.kind === "maybe"; });
+  });
+});
+var state = {month:"Jul", q:"", onlyFilled:false, onlySame:false, postOnly:false, postWho:"all", postPlat:"all"};
+
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function hi(s){
+  var out = esc(s);
+  if (state.q){
+    var q = esc(state.q);
+    out = out.split(q).join("<mark>" + q + "</mark>");
+  }
+  return out;
+}
+function points(text){
+  if (!text) return '<span class="empty">—</span>';
+  var items = text.split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  return "<ul>" + items.map(function(s){
+    return "<li>" + hi(s.replace(/^[•·\-]\s*/,"")) + "</li>";
+  }).join("") + "</ul>";
+}
+function rawPostsFor(monthKey, d, who){
+  return POSTS.filter(function(p){
+    if (p.m!==monthKey || p.d!==d || p.who!==who) return false;
+    if (state.postWho!=="all" && p.who!==state.postWho) return false;
+    if (state.postPlat!=="all" && p.plat!==state.postPlat) return false;
+    return true;
+  });
+}
+function postsFor(monthKey, d, who){
+  return rawPostsFor(monthKey,d,who).filter(function(p){
+    return !state.q || (p.theme+p.plat+p.who+p.time).indexOf(state.q)!==-1;
+  });
+}
+function postsHtml(monthKey, d, who){
+  var ps = postsFor(monthKey,d,who);
+  if (!ps.length) return state.postOnly ? '<span class="empty">—</span>' : "";
+  return '<div class="posts' + (state.postOnly ? " only" : "") + '"><h4>發佈 · '+ps.length+' 條（已核實）</h4>' + ps.map(function(p){
+    return '<div class="post"><div class="post-meta"><span class="plat">'+p.plat+'</span>'+
+      '<time>'+(p.time||"時間未顯示")+'</time>'+
+      '<a href="'+p.url+'" target="_blank" rel="noopener">來源</a></div>'+
+      '<div>'+hi(p.theme)+'</div></div>';
+  }).join("") + "</div>";
+}
+function visibleMiddle(day){
+  return state.postOnly ?
+    day.middle.filter(function(x){ return x.category === "sync"; }) : day.middle;
+}
+function middleHtml(day){
+  var items = visibleMiddle(day);
+  if (!items.length) return '<span class="empty">—</span>';
+  return items.map(function(x){
+    return '<div class="middle-item '+x.kind+'"><strong>'+x.title+'</strong><p>'+hi(x.basis)+'</p></div>';
+  }).join("");
+}
+function dayCard(month, day){
+  var dt = new Date(2026, month.num - 1, day.d);
+  var wd = dt.getDay();
+  var mid = visibleMiddle(day);
+  var hasEvent = mid.some(function(x){ return x.kind === "event"; });
+  var hasMaybe = mid.some(function(x){ return x.kind === "maybe"; });
+  var html = '<article class="day' + (hasEvent ? " event-day" : hasMaybe ? " maybe-day" : "") +
+    '" id="day-' + month.key + "-" + day.d + '">';
+  html += '<div class="day-head"><span class="date">' + month.num + " 月 " + day.d + " 日" +
+    '<span class="wd' + (wd === 0 ? " sun" : "") + '">星期' + WD[wd] + "</span></span>";
+  if (hasEvent) html += '<span class="badge event">二人同場</span>';
+  if (hasMaybe) html += '<span class="badge maybe">可能同場／同時</span>';
+  if (day.note && !state.postOnly) html += '<span class="note">備註：' + hi(day.note) + "</span>";
+  html += "</div>";
+  html += '<div class="cols">' +
+    '<section class="col cy"><h3>CY · 個人</h3>' +
+      (state.postOnly ? "" : points(day.cy)) + postsHtml(month.key, day.d, "CY") + "</section>" +
+    '<section class="col mid"><h3>中間 · 同場／可能／同時</h3>' + middleHtml(day) + "</section>" +
+    '<section class="col zy"><h3>ZY · 個人</h3>' +
+      (state.postOnly ? "" : points(day.zy)) + postsHtml(month.key, day.d, "ZY") + "</section></div>";
+  return html + "</article>";
+}
+function matches(day, monthKey){
+  if (state.postOnly){
+    var shownPosts = postsFor(monthKey, day.d, "CY").concat(postsFor(monthKey, day.d, "ZY"));
+    if (!shownPosts.length) return false;
+    if (state.onlySame && !visibleMiddle(day).length) return false;
+    return true;
+  }
+  if (state.onlyFilled && !day.cy && !day.zy) return false;
+  if (state.onlySame && !day.middle.length) return false;
+  if (state.q){
+    var postHay = rawPostsFor(monthKey, day.d, "CY").concat(rawPostsFor(monthKey, day.d, "ZY"))
+      .map(function(p){ return p.theme + p.plat + p.who + p.time; }).join("\n");
+    var middleHay = day.middle.map(function(x){ return x.title + x.basis; }).join("\n");
+    var hay = day.cy + "\n" + day.zy + "\n" + day.note + "\n" + middleHay + "\n" + postHay;
+    if (hay.indexOf(state.q) === -1) return false;
+  }
+  return true;
+}
+function render(){
+  var list = document.getElementById("list");
+  var stats = document.getElementById("stats");
+  var searching = !!state.q;
+  var allView = searching || state.month === "ALL";
+  var months = allView ? DATA.months : DATA.months.filter(function(m){ return m.key === state.month; });
+  var html = "", shown = 0, filled = 0, event = 0, possible = 0, sync = 0;
+  months.forEach(function(m){
+    var days = m.days.filter(function(d){return matches(d,m.key);});
+    if (allView && days.length) html += '<h2 class="month-title">2026 年 ' + MONTH_NAMES[m.key] + "</h2>";
+    days.forEach(function(d){ html += dayCard(m, d); shown++; });
+    m.days.forEach(function(d){
+      if (d.cy || d.zy) filled++;
+      if (d.middle.some(function(x){ return x.kind === "event"; })) event++;
+      if (d.middle.some(function(x){ return x.kind === "maybe" && x.category === "venue"; })) possible++;
+      if (d.middle.some(function(x){ return x.category === "sync"; })) sync++;
+    });
+  });
+  if (!searching && (state.month === "Dec" || state.month === "ALL") && !state.onlySame && !state.postOnly){
+    DATA.extra.forEach(function(e){
+      html += '<article class="day"><div class="day-head"><span class="date">未標日期</span>' +
+        '<span class="note">原表列於 12 月 31 日之後</span></div>' +
+        '<div class="cols"><section class="col cy"><h3>CY · 個人</h3>' + points(e.cy) + "</section>" +
+        '<section class="col mid"><h3>中間 · 同場／可能／同時</h3><span class="empty">—</span></section>' +
+        '<section class="col zy"><h3>ZY · 個人</h3>' + points(e.zy) + "</section></div></article>";
+      shown++;
+    });
+  }
+  list.innerHTML = html || '<div class="none">' +
+    (state.postOnly ? "呢個平台／篩選下冇已核實 post" : "搵唔到符合嘅日子") +
+    '<br>試下改關鍵字或取消篩選</div>';
+  var scope = searching ? "搜尋全半年" : state.month === "ALL" ? "全部日子（7–12 月）" : MONTH_NAMES[state.month];
+  var postCount = POSTS.filter(function(p){
+    return (allView || p.m===state.month) &&
+      (state.postWho==="all"||p.who===state.postWho) &&
+      (state.postPlat==="all"||p.plat===state.postPlat) &&
+      (!state.q || (p.theme+p.plat+p.who+p.time).indexOf(state.q)!==-1);
+  }).length;
+  stats.innerHTML = scope + " · 已核實 post <b>" + postCount + "</b> 條 · <b>" + filled +
+    "</b> 日有行程 · 同場 <b>" + event + "</b> 日 · 可能同場 <b>" + possible +
+    "</b> 日 · 同時／接近發佈 <b>" + sync + "</b> 日 · 現顯示 <b>" + shown + "</b> 日" +
+    (state.postOnly ? " · <b>只睇發佈時間／主題</b>" : "");
+  document.querySelectorAll("#tabs button").forEach(function(b){
+    b.classList.toggle("on", !searching && b.dataset.month === state.month);
+  });
+  [["onlyFilled",state.onlyFilled],["onlySame",state.onlySame],["postOnly",state.postOnly]].forEach(function(pair){
+    var el = document.getElementById(pair[0]);
+    el.classList.toggle("on", pair[1]);
+    el.setAttribute("aria-pressed", pair[1] ? "true" : "false");
+  });
+  document.getElementById("onlyFilled").disabled = state.postOnly;
+  document.querySelectorAll("#postWho button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.who === state.postWho);
+  });
+  document.querySelectorAll("#postPlat button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.plat === state.postPlat);
+  });
+}
+
+var tabs = document.getElementById("tabs");
+[{key:"ALL",label:"全部日子"}].concat(DATA.months.map(function(m){
+  return {key:m.key,label:MONTH_NAMES[m.key]};
+})).forEach(function(m){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = m.label; b.dataset.month = m.key;
+  b.addEventListener("click", function(){
+    state.month = m.key; state.q = ""; document.getElementById("q").value = "";
+    render(); window.scrollTo({top:0});
+  });
+  tabs.appendChild(b);
+});
+document.getElementById("q").addEventListener("input", function(e){
+  state.q = e.target.value.trim(); render();
+});
+[["onlyFilled"],["onlySame"],["postOnly"]].forEach(function(pair){
+  var id = pair[0];
+  document.getElementById(id).addEventListener("click", function(){
+    state[id] = !state[id]; render();
+  });
+});
+document.getElementById("spot").addEventListener("click", function(e){
+  var jump = e.target.dataset && e.target.dataset.jump;
+  if (!jump) return;
+  var parts = jump.split("-");
+  state.month = parts[0]; state.q = ""; document.getElementById("q").value = "";
+  state.onlyFilled = false; state.onlySame = false; state.postOnly = false;
+  state.postWho = "all"; state.postPlat = "all";
+  render();
+  var el = document.getElementById("day-" + jump);
+  if (el){
+    el.scrollIntoView({behavior:"smooth", block:"center"});
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 2200);
+  }
+});
+document.getElementById("postWho").addEventListener("click",function(e){
+  var w=e.target.dataset&&e.target.dataset.who; if(!w)return; state.postWho=w; render();
+});
+document.getElementById("postPlat").addEventListener("click",function(e){
+  var w=e.target.dataset&&e.target.dataset.plat; if(!w)return;
+  state.postPlat=w; state.postOnly=true; render();
+});
+render();
+</script>
+</body>
+</html>
