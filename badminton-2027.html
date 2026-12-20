@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>志田千陽及 2027 羽毛球公開賽行事歷</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f6f8fa;color:#1f2328}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}h1{font-size:23px;margin:0 0 8px}.sub{color:#57606a;font-size:14px;line-height:1.6}
+.info{background:#fff7e6;border:1px solid #f0d48a;border-radius:12px;padding:14px;margin:14px 0;line-height:1.7;font-size:15px}
+.info b{color:#9a6700}.bar{position:sticky;top:0;background:#f6f8fa;padding:10px 16px;max-width:760px;margin:auto;z-index:2}
+input,select{width:100%;padding:11px;border:1px solid #d0d7de;border-radius:10px;font-size:16px;margin-bottom:8px;background:#fff}
+main{max-width:760px;margin:auto;padding:0 16px 40px}h2{font-size:18px;margin:24px 0 10px}
+.card{background:#fff;border:1px solid #d0d7de;border-radius:12px;padding:14px;margin:10px 0}
+.card.hk{border:2px solid #d1242f;background:#fff5f5}.card.confirmed{border:2px solid #0969da;background:#eef6ff}
+.date{font-weight:700;color:#0969da}.name{font-size:17px;font-weight:700;margin:4px 0}.en{color:#57606a;font-size:14px}
+.meta{margin-top:6px;font-size:14px;line-height:1.6}.badge{display:inline-block;background:#eef2f6;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600}
+.shida{margin-top:8px;background:#fff0f6;border-radius:8px;padding:8px 10px;font-size:14px}.shida b{color:#bf3989}
+.count{color:#57606a;font-size:14px}</style></head><body>
+<header><h1>🏸 志田千陽及 2027 羽毛球公開賽行事歷</h1>
+<div class="sub">2027 BWF World Tour 全部 36 站，按月份排列</div>
+<div class="info"><b>志田千陽</b><br>新搭檔：平本梨梨菜<br>已確認參賽：2027 Malaysia Open<br>其他站參賽未公布，本頁標示「參賽待公布」，不作假設<br>2027 年 1 月 4 日起採用新 3x15 計分制<br>奧運資格期：2027 年 5 月 3 日至 2028 年 4 月 30 日</div></header>
+<div class="bar"><input id="q" type="search" placeholder="搜尋賽事、城市或級別">
+<select id="f"><option value="">全部級別</option><option>Super 1000</option><option>Super 750</option><option>Super 500</option><option>Super 300</option><option>Super 100</option><option>Finals</option></select>
+<div class="count" id="count"></div></div><main id="list"></main>
+<script>
+const D=[["Malaysia Open", "馬來西亞公開賽", "2027-01-21", "2027-01-31", "Kuala Lumpur 吉隆坡", "Super 1000", 1], ["India Open", "印度公開賽", "2027-02-02", "2027-02-07", "Delhi 德里", "Super 750", 0], ["Indonesia Masters", "印尼大師賽", "2027-02-09", "2027-02-14", "Jakarta 雅加達", "Super 500", 0], ["Thailand Masters", "泰國大師賽", "2027-02-16", "2027-02-21", "Bangkok 曼谷", "Super 300", 0], ["German Open", "德國公開賽", "2027-02-23", "2027-02-28", "Mulheim 米爾海姆", "Super 500", 0], ["All England Open", "全英公開賽", "2027-03-04", "2027-03-14", "Birmingham 伯明翰", "Super 1000", 0], ["Swiss Open", "瑞士公開賽", "2027-03-16", "2027-03-21", "Basel 巴塞爾", "Super 300", 0], ["Orleans Masters", "奧爾良大師賽", "2027-03-23", "2027-03-28", "Orleans 奧爾良", "Super 300", 0], ["Philippine Open", "菲律賓公開賽", "2027-04-13", "2027-04-18", "Manila 馬尼拉", "Super 100", 0], ["Taipei Open", "台北公開賽", "2027-05-04", "2027-05-09", "Taipei 台北", "Super 300", 0], ["Korea Open", "韓國公開賽", "2027-05-11", "2027-05-16", "待公布", "Super 500", 0], ["Hong Kong Open", "香港公開賽", "2027-05-18", "2027-05-23", "Hong Kong 香港", "Super 750", 0], ["Indonesia Open", "印尼公開賽", "2027-05-27", "2027-06-06", "Jakarta 雅加達", "Super 1000", 0], ["Singapore Open", "新加坡公開賽", "2027-06-08", "2027-06-13", "Singapore 新加坡", "Super 500", 0], ["Vietnam Open", "越南公開賽", "2027-06-15", "2027-06-20", "Ho Chi Minh City 胡志明市", "Super 100", 0], ["China S100", "中國 Super 100", "2027-06-22", "2027-06-27", "待公布", "Super 100", 0], ["Canada Open", "加拿大公開賽", "2027-06-29", "2027-07-04", "待公布", "Super 300", 0], ["US Open", "美國公開賽", "2027-07-06", "2027-07-11", "Los Angeles 洛杉磯", "Super 300", 0], ["Syed Modi India International", "印度國際賽", "2027-07-27", "2027-08-01", "Lucknow 勒克瑙", "Super 100", 0], ["Thailand Open", "泰國公開賽", "2027-08-10", "2027-08-15", "Bangkok 曼谷", "Super 500", 0], ["Malaysia Masters", "馬來西亞大師賽", "2027-08-17", "2027-08-22", "Kuala Lumpur 吉隆坡", "Super 500", 0], ["Japan Open", "日本公開賽", "2027-08-24", "2027-08-29", "Tokyo 東京", "Super 750", 0], ["China Open", "中國公開賽", "2027-09-02", "2027-09-12", "Chengdu 成都", "Super 1000", 0], ["Kaohsiung Masters", "高雄大師賽", "2027-09-14", "2027-09-19", "Kaohsiung 高雄", "Super 100", 0], ["Arctic Open", "北極公開賽", "2027-09-28", "2027-10-03", "Vantaa 萬塔", "Super 500", 0], ["French Open", "法國公開賽", "2027-10-05", "2027-10-10", "Paris 巴黎", "Super 750", 0], ["Denmark Open", "丹麥公開賽", "2027-10-14", "2027-10-24", "Odense 奧登塞", "Super 1000", 0], ["Malaysia S100", "馬來西亞 Super 100", "2027-10-19", "2027-10-24", "待公布", "Super 100", 0], ["Hylo Open", "Hylo 公開賽", "2027-10-26", "2027-10-31", "Saarbrucken 薩爾布呂肯", "Super 300", 0], ["China Masters", "中國大師賽", "2027-11-02", "2027-11-07", "Shenzhen 深圳", "Super 750", 0], ["Kumamoto Masters", "熊本大師賽", "2027-11-09", "2027-11-14", "Kumamoto 熊本", "Super 500", 0], ["Australian Open", "澳洲公開賽", "2027-11-16", "2027-11-21", "Sydney 悉尼", "Super 500", 0], ["Macau Open", "澳門公開賽", "2027-11-23", "2027-11-28", "Macau 澳門", "Super 300", 0], ["Indonesia S100 (1)", "印尼 Super 100（一）", "2027-11-30", "2027-12-05", "待公布", "Super 100", 0], ["World Tour Finals", "世界巡迴賽總決賽", "2027-12-01", "2027-12-05", "待公布", "Finals", 0], ["Indonesia S100 (2)", "印尼 Super 100（二）", "2027-12-07", "2027-12-12", "待公布", "Super 100", 0]];
+const months=["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+function fmt(s){const d=new Date(s+"T00:00:00");return (d.getMonth()+1)+"月"+d.getDate()+"日"}
+function render(){const q=document.getElementById('q').value.trim().toLowerCase(),f=document.getElementById('f').value;
+let out='',cur=0,n=0;
+D.forEach(x=>{const[en,zh,a,b,city,lv,conf]=x;
+if(f&&lv!==f)return; if(q&&!(en+zh+city+lv).toLowerCase().includes(q))return; n++;
+const m=+a.slice(5,7); if(m!==cur){cur=m;out+="<h2>2027 年 "+months[m-1]+"</h2>"}
+const hk=en==="Hong Kong Open";
+out+='<div class="card'+(hk?' hk':'')+(conf?' confirmed':'')+'"><div class="date">'+fmt(a)+" – "+fmt(b)+'</div><div class="name">'+zh+(hk?' 🇭🇰':'')+'</div><div class="en">'+en+'</div><div class="meta"><span class="badge">'+lv+'</span>　📍 '+city+'</div><div class="shida"><b>志田千陽／平本梨梨菜：</b>'+(conf?'✅ 已確認參賽':'參賽待公布')+'</div></div>'});
+document.getElementById('list').innerHTML=out||'<p>沒有符合條件的賽事</p>';
+document.getElementById('count').textContent="顯示 "+n+" / 36 站"}
+document.getElementById('q').oninput=render;document.getElementById('f').onchange=render;render();
+</script></body></html>
