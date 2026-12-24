@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>信用卡里數比較</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#eef0f3;
+    --ink:#171a1f; --muted:#5d6672; --line:#dde1e7;
+    --red:#d40000; --red-ink:#b80000; --red-bg:#ffe3e3; --red-ring:#f3a3a3;
+    --chip:#ffffff; --chip-on:#171a1f; --chip-on-ink:#ffffff;
+    --head-bg:#171a1f; --head-ink:#ffffff;
+    --shadow:0 1px 2px rgba(20,24,32,.06),0 8px 24px rgba(20,24,32,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101216; --surface:#1a1d23; --surface2:#23262e;
+      --ink:#f2f3f5; --muted:#a7aeb9; --line:#2e323b;
+      --red:#ff4d4d; --red-ink:#ff8a8a; --red-bg:#4a1414; --red-ring:#8c2b2b;
+      --chip:#1a1d23; --chip-on:#f2f3f5; --chip-on-ink:#171a1f;
+      --head-bg:#262a32; --head-ink:#ffffff;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  main{max-width:920px;margin:0 auto;padding:18px 14px 40px}
+  @media(min-width:720px){ main{padding:28px 24px 56px} }
+
+  /* ---- search (top) ---- */
+  .searchwrap{position:relative}
+  .searchwrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+  #q{
+    width:100%;min-height:52px;padding:12px 48px 12px 44px;
+    font:inherit;font-size:16px;color:var(--ink);
+    background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);outline:none;appearance:none;
+  }
+  #q::placeholder{color:var(--muted)}
+  #q:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-bg)}
+  #clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border:0;border-radius:10px;background:transparent;
+    color:var(--muted);font-size:20px;line-height:1;cursor:pointer;display:none;
+  }
+  #clear.show{display:block}
+
+  /* ---- categories (middle) ---- */
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .cat{
+    min-height:38px;padding:7px 15px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:14.5px;font-weight:500;color:var(--ink);
+    background:var(--chip);border:1.5px solid var(--line);transition:background .15s,color .15s,border-color .15s;
+  }
+  .cat:hover{border-color:var(--muted)}
+  .cat[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on);font-weight:700}
+  .cat .n{font-size:12px;opacity:.55;margin-left:4px;font-variant-numeric:tabular-nums}
+
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:12px 2px 10px;font-size:13.5px;color:var(--muted)}
+  .meta .unit b{color:var(--ink)}
+  .legend{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:16px;height:16px;border-radius:4px;background:var(--red-bg);border:1.5px solid var(--red-ring);display:inline-block}
+  .meta .count{margin-left:auto;font-variant-numeric:tabular-nums}
+
+  /* ---- table (below) ---- */
+  .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c-name{width:26%}
+  col.c-num{width:14.8%}
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:var(--head-bg);color:var(--head-ink);
+    font-size:11.5px;font-weight:700;line-height:1.25;
+    padding:10px 2px;text-align:center;vertical-align:middle;word-break:normal;
+  }
+  thead .short{display:none}
+  @media(max-width:719px){
+    thead .full{display:none}
+    thead .short{display:inline}
+    thead th{font-size:11px}
+  }
+  thead th:first-child{text-align:left;padding-left:12px}
+  tbody th,tbody td{border-top:1px solid var(--line);vertical-align:middle}
+  tbody tr:first-child th,tbody tr:first-child td{border-top:0}
+  tbody th{
+    text-align:left;font-weight:500;font-size:13.5px;line-height:1.35;
+    padding:10px 6px 10px 12px;word-break:break-word;
+  }
+  tbody th .tag{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
+  tbody td{
+    text-align:center;font-size:14px;padding:10px 1px;
+    font-variant-numeric:tabular-nums;
+  }
+  tbody td .val{white-space:nowrap}
+  tbody td sup.marks, tbody th sup.marks{white-space:nowrap}
+  tbody td.none{color:var(--muted)}
+  tbody td.best{
+    background:var(--red-bg);color:var(--red-ink);font-weight:900;
+    box-shadow:inset 0 0 0 1.5px var(--red-ring);
+  }
+  tbody td.best .val{border-bottom:2px solid var(--red)}
+  sup a{
+    color:var(--red);text-decoration:none;font-weight:700;font-size:11px;
+    padding:6px 1px;margin:-6px 0;display:inline-block;
+  }
+  @media(min-width:720px){
+    thead th{font-size:14px;padding:13px 8px}
+    thead th:first-child{padding-left:18px}
+    tbody th{font-size:15px;padding:12px 10px 12px 18px}
+    tbody td{font-size:16px;padding:12px 6px}
+    col.c-name{width:34%} col.c-num{width:13.2%}
+  }
+  .empty{display:none;padding:36px 20px;text-align:center;color:var(--muted);font-size:15px}
+  .empty.show{display:block}
+  .empty button{
+    margin-top:12px;min-height:40px;padding:8px 18px;border-radius:999px;cursor:pointer;
+    font:inherit;font-size:14px;font-weight:700;color:var(--chip-on-ink);
+    background:var(--chip-on);border:0;
+  }
+
+  /* ---- remarks (under table) ---- */
+  .remarks{margin-top:26px}
+  .remarks h2{font-size:17px;font-weight:900;margin:0 2px 10px}
+  .remarks ol{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .remarks li{
+    display:flex;gap:10px;padding:11px 14px;font-size:13.5px;line-height:1.65;
+    border-top:1px solid var(--line);scroll-margin-top:16px;
+  }
+  .remarks li:first-child{border-top:0}
+  .remarks li:target{background:var(--red-bg)}
+  .remarks .mk{flex:0 0 20px;text-align:center;font-weight:900;color:var(--red)}
+  .remarks .mk.plain{color:var(--muted);font-weight:700}
+  @media(min-width:720px){ .remarks li{font-size:14.5px;padding:13px 18px} }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 上方：search -->
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="q" type="search" placeholder="搜尋類別或商戶" aria-label="搜尋類別或商戶" autocomplete="off">
+    <button id="clear" type="button" aria-label="清除搜尋">×</button>
+  </div>
+
+  <!-- 中間：分類 -->
+  <nav class="cats" id="cats" aria-label="分類篩選"></nav>
+
+  <div class="meta">
+    <span class="unit">單位：<b>HK$／里</b>，數字越低越抵（積分有效期除外）</span>
+    <span class="legend"><span class="swatch" aria-hidden="true"></span>紅色＝該行最抵</span>
+    <span>數字旁 a–r＝備註，點按查看</span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- 下方：table -->
+  <div class="tablecard">
+    <table aria-label="信用卡每里成本比較">
+      <colgroup>
+        <col class="c-name"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">類別／商戶</th>
+          <th scope="col">Pulse</th>
+          <th scope="col">Every<wbr>Mile</th>
+          <th scope="col"><span class="full">Visa Signature</span><span class="short">Visa Sig.</span></th>
+          <th scope="col">Premier</th>
+          <th scope="col">DBS Black</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty">
+      沒有符合的類別或商戶。
+      <br><button type="button" id="reset">顯示全部</button>
+    </div>
+  </div>
+
+  <!-- table 下：remark details -->
+  <section class="remarks" aria-label="備註">
+    <h2>備註</h2>
+    <ol>
+      <li id="remark-a"><span class="mk">a</span><span>FWC 金鵬俱樂部：2026 年 12 月 1 日至 31 日，滙豐獎賞錢兌換 FWC 積分額外 30%；EveryMile 每 $1 獎賞錢合共換 26 分，其他合資格滙豐卡換 13 分。只適用於首 $1,500 獎賞錢；額外積分於 2027 年 2 月 28 日或之前入賬，基本積分轉入最長約兩星期。</span></li>
+      <li id="remark-b"><span class="mk">b</span><span>南航明珠俱樂部：2026 年 12 月 1 日至 31 日，滙豐獎賞錢兌換南航里數額外 30%；EveryMile 每 $1 獎賞錢合共換 26 里。只適用於首 $3,000 獎賞錢。</span></li>
+      <li id="remark-c"><span class="mk">c</span><span>Asia Miles：國泰夥伴獎勵香港至東京經濟艙將由 17,500 里升至 21,000 里；須於 2027 年 1 月 4 日 23:59 前出票，才可使用舊價。</span></li>
+      <li id="remark-d"><span class="mk">d</span><span>EveryMile 外幣簽賬：推廣至 2026 年 12 月 31 日，須先登記；每階段外幣簽賬滿 HK$12,000 先算 HK$2／里，合資格簽賬上限 HK$15,000。</span></li>
+      <li id="remark-e"><span class="mk">e</span><span>DBS Black 外幣簽賬：須先登記及當月總簽賬滿 HK$20,000，先算 HK$2／里；未滿門檻為 HK$4／里。</span></li>
+      <li id="remark-f"><span class="mk">f</span><span>Pulse 內地餐飲：須於簽賬前登記；每月內地合資格總簽賬滿 HK$1,200，餐飲部分先算 HK$0.68／里，每月額外獎賞錢上限 $80，推廣至 2026 年 12 月 31 日；未滿門檻為 HK$1.14／里。</span></li>
+      <li id="remark-g"><span class="mk">g</span><span>Pulse 內地及澳門流動支付：2026 年 7 月 1 日至 12 月 31 日額外 2%，只計首 HK$80,000 合資格簽賬；2027 年 1 月 1 日起額外 2.6%，須先登記，每月合資格簽賬滿人民幣 3,000 元後，其後簽賬先算額外回贈，每月上限 $100 獎賞錢。</span></li>
+      <li id="remark-h"><span class="mk">h</span><span>Deliveroo／foodpanda：須被銀行歸類為本地食肆商戶編號，Visa Signature 才有 HK$3.13／里；如歸類為一般網購，則為 HK$12.5／里。</span></li>
+      <li id="remark-i"><span class="mk">i</span><span>指定購物商戶：指賞購物名單，包括 AEON、APITA、UNY、HKTVmall、M&amp;S、崇光、永安、千色 Citistore、一田、city'super、LOG-ON、UNIQLO、GU、DECATHLON、ZALORA 及指定書店／美容保健商戶；百貨專櫃及特賣場一般不計，名單外商戶不享 HK$3.13／里。</span></li>
+      <li id="remark-j"><span class="mk">j</span><span>超市：百佳及 759 屬賞家居；惠康不在名單；EveryMile 本地超市只得 HK$12.5／里。</span></li>
+      <li id="remark-k"><span class="mk">k</span><span>外幣及港幣結算：Pulse 人民幣簽賬免外幣手續費；EveryMile、Visa Signature、Premier 及 DBS Black 外幣簽賬另收 1.95%。海外商戶如以港幣付款，不屬賞世界及海外簽賬，另可能收 1% 跨境港幣手續費。</span></li>
+      <li id="remark-l"><span class="mk">l</span><span>PayMe：自 2025 年 7 月 1 日起，所有滙豐信用卡增值 PayMe 均無獎賞錢或里數；DBS Black 增值另收 1.2% 手續費。</span></li>
+      <li id="remark-m"><span class="mk">m</span><span>DBS Black 電子錢包及八達通：支付寶HK／WeChat Pay HK 增值或商戶付款為 HK$6／里，八達通自動增值為 HK$12／里；電子錢包及八達通每月合計首 HK$5,000 先計里數，超出部分不計，並須留意平台手續費。</span></li>
+      <li id="remark-n"><span class="mk">n</span><span>支付寶HK繳費：如經支付寶HK繳交政府及生活賬單，銀聯信用卡手續費 0.4%，一般 Visa／Mastercard 可達 1.5% 至 2%；繳費前應先比較手續費與回贈。</span></li>
+      <li id="remark-o"><span class="mk">o</span><span>提醒：多項里數及支付優惠於 2026 年 12 月 31 日截止；兌換 FWC 或南航前應先確認獎勵機位，避免里數轉出後不能取消。</span></li>
+      <li id="remark-p"><span class="mk">p</span><span>海外註冊商戶港幣交易：DBS Black 無分，不計 DBS$／里數，並另收 1% 跨境港幣手續費；滙豐卡仍有基本／一般回贈，但不屬「賞世界」及海外簽賬推廣，Visa／Mastercard 另收 1% 跨境港幣手續費。例子包括 Agoda、Airbnb、App Store、Uber、Netflix 等以港幣付款，或海外實體店選港幣結算；應改選外幣結算。</span></li>
+      <li id="remark-q"><span class="mk">q</span><span>Apple Pay：本身無額外里數，按綁定信用卡及實際商戶類別計算，與實體卡付款相同；表中為本地一般商戶，本地食肆／指定購物商戶用 Visa Signature 仍為 HK$3.13／里。DBS Black 經 Apple Pay 付款不計入電子錢包每月首 HK$5,000 上限；增值 PayMe／電子錢包不屬 Apple Pay 商戶付款，仍按該行計算。</span></li>
+      <li id="remark-r"><span class="mk">r</span><span>Keeta：屬香港本地商戶，港幣付款無跨境港幣手續費，DBS Black 仍為 HK$6／里；Visa Signature 須被歸類為本地食肆商戶編號才有 HK$3.13／里，否則為 HK$12.5／里。</span></li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+// [分類, 類別／商戶, Pulse, EveryMile, Visa Signature, Premier, DBS Black, 最抵欄索引, 類別標記]
+// 數字後以 | 加 remark 字母，例如 "2|dk" 表示備註 d 及 k
+var ROWS = [
+  ["本地","本地一般簽賬","12.5","5","12.5","12.5","6",[1]],
+  ["餐飲","Dinner／Restaurant 本地食肆","12.5","5","3.13","12.5","6",[2]],
+  ["購物","Shopping 本地指定購物商戶","12.5","5","3.13|i","12.5","6",[2]],
+  ["網上","本地網上簽賬","12.5","5","12.5","12.5","6",[1]],
+  ["海外","外幣簽賬","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
+  ["海外","海外註冊商戶港幣交易（DBS 無分）","12.5|p","5|p","12.5|p","12.5|p","無|p",[1]],
+  ["深圳","深圳餐飲","0.68|fgk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
+  ["深圳","深圳購物","1.14|gk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
+  ["旅遊","Agoda／Expedia／Zuji 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
+  ["網上","Taobao／拼多多人民幣付款","1.14|gk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
+  ["購物","HKTVmall／Uniqlo／M&S","12.5","5","3.13|i","12.5","6",[2]],
+  ["購物","Pull & Bear","12.5","5","12.5|i","12.5","6",[1]],
+  ["網上","Amazon／Apple 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
+  ["餐飲","Deliveroo／foodpanda","12.5","5","3.13|h","12.5","6",[2]],
+  ["餐飲","Keeta 外賣","12.5","5","3.13|hr","12.5","6|r",[2]],
+  ["旅遊","Airline 航空公司外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
+  ["旅遊","Hotels.com／Trip.com 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
+  ["旅遊","Klook／KKday","12.5","2","3.13","12.5","6",[1]],
+  ["超市","百佳／759 阿信屋","12.5","12.5|j","3.13|j","12.5","6",[2]],
+  ["超市","惠康","12.5","12.5|j","12.5|j","12.5","6",[4]],
+  ["超市","APITA／AEON","12.5","12.5|j","3.13|ij","12.5","6",[2]],
+  ["繳費","自動轉賬","12.5","12.5","12.5","12.5","6",[4]],
+  ["繳費","網上繳費賬單","12.5|n","12.5|n","12.5|n","12.5|n","無|n",[0,1,2,3]],
+  ["繳費","八達通自動增值","12.5","12.5","12.5","12.5","12|m",[4]],
+  ["分期","本地商戶分期","12.5","5","3.13","12.5","12",[2]],
+  ["分期","海外商戶分期","2.08|k","2|dk","1.39|k","2.08|k","12|k",[2]],
+  ["流動支付","Apple Pay（本地一般商戶）","12.5|q","5|q","12.5|q","12.5|q","6|q",[1]],
+  ["電子錢包","PayMe 增值","無|l","無|l","無|l","無|l","6|lm",[4]],
+  ["電子錢包","支付寶HK／WeChat Pay HK 商戶付款","無","無","無","無","6|m",[4]],
+  ["積分","積分有效期／兌換","1–2年|abc","1–2年|abc","1–2年|abc","最長3年|abc","永不過期|c",[4],"o"]
+];
+var CARDS = ["Pulse","EveryMile","Visa Signature","Premier","DBS Black"];
+
+var activeCat = "全部";
+var tbody = document.getElementById("tbody");
+var catsEl = document.getElementById("cats");
+var qEl = document.getElementById("q");
+var clearEl = document.getElementById("clear");
+var countEl = document.getElementById("count");
+var emptyEl = document.getElementById("empty");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+// 數字旁 a、b、c remark 標記 -> 連結至下方 remark details
+function marksHTML(marks){
+  if(!marks) return "";
+  var links = marks.split("").map(function(m){
+    return '<a href="#remark-'+m+'" aria-label="查看備註 '+m+'">'+m+'</a>';
+  }).join("");
+  return '<wbr><sup class="marks">'+links+'</sup>';
+}
+function cellHTML(v){
+  var p = v.split("|");
+  return '<span class="val">'+esc(p[0])+'</span>'+marksHTML(p[1]);
+}
+
+function render(){
+  var q = qEl.value.trim().toLowerCase();
+  var html = "", shown = 0;
+  ROWS.forEach(function(r){
+    if(activeCat !== "全部" && r[0] !== activeCat) return;
+    if(q && (r[0]+" "+r[1]).toLowerCase().indexOf(q) === -1) return;
+    shown++;
+    html += '<tr><th scope="row">'+esc(r[1])+marksHTML(r[8])+'<span class="tag">'+esc(r[0])+'</span></th>';
+    for(var i=0;i<5;i++){
+      var v = r[2+i], clean = v.split("|")[0], best = r[7].indexOf(i) !== -1;
+      html += '<td class="'+(best?"best":(clean==="無"?"none":""))+'"'
+            + (best ? ' aria-label="'+CARDS[i]+' '+esc(clean)+'，最抵"' : '')
+            + '>'+cellHTML(v)+'</td>';
+    }
+    html += '</tr>';
+  });
+  tbody.innerHTML = html;
+  emptyEl.classList.toggle("show", shown === 0);
+  countEl.textContent = "顯示 " + shown + " / " + ROWS.length + " 項";
+  clearEl.classList.toggle("show", qEl.value.length > 0);
+}
+
+// 分類按鈕（中間）
+var catNames = ["全部"];
+ROWS.forEach(function(r){ if(catNames.indexOf(r[0]) === -1) catNames.push(r[0]); });
+catNames.forEach(function(c){
+  var n = c === "全部" ? ROWS.length : ROWS.filter(function(r){return r[0]===c;}).length;
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "cat"; b.dataset.cat = c;
+  b.setAttribute("aria-pressed", c === activeCat ? "true" : "false");
+  b.innerHTML = esc(c) + '<span class="n">' + n + '</span>';
+  b.addEventListener("click", function(){
+    activeCat = c;
+    catsEl.querySelectorAll(".cat").forEach(function(x){
+      x.setAttribute("aria-pressed", x.dataset.cat === c ? "true" : "false");
+    });
+    render();
+  });
+  catsEl.appendChild(b);
+});
+
+qEl.addEventListener("input", render);
+clearEl.addEventListener("click", function(){ qEl.value = ""; render(); qEl.focus(); });
+document.getElementById("reset").addEventListener("click", function(){
+  qEl.value = ""; activeCat = "全部";
+  catsEl.querySelectorAll(".cat").forEach(function(x){
+    x.setAttribute("aria-pressed", x.dataset.cat === "全部" ? "true" : "false");
+  });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
