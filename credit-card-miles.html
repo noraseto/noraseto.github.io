@@ -75,6 +75,18 @@
   .swatch{width:16px;height:16px;border-radius:4px;background:var(--red-bg);border:1.5px solid var(--red-ring);display:inline-block}
   .meta .count{margin-left:auto;font-variant-numeric:tabular-nums}
 
+  .basis{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;
+    margin:2px 0 12px;padding:12px 14px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);font-size:13.5px;line-height:1.55;color:var(--muted);
+  }
+  .basis-title{font-weight:900;color:var(--ink);white-space:nowrap}
+  .basis-title a{color:var(--red);font-weight:700;text-decoration:none}
+  .basis ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+  .basis b{color:var(--ink)}
+  .basis .warn{color:var(--red-ink);font-weight:700}
+
   /* ---- table (below) ---- */
   .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -162,8 +174,20 @@
   <div class="meta">
     <span class="unit">單位：<b>HK$／里</b>，數字越低越抵（積分有效期除外）</span>
     <span class="legend"><span class="swatch" aria-hidden="true"></span>紅色＝該行最抵</span>
-    <span>數字旁 a–r＝備註，點按查看</span>
+    <span>數字旁 a–s＝備註，點按查看</span>
+    <span>資料日期：2026 年 12 月 26 日</span>
     <span class="count" id="count"></span>
+  </div>
+
+  <div class="basis" aria-label="兌換基準">
+    <span class="basis-title">兌換基準 <a href="#remark-s" aria-label="查看備註 s">s</a></span>
+    <ul>
+      <li><b>EveryMile</b> $1 獎賞錢（RC）＝ 20 里</li>
+      <li><b>Pulse／Visa Signature</b> $1 RC ＝ 10 里（Asia Miles／南航／FWC；不可兌 Avios）</li>
+      <li><b>Premier</b> 表中按 Avios／KrisFlyer $1 RC ＝ 15 里</li>
+      <li class="warn">不可跨卡合併 RC</li>
+      <li>最低兌換 $40 RC</li>
+    </ul>
   </div>
 
   <!-- 下方：table -->
@@ -199,10 +223,10 @@
       <li id="remark-c"><span class="mk">c</span><span>Asia Miles：國泰夥伴獎勵香港至東京經濟艙將由 17,500 里升至 21,000 里；須於 2027 年 1 月 4 日 23:59 前出票，才可使用舊價。</span></li>
       <li id="remark-d"><span class="mk">d</span><span>EveryMile 外幣簽賬：推廣至 2026 年 12 月 31 日，須先登記；每階段外幣簽賬滿 HK$12,000 先算 HK$2／里，合資格簽賬上限 HK$15,000。</span></li>
       <li id="remark-e"><span class="mk">e</span><span>DBS Black 外幣簽賬：須先登記及當月總簽賬滿 HK$20,000，先算 HK$2／里；未滿門檻為 HK$4／里。</span></li>
-      <li id="remark-f"><span class="mk">f</span><span>Pulse 內地餐飲：須於簽賬前登記；每月內地合資格總簽賬滿 HK$1,200，餐飲部分先算 HK$0.68／里，每月額外獎賞錢上限 $80，推廣至 2026 年 12 月 31 日；未滿門檻為 HK$1.14／里。</span></li>
+      <li id="remark-f"><span class="mk">f</span><span>Pulse 內地餐飲：須於簽賬前登記；每月內地合資格總簽賬滿 HK$1,200，餐飲部分先算 HK$1.35／里，每月額外獎賞錢上限 $80，推廣至 2026 年 12 月 31 日；未滿門檻為 HK$2.27／里。</span></li>
       <li id="remark-g"><span class="mk">g</span><span>Pulse 內地及澳門流動支付：2026 年 7 月 1 日至 12 月 31 日額外 2%，只計首 HK$80,000 合資格簽賬；2027 年 1 月 1 日起額外 2.6%，須先登記，每月合資格簽賬滿人民幣 3,000 元後，其後簽賬先算額外回贈，每月上限 $100 獎賞錢。</span></li>
-      <li id="remark-h"><span class="mk">h</span><span>Deliveroo／foodpanda：須被銀行歸類為本地食肆商戶編號，Visa Signature 才有 HK$3.13／里；如歸類為一般網購，則為 HK$12.5／里。</span></li>
-      <li id="remark-i"><span class="mk">i</span><span>指定購物商戶：指賞購物名單，包括 AEON、APITA、UNY、HKTVmall、M&amp;S、崇光、永安、千色 Citistore、一田、city'super、LOG-ON、UNIQLO、GU、DECATHLON、ZALORA 及指定書店／美容保健商戶；百貨專櫃及特賣場一般不計，名單外商戶不享 HK$3.13／里。</span></li>
+      <li id="remark-h"><span class="mk">h</span><span>Deliveroo／foodpanda：須被銀行歸類為本地食肆商戶編號，Visa Signature 才有 HK$6.25／里；如歸類為一般網購，則為 HK$25／里。</span></li>
+      <li id="remark-i"><span class="mk">i</span><span>指定購物商戶：指賞購物名單，包括 AEON、APITA、UNY、HKTVmall、M&amp;S、崇光、永安、千色 Citistore、一田、city'super、LOG-ON、UNIQLO、GU、DECATHLON、ZALORA 及指定書店／美容保健商戶；百貨專櫃及特賣場一般不計，名單外商戶不享 HK$6.25／里。</span></li>
       <li id="remark-j"><span class="mk">j</span><span>超市：百佳及 759 屬賞家居；惠康不在名單；EveryMile 本地超市只得 HK$12.5／里。</span></li>
       <li id="remark-k"><span class="mk">k</span><span>外幣及港幣結算：Pulse 人民幣簽賬免外幣手續費；EveryMile、Visa Signature、Premier 及 DBS Black 外幣簽賬另收 1.95%。海外商戶如以港幣付款，不屬賞世界及海外簽賬，另可能收 1% 跨境港幣手續費。</span></li>
       <li id="remark-l"><span class="mk">l</span><span>PayMe：自 2025 年 7 月 1 日起，所有滙豐信用卡增值 PayMe 均無獎賞錢或里數；DBS Black 增值另收 1.2% 手續費。</span></li>
@@ -210,8 +234,9 @@
       <li id="remark-n"><span class="mk">n</span><span>支付寶HK繳費：如經支付寶HK繳交政府及生活賬單，銀聯信用卡手續費 0.4%，一般 Visa／Mastercard 可達 1.5% 至 2%；繳費前應先比較手續費與回贈。</span></li>
       <li id="remark-o"><span class="mk">o</span><span>提醒：多項里數及支付優惠於 2026 年 12 月 31 日截止；兌換 FWC 或南航前應先確認獎勵機位，避免里數轉出後不能取消。</span></li>
       <li id="remark-p"><span class="mk">p</span><span>海外註冊商戶港幣交易：DBS Black 無分，不計 DBS$／里數，並另收 1% 跨境港幣手續費；滙豐卡仍有基本／一般回贈，但不屬「賞世界」及海外簽賬推廣，Visa／Mastercard 另收 1% 跨境港幣手續費。例子包括 Agoda、Airbnb、App Store、Uber、Netflix 等以港幣付款，或海外實體店選港幣結算；應改選外幣結算。</span></li>
-      <li id="remark-q"><span class="mk">q</span><span>Apple Pay：本身無額外里數，按綁定信用卡及實際商戶類別計算，與實體卡付款相同；表中為本地一般商戶，本地食肆／指定購物商戶用 Visa Signature 仍為 HK$3.13／里。DBS Black 經 Apple Pay 付款不計入電子錢包每月首 HK$5,000 上限；增值 PayMe／電子錢包不屬 Apple Pay 商戶付款，仍按該行計算。</span></li>
-      <li id="remark-r"><span class="mk">r</span><span>Keeta：屬香港本地商戶，港幣付款無跨境港幣手續費，DBS Black 仍為 HK$6／里；Visa Signature 須被歸類為本地食肆商戶編號才有 HK$3.13／里，否則為 HK$12.5／里。</span></li>
+      <li id="remark-q"><span class="mk">q</span><span>Apple Pay：本身無額外里數，按綁定信用卡及實際商戶類別計算，與實體卡付款相同；表中為本地一般商戶，本地食肆／指定購物商戶用 Visa Signature 仍為 HK$6.25／里。DBS Black 經 Apple Pay 付款不計入電子錢包每月首 HK$5,000 上限；增值 PayMe／電子錢包不屬 Apple Pay 商戶付款，仍按該行計算。</span></li>
+      <li id="remark-r"><span class="mk">r</span><span>Keeta：屬香港本地商戶，港幣付款無跨境港幣手續費，DBS Black 仍為 HK$6／里；Visa Signature 須被歸類為本地食肆商戶編號才有 HK$6.25／里，否則為 HK$25／里。</span></li>
+      <li id="remark-s"><span class="mk">s</span><span>不可跨卡合併兌換：EveryMile 優惠兌換率只適用於 EveryMile 戶口內的獎賞錢（RC）；即使同時持有其他滙豐信用卡（例如 Red 卡或 Visa Signature），其他卡賺取的 RC 不可透過 EveryMile 戶口以每 $1 RC 換 20 里兌換。各卡兌換率不同：EveryMile 每 $1 RC 換 20 里；Pulse 及 Visa Signature 每 $1 RC 換 10 里（Asia Miles／南航／FWC，不可兌 Avios）；Premier Mastercard 兌 Avios／KrisFlyer 每 $1 RC 換 15 里，表中 Premier 按此計算，如改兌 Asia Miles／南航／FWC 則每 $1 RC 換 10 里，基本簽賬為 HK$25／里、外幣簽賬為 HK$4.17／里。最低兌換為 $40 RC。</span></li>
     </ol>
   </section>
 
@@ -221,36 +246,36 @@
 // [分類, 類別／商戶, Pulse, EveryMile, Visa Signature, Premier, DBS Black, 最抵欄索引, 類別標記]
 // 數字後以 | 加 remark 字母，例如 "2|dk" 表示備註 d 及 k
 var ROWS = [
-  ["本地","本地一般簽賬","12.5","5","12.5","12.5","6",[1]],
-  ["餐飲","Dinner／Restaurant 本地食肆","12.5","5","3.13","12.5","6",[2]],
-  ["購物","Shopping 本地指定購物商戶","12.5","5","3.13|i","12.5","6",[2]],
-  ["網上","本地網上簽賬","12.5","5","12.5","12.5","6",[1]],
-  ["海外","外幣簽賬","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
-  ["海外","海外註冊商戶港幣交易（DBS 無分）","12.5|p","5|p","12.5|p","12.5|p","無|p",[1]],
-  ["深圳","深圳餐飲","0.68|fgk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
-  ["深圳","深圳購物","1.14|gk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
-  ["旅遊","Agoda／Expedia／Zuji 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
-  ["網上","Taobao／拼多多人民幣付款","1.14|gk","2|dk","1.39|k","2.08|k","4/2|ek",[0]],
-  ["購物","HKTVmall／Uniqlo／M&S","12.5","5","3.13|i","12.5","6",[2]],
-  ["購物","Pull & Bear","12.5","5","12.5|i","12.5","6",[1]],
-  ["網上","Amazon／Apple 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
-  ["餐飲","Deliveroo／foodpanda","12.5","5","3.13|h","12.5","6",[2]],
-  ["餐飲","Keeta 外賣","12.5","5","3.13|hr","12.5","6|r",[2]],
-  ["旅遊","Airline 航空公司外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
-  ["旅遊","Hotels.com／Trip.com 外幣付款","2.08|k","2|dk","1.39|k","2.08|k","4/2|ek",[2]],
-  ["旅遊","Klook／KKday","12.5","2","3.13","12.5","6",[1]],
-  ["超市","百佳／759 阿信屋","12.5","12.5|j","3.13|j","12.5","6",[2]],
-  ["超市","惠康","12.5","12.5|j","12.5|j","12.5","6",[4]],
-  ["超市","APITA／AEON","12.5","12.5|j","3.13|ij","12.5","6",[2]],
-  ["繳費","自動轉賬","12.5","12.5","12.5","12.5","6",[4]],
-  ["繳費","網上繳費賬單","12.5|n","12.5|n","12.5|n","12.5|n","無|n",[0,1,2,3]],
-  ["繳費","八達通自動增值","12.5","12.5","12.5","12.5","12|m",[4]],
-  ["分期","本地商戶分期","12.5","5","3.13","12.5","12",[2]],
-  ["分期","海外商戶分期","2.08|k","2|dk","1.39|k","2.08|k","12|k",[2]],
-  ["流動支付","Apple Pay（本地一般商戶）","12.5|q","5|q","12.5|q","12.5|q","6|q",[1]],
+  ["本地","本地一般簽賬","25","5","25","16.67","6",[1]],
+  ["餐飲","Dinner／Restaurant 本地食肆","25","5","6.25","16.67","6",[1]],
+  ["購物","Shopping 本地指定購物商戶","25","5","6.25|i","16.67","6",[1]],
+  ["網上","本地網上簽賬","25","5","25","16.67","6",[1]],
+  ["海外","外幣簽賬","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["海外","海外註冊商戶港幣交易（DBS 無分）","25|p","5|p","25|p","16.67|p","無|p",[1]],
+  ["深圳","深圳餐飲","1.35|fgk","2|dk","2.78|k","2.78|k","4/2|ek",[0]],
+  ["深圳","深圳購物","2.27|gk","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["旅遊","Agoda／Expedia／Zuji 外幣付款","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["網上","Taobao／拼多多人民幣付款","2.27|gk","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["購物","HKTVmall／Uniqlo／M&S","25","5","6.25|i","16.67","6",[1]],
+  ["購物","Pull & Bear","25","5","25|i","16.67","6",[1]],
+  ["網上","Amazon／Apple 外幣付款","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["餐飲","Deliveroo／foodpanda","25","5","6.25|h","16.67","6",[1]],
+  ["餐飲","Keeta 外賣","25","5","6.25|hr","16.67","6|r",[1]],
+  ["旅遊","Airline 航空公司外幣付款","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["旅遊","Hotels.com／Trip.com 外幣付款","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
+  ["旅遊","Klook／KKday","25","2","6.25","16.67","6",[1]],
+  ["超市","百佳／759 阿信屋","25","12.5|j","6.25|j","16.67","6",[4]],
+  ["超市","惠康","25","12.5|j","25|j","16.67","6",[4]],
+  ["超市","APITA／AEON","25","12.5|j","6.25|ij","16.67","6",[4]],
+  ["繳費","自動轉賬","25","12.5","25","16.67","6",[4]],
+  ["繳費","網上繳費賬單","25|n","12.5|n","25|n","16.67|n","無|n",[1]],
+  ["繳費","八達通自動增值","25","12.5","25","16.67","12|m",[4]],
+  ["分期","本地商戶分期","25","5","6.25","16.67","12",[1]],
+  ["分期","海外商戶分期","4.17|k","2|dk","2.78|k","2.78|k","12|k",[1]],
+  ["流動支付","Apple Pay（本地一般商戶）","25|q","5|q","25|q","16.67|q","6|q",[1]],
   ["電子錢包","PayMe 增值","無|l","無|l","無|l","無|l","6|lm",[4]],
   ["電子錢包","支付寶HK／WeChat Pay HK 商戶付款","無","無","無","無","6|m",[4]],
-  ["積分","積分有效期／兌換","1–2年|abc","1–2年|abc","1–2年|abc","最長3年|abc","永不過期|c",[4],"o"]
+  ["積分","積分有效期／兌換","1–2年|abc","1–2年|abc","1–2年|abc","最長3年|abc","永不過期|c",[4],"os"]
 ];
 var CARDS = ["Pulse","EveryMile","Visa Signature","Premier","DBS Black"];
 
