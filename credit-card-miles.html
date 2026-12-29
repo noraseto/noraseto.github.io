@@ -90,8 +90,9 @@
   /* ---- table (below) ---- */
   .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
-  col.c-name{width:26%}
-  col.c-num{width:14.8%}
+  col.c-name{width:23%}
+  col.c-pulse{width:24%}
+  col.c-num{width:13.25%}
   thead th{
     position:sticky;top:0;z-index:2;
     background:var(--head-bg);color:var(--head-ink);
@@ -102,21 +103,32 @@
   @media(max-width:719px){
     thead .full{display:none}
     thead .short{display:inline}
-    thead th{font-size:11px}
+    thead th{font-size:10px;letter-spacing:-.02em}
   }
-  thead th:first-child{text-align:left;padding-left:12px}
+  thead th:first-child{text-align:left;padding-left:10px}
   tbody th,tbody td{border-top:1px solid var(--line);vertical-align:middle}
   tbody tr:first-child th,tbody tr:first-child td{border-top:0}
   tbody th{
-    text-align:left;font-weight:500;font-size:13.5px;line-height:1.35;
-    padding:10px 6px 10px 12px;word-break:break-word;
+    text-align:left;font-weight:500;font-size:13px;line-height:1.35;
+    padding:10px 4px 10px 10px;word-break:break-word;
   }
   tbody th .tag{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
   tbody td{
-    text-align:center;font-size:14px;padding:10px 1px;
+    text-align:center;font-size:13px;padding:10px 1px;
     font-variant-numeric:tabular-nums;
   }
-  tbody td .val{white-space:nowrap}
+  /* 數字＋（雲閃付）＋備註標記必須同一行，不可換行 */
+  .nowrap-line{white-space:nowrap}
+  @media(max-width:719px){
+    .nowrap-line{font-size:min(12px,3.1vw);letter-spacing:-.02em}
+    .nowrap-line .chan-inline{font-size:min(9px,2.3vw)}
+    .nowrap-line sup a{font-size:min(9px,2.3vw);padding:6px 0}
+    tbody td span.chan{font-size:9px}
+  }
+  tbody td .val{line-height:1.35}
+  tbody td .chan{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.35;white-space:nowrap}
+  tbody td .chan-inline{font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}
+  tbody td.best .chan,tbody td.best .chan-inline{color:var(--red-ink)}
   tbody td sup.marks, tbody th sup.marks{white-space:nowrap}
   tbody td.none{color:var(--muted)}
   tbody td.best{
@@ -133,7 +145,7 @@
     thead th:first-child{padding-left:18px}
     tbody th{font-size:15px;padding:12px 10px 12px 18px}
     tbody td{font-size:16px;padding:12px 6px}
-    col.c-name{width:34%} col.c-num{width:13.2%}
+    col.c-name{width:30%} col.c-pulse{width:19%} col.c-num{width:12.75%}
   }
   .empty{display:none;padding:36px 20px;text-align:center;color:var(--muted);font-size:15px}
   .empty.show{display:block}
@@ -194,7 +206,7 @@
   <div class="tablecard">
     <table aria-label="信用卡每里成本比較">
       <colgroup>
-        <col class="c-name"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num">
+        <col class="c-name"><col class="c-pulse"><col class="c-num"><col class="c-num"><col class="c-num"><col class="c-num">
       </colgroup>
       <thead>
         <tr>
@@ -237,7 +249,7 @@
       <li id="remark-q"><span class="mk">q</span><span>Apple Pay無額外里數，按綁定卡及商戶類別計算。</span></li>
       <li id="remark-r"><span class="mk">r</span><span>Keeta屬本地商戶，Visa Signature須歸類本地食肆才HK$6.25／里，否則HK$25／里。</span></li>
       <li id="remark-s"><span class="mk">s</span><span>RC不可跨卡合併；EveryMile $1 RC換20里，Pulse／Visa Signature換10里，Premier兌Avios／KrisFlyer換15里，最低$40 RC。</span></li>
-      <li id="remark-t"><span class="mk">t</span><span>EveryMile經支付寶，單筆¥200或以下多收1.95%，超過¥200多收約5.01%，電子錢包可能不賺RC。</span></li>
+      <li id="remark-t"><span class="mk">t</span><span>其他卡經支付寶：斜線前單筆¥200或以下計1.95%外幣費，斜線後超過¥200另加3%支付寶費；EveryMile只享基本HK$5／里，不計海外HK$2／里推廣。</span></li>
     </ol>
   </section>
 
@@ -253,8 +265,8 @@ var ROWS = [
   ["網上","本地網上簽賬","25","5","25","16.67","6",[1]],
   ["海外","外幣簽賬","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
   ["海外","海外註冊商戶港幣交易（DBS 無分）","25|p","5|p","25|p","16.67|p","無|p",[1]],
-  ["深圳","深圳餐飲（雲閃付）","1.35|fgk","2|dk","2.78|k","2.78|k","4/2|ek",[0]],
-  ["深圳","深圳購物（雲閃付）","2.27|gk","2|dkt","2.78|k","2.78|k","4/2|ek",[1],"t"],
+  ["深圳","深圳餐飲","1.35=（雲閃付）|fgk","5.10／5.25~（支付寶）","25.49／26.25~（支付寶）","17.00／17.50~（支付寶）","6.12／6.30~（支付寶）|m",[0],"t"],
+  ["深圳","深圳購物","2.27=（雲閃付）|gk","5.10／5.25~（支付寶）","25.49／26.25~（支付寶）","17.00／17.50~（支付寶）","6.12／6.30~（支付寶）|m",[0],"t"],
   ["旅遊","Agoda／Expedia／Zuji 外幣付款","4.17|k","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
   ["網上","Taobao／拼多多人民幣付款","2.27|gk","2|dk","2.78|k","2.78|k","4/2|ek",[1]],
   ["購物","HKTVmall／Uniqlo／M&S","25","5","6.25|i","16.67","6",[1]],
@@ -270,11 +282,11 @@ var ROWS = [
   ["超市","APITA／AEON","25","12.5|j","6.25|ij","16.67","6",[4]],
   ["繳費","自動轉賬","25","12.5","25","16.67","6",[4]],
   ["繳費","網上繳費賬單","25|n","12.5|n","25|n","16.67|n","無|n",[1]],
-  ["繳費","八達通自動增值","25","12.5","25","16.67","12|m",[4]],
+  ["繳費","八達通Octopus自動增值","25","12.5（手動增值，計年門檻$80,000）","25","16.67","12|m",[4]],
   ["分期","本地商戶分期","25","5","6.25","16.67","12",[1]],
   ["分期","海外商戶分期","4.17|k","2|dk","2.78|k","2.78|k","12|k",[1]],
   ["流動支付","Apple Pay（本地一般商戶）","25|q","5|q","25|q","16.67|q","6|q",[1]],
-  ["電子錢包","PayMe 增值","無|l","無|l","無|l","無|l","6|lm",[4]],
+  ["電子錢包","PayMe 增值","無|l","無（計年門檻$80,000）|l","無|l","無|l","6|lm",[4]],
   ["電子錢包","支付寶HK／WeChat Pay HK 商戶付款","無","無","無","無","6|m",[4]],
   ["積分","積分有效期／兌換","1–2年|abc","1–2年|abc","1–2年|abc","最長3年|abc","永不過期|c",[4],"os"]
 ];
@@ -298,9 +310,20 @@ function marksHTML(marks){
   }).join("");
   return '<wbr><sup class="marks">'+links+'</sup>';
 }
+// 數字後 =標籤 顯示於數字旁（如雲閃付）；~標籤 顯示於數字下面（如支付寶）
 function cellHTML(v){
-  var p = v.split("|");
-  return '<span class="val">'+esc(p[0])+'</span>'+marksHTML(p[1]);
+  var p = v.split("|"), main = p[0], chan = "", cls = "";
+  var eq = main.indexOf("="), tilde = main.indexOf("~");
+  if(eq !== -1){ chan = main.slice(eq+1); main = main.slice(0,eq); cls = "chan-inline"; }
+  else if(tilde !== -1){ chan = main.slice(tilde+1); main = main.slice(0,tilde); cls = "chan"; }
+  var val = esc(main).replace(/／/g,"／<wbr>");
+  // =標籤（雲閃付）緊貼數字旁邊同一行，備註標記在其後；~標籤（支付寶）維持在數字下面
+  if(cls === "chan-inline"){
+    return '<span class="nowrap-line"><span class="val">'+val+'</span>'
+         + '<span class="chan-inline">'+esc(chan)+'</span>'+marksHTML(p[1])+'</span>';
+  }
+  return '<span class="val">'+val+'</span>'+marksHTML(p[1])
+       + (chan ? '<span class="'+cls+'">'+esc(chan)+'</span>' : '');
 }
 
 function render(){
@@ -308,13 +331,13 @@ function render(){
   var html = "", shown = 0;
   ROWS.forEach(function(r){
     if(activeCat !== "全部" && r[0] !== activeCat) return;
-    if(q && (r[0]+" "+r[1]).toLowerCase().indexOf(q) === -1) return;
+    if(q && (r[0]+" "+r[1]+" "+r.slice(2,7).join(" ")).toLowerCase().indexOf(q) === -1) return;
     shown++;
     html += '<tr><th scope="row">'+esc(r[1])+marksHTML(r[8])+'<span class="tag">'+esc(r[0])+'</span></th>';
     for(var i=0;i<5;i++){
       var v = r[2+i], clean = v.split("|")[0], best = r[7].indexOf(i) !== -1;
       html += '<td class="'+(best?"best":(clean==="無"?"none":""))+'"'
-            + (best ? ' aria-label="'+CARDS[i]+' '+esc(clean)+'，最抵"' : '')
+            + (best ? ' aria-label="'+CARDS[i]+' '+esc(clean.replace(/[=~]/g,""))+'，最抵"' : '')
             + '>'+cellHTML(v)+'</td>';
     }
     html += '</tr>';
