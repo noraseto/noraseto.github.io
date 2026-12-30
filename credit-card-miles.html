@@ -88,7 +88,7 @@
   .basis .warn{color:var(--red-ink);font-weight:700}
 
   /* ---- table (below) ---- */
-  .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .tablecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:visible}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
   col.c-name{width:23%}
   col.c-pulse{width:24%}
@@ -148,6 +148,9 @@
   tbody tr.group-row th:first-child{border-left:2px solid var(--muted)}
   tbody tr.group-row td:last-child{border-right:2px solid var(--muted)}
   tbody tr.group-end th,tbody tr.group-end td{border-bottom:2px solid var(--muted)}
+  #fixedHead{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:999;display:none;background:var(--head-bg);color:var(--head-ink);font-size:11.5px;font-weight:700;text-align:center;box-shadow:var(--shadow)}
+  #fixedHead div{padding:10px 2px;overflow:hidden}
+  #fixedHead div:first-child{text-align:left;padding-left:10px}
   .empty{display:none;padding:36px 20px;text-align:center;color:var(--muted);font-size:15px}
   .empty.show{display:block}
   .empty button{
@@ -173,6 +176,7 @@
 </head>
 <body>
 <main>
+  <div id="fixedHead" aria-hidden="true"></div>
 
   <!-- 上方：search -->
   <div class="searchwrap">
@@ -387,6 +391,19 @@ document.getElementById("reset").addEventListener("click", function(){
 });
 
 render();
+var fixedHead=document.getElementById("fixedHead");
+var headRow=document.querySelector("thead tr");
+function syncFixedHead(){
+  var table=document.querySelector("table"), rect=table.getBoundingClientRect();
+  var ths=headRow.querySelectorAll("th");
+  fixedHead.style.width=rect.width+"px";
+  fixedHead.style.gridTemplateColumns=[].map.call(ths,function(th){return th.getBoundingClientRect().width+"px";}).join(" ");
+  fixedHead.innerHTML=[].map.call(ths,function(th){return "<div>"+th.innerHTML+"</div>";}).join("");
+  fixedHead.style.display=(rect.top<0 && rect.bottom>50)?"grid":"none";
+}
+window.addEventListener("scroll",syncFixedHead,{passive:true});
+window.addEventListener("resize",syncFixedHead);
+syncFixedHead();
 </script>
 </body>
 </html>
